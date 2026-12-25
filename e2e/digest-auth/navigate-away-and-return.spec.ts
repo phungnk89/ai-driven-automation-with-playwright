@@ -1,0 +1,51 @@
+// spec: specs/digest-auth.plan.md
+// seed: e2e/seed.spec.ts
+
+import { test, expect } from '../../fixtures/baseTest';
+import { httpAuth } from '../../data/users';
+
+const CONGRATULATIONS = 'Congratulations! You must have the proper credentials.';
+
+test.describe('Authenticated Access and Page Content', () => {
+  test.use({ httpCredentials: httpAuth });
+
+  test('Navigate away to the home page and return with credentials', async ({ page }) => {
+    // 1. In a fresh browser context with valid httpCredentials (admin/admin), navigate to https://the-internet.herokuapp.com/digest_auth.
+    const response = await page.goto('/digest_auth');
+
+    // expect: The navigation response status is 200.
+    expect(response).not.toBeNull();
+    expect(response!.status()).toBe(200);
+
+    // expect: Heading 'Digest Auth' is visible.
+    await expect(page.getByRole('heading', { level: 3, name: 'Digest Auth' })).toBeVisible();
+
+    // 2. Navigate to https://the-internet.herokuapp.com/ and capture the navigation response.
+    const homeResponse = await page.goto('/');
+
+    // expect: The navigation response status is 200.
+    expect(homeResponse).not.toBeNull();
+    expect(homeResponse!.status()).toBe(200);
+
+    // expect: The page URL is https://the-internet.herokuapp.com/.
+    await expect(page).toHaveURL('/');
+
+    // expect: Heading 'Welcome to the-internet' is visible and the page title is 'The Internet'.
+    await expect(page.getByRole('heading', { name: 'Welcome to the-internet' })).toBeVisible();
+    await expect(page).toHaveTitle('The Internet');
+
+    // 3. Navigate back to https://the-internet.herokuapp.com/digest_auth and capture the navigation response.
+    const returnResponse = await page.goto('/digest_auth');
+
+    // expect: The navigation response status is 200.
+    expect(returnResponse).not.toBeNull();
+    expect(returnResponse!.status()).toBe(200);
+
+    // expect: The page URL is https://the-internet.herokuapp.com/digest_auth.
+    await expect(page).toHaveURL('/digest_auth');
+
+    // expect: Heading 'Digest Auth' and the congratulations text are visible.
+    await expect(page.getByRole('heading', { level: 3, name: 'Digest Auth' })).toBeVisible();
+    await expect(page.getByText(CONGRATULATIONS)).toBeVisible();
+  });
+});

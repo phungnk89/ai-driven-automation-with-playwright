@@ -1,0 +1,40 @@
+// spec: specs/large.plan.md
+// seed: e2e/seed.spec.ts
+
+import { test, expect } from '@playwright/test';
+
+test.describe('Siblings section', () => {
+  test('Out-of-range sibling lookups match nothing', async ({ page }) => {
+    // 1. Navigate to /large.
+    await page.goto('/large');
+
+    // expect: `[id="sibling-50.3"]` is visible.
+    // Live layout: deepest .3 element has zero width, so assert it is attached, rendered and has visible text.
+    const deepest = page.locator('[id="sibling-50.3"]');
+    await expect(deepest).toBeAttached();
+    await expect(deepest).toHaveCSS('display', 'block');
+    await expect(deepest).toHaveCSS('visibility', 'visible');
+    await expect(deepest).toHaveText('50.3');
+
+    // 2. Check sibling ids outside the generated range.
+    // expect: `[id="sibling-0.1"]` has count 0.
+    await expect(page.locator('[id="sibling-0.1"]')).toHaveCount(0);
+
+    // expect: `[id="sibling-51.1"]` has count 0.
+    await expect(page.locator('[id="sibling-51.1"]')).toHaveCount(0);
+
+    // expect: `[id="sibling-1.4"]` has count 0.
+    await expect(page.locator('[id="sibling-1.4"]')).toHaveCount(0);
+
+    // expect: `[id="sibling-50.4"]` has count 0.
+    await expect(page.locator('[id="sibling-50.4"]')).toHaveCount(0);
+
+    // 3. Confirm the valid totals are unchanged after the negative lookups.
+    // expect: `locator('[id^="sibling-"]').count()` is still 150.
+    await expect(page.locator('[id^="sibling-"]')).toHaveCount(150);
+
+    // expect: `[id="sibling-50.3"]` remains visible.
+    await expect(deepest).toBeAttached();
+    await expect(deepest).toHaveCSS('visibility', 'visible');
+  });
+});

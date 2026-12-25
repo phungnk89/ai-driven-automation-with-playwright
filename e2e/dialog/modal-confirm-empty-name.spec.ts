@@ -1,0 +1,27 @@
+// spec: specs/dialog.plan.md
+// seed: e2e/seed.spec.ts
+
+import { test, expect } from '@playwright/test';
+
+test.describe('Modal dialog', () => {
+  test('Confirm with an empty name omits the name suffix', async ({ page }) => {
+    // 1. Navigate to /dialog, click 'Open modal dialog' and leave the 'Your name' field empty.
+    await page.goto('/dialog');
+    await page.getByRole('button', { name: 'Open modal dialog' }).click();
+
+    // expect: The modal dialog is visible and the 'Your name' field value is empty.
+    const modal = page.getByRole('dialog', { name: 'Modal dialog', exact: true });
+    await expect(modal).toBeVisible();
+    const nameInput = modal.getByRole('textbox', { name: 'Your name' });
+    await expect(nameInput).toHaveValue('');
+
+    // 2. Click the 'Confirm' button.
+    await modal.getByRole('button', { name: 'Confirm' }).click();
+
+    // expect: The modal dialog closes.
+    await expect(modal).toBeHidden();
+
+    // expect: #result shows exactly 'Modal dialog closed with: confirm' (no ' (name: ...)' suffix).
+    await expect(page.locator('#result')).toHaveText('Modal dialog closed with: confirm');
+  });
+});

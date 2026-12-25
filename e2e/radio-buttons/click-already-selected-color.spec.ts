@@ -1,0 +1,40 @@
+// spec: specs/radio-buttons.plan.md
+// seed: e2e/seed.spec.ts
+
+import { test, expect } from '@playwright/test';
+
+test.describe('Initial state and pointer selection', () => {
+  test('Clicking an already-selected color leaves it selected', async ({ page }) => {
+    // 1. Navigate to /radio_buttons.
+    await page.goto('/radio_buttons');
+    const result = page.locator('#result');
+    const form = page.locator('form#radio-buttons');
+
+    // expect: #blue is checked and #result is Color: blue, Sport: none.
+    await expect(page.locator('#blue')).toBeChecked();
+    await expect(result).toHaveText('Color: blue, Sport: none');
+
+    // 2. Click the already-checked #blue input.
+    await page.locator('#blue').click();
+
+    // expect: #blue remains checked (a radio cannot be toggled off by clicking it again).
+    await expect(page.locator('#blue')).toBeChecked();
+
+    // expect: #result remains Color: blue, Sport: none.
+    await expect(result).toHaveText('Color: blue, Sport: none');
+
+    // expect: Exactly one color radio is checked.
+    await expect(form.locator('input[name="color"]:checked')).toHaveCount(1);
+
+    // 3. Click #green twice.
+    await page.locator('#green').click();
+    await page.locator('#green').click();
+
+    // expect: #green remains checked, #blue is unchecked.
+    await expect(page.locator('#green')).toBeChecked();
+    await expect(page.locator('#blue')).not.toBeChecked();
+
+    // expect: #result remains Color: green, Sport: none.
+    await expect(result).toHaveText('Color: green, Sport: none');
+  });
+});

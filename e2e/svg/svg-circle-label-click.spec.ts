@@ -1,0 +1,34 @@
+// spec: specs/svg.plan.md
+// seed: e2e/seed.spec.ts
+
+import { test, expect } from '@playwright/test';
+
+test.describe('SVG', () => {
+  test('Clicking the circle label area toggles the circle due to pointer-events none', async ({
+    page,
+  }) => {
+    // 1. Navigate to https://the-internet.herokuapp.com/svg.
+    await page.goto('/svg');
+    const label = page.locator('#circle-label');
+    const circle = page.locator('#toggle-circle');
+
+    // expect: #circle-label has pointer-events="none" and text 'Click me'.
+    await expect(label).toHaveAttribute('pointer-events', 'none');
+    await expect(label).toHaveText('Click me');
+
+    // expect: #result reads 'Nothing selected'.
+    await expect(page.locator('#result')).toHaveText('Nothing selected');
+
+    // 2. Click #circle-label with { force: true } (the click lands on the circle underneath).
+    await label.click({ force: true });
+
+    // expect: #result reads 'Circle is red'.
+    await expect(page.locator('#result')).toHaveText('Circle is red');
+
+    // expect: #toggle-circle fill becomes '#961001'.
+    await expect(circle).toHaveAttribute('fill', '#961001');
+
+    // expect: #circle-label text becomes 'Clicked'.
+    await expect(label).toHaveText('Clicked');
+  });
+});

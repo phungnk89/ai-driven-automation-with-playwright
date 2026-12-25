@@ -1,0 +1,35 @@
+// spec: specs/date-pickers.plan.md
+// seed: e2e/seed.spec.ts
+
+import { test, expect } from '@playwright/test';
+
+test.describe('Calendar widget', () => {
+  test('Appointment field is read-only and rejects direct typing', async ({ page }) => {
+    // 1. Navigate to /date_pickers.
+    await page.goto('/date_pickers');
+    const widgetDate = page.locator('#widget-date');
+    await expect(widgetDate).toHaveAttribute('readonly', '');
+
+    // 2. Click #widget-date and type '2026-05-05' with the keyboard.
+    await widgetDate.click();
+    await page.keyboard.type('2026-05-05');
+    await expect(widgetDate).toHaveValue('');
+    await expect(page.locator('#calendar')).toBeHidden();
+
+    // 3. Open the calendar and select a day in the current month, then click #widget-date and type '2027-01-01'.
+    const selectedDate = await page.evaluate(() => {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      return year + '-' + month + '-24';
+    });
+    await page.locator('#open-calendar').click();
+    await page.locator('#calendar-days button[data-date="' + selectedDate + '"]').click();
+    await expect(widgetDate).toHaveValue(selectedDate);
+    await expect(page.locator('#calendar')).toBeHidden();
+
+    await widgetDate.click();
+    await page.keyboard.type('2027-01-01');
+    await expect(widgetDate).toHaveValue(selectedDate);
+  });
+});

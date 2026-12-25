@@ -1,0 +1,45 @@
+// spec: specs/svg.plan.md
+// seed: e2e/seed.spec.ts
+
+import { test, expect } from '@playwright/test';
+
+test.describe('SVG', () => {
+  test('Clicking axis labels and blank SVG areas changes nothing', async ({ page }) => {
+    // 1. Navigate to https://the-internet.herokuapp.com/svg and click #bar-apples.
+    await page.goto('/svg');
+    const apples = page.locator('#bar-apples');
+    const bananas = page.locator('#bar-bananas');
+    const cherries = page.locator('#bar-cherries');
+    const result = page.locator('#result');
+
+    await apples.click();
+
+    // expect: #result reads 'Selected Apples: 120' and #bar-apples fill is '#f55524'.
+    await expect(result).toHaveText('Selected Apples: 120');
+    await expect(apples).toHaveAttribute('fill', '#f55524');
+
+    // 2. Click the #chart text element with text 'Apples' (axis label).
+    await page.locator('#chart text', { hasText: 'Apples' }).click();
+
+    // expect: #result still reads 'Selected Apples: 120'.
+    await expect(result).toHaveText('Selected Apples: 120');
+
+    // expect: #bar-apples fill stays '#f55524' and the other bars stay '#334bc3'.
+    await expect(apples).toHaveAttribute('fill', '#f55524');
+    await expect(bananas).toHaveAttribute('fill', '#334bc3');
+    await expect(cherries).toHaveAttribute('fill', '#334bc3');
+
+    // 3. Click a blank point inside the SVG near its top-left corner (5px, 5px offset via mouse click using #chart bounding box).
+    const box = await page.locator('#chart').boundingBox();
+    expect(box).not.toBeNull();
+    await page.mouse.click(box!.x + 5, box!.y + 5);
+
+    // expect: #result still reads 'Selected Apples: 120'.
+    await expect(result).toHaveText('Selected Apples: 120');
+
+    // expect: All bar fills are unchanged.
+    await expect(apples).toHaveAttribute('fill', '#f55524');
+    await expect(bananas).toHaveAttribute('fill', '#334bc3');
+    await expect(cherries).toHaveAttribute('fill', '#334bc3');
+  });
+});

@@ -1,0 +1,10 @@
+node_modules
+pnpm-lock.yaml
+pnpm-workspace.yaml
+playwright-report
+blob-report
+all-blob-reports
+test-results
+playwright/.auth
+.playwright-mcp
+specs

@@ -1,0 +1,68 @@
+// spec: specs/svg.plan.md
+// seed: e2e/seed.spec.ts
+
+import { test, expect } from '@playwright/test';
+
+test.describe('SVG', () => {
+  test('Selecting each bar updates result, highlight, and clears the previous selection', async ({
+    page,
+  }) => {
+    // 1. Navigate to https://the-internet.herokuapp.com/svg.
+    await page.goto('/svg');
+    const apples = page.locator('#bar-apples');
+    const bananas = page.locator('#bar-bananas');
+    const cherries = page.locator('#bar-cherries');
+
+    // expect: #result reads 'Nothing selected' and all bars have fill '#334bc3'.
+    await expect(page.locator('#result')).toHaveText('Nothing selected');
+    await expect(apples).toHaveAttribute('fill', '#334bc3');
+    await expect(bananas).toHaveAttribute('fill', '#334bc3');
+    await expect(cherries).toHaveAttribute('fill', '#334bc3');
+
+    // 2. Click #bar-apples.
+    await apples.click();
+
+    // expect: #result reads 'Selected Apples: 120'.
+    await expect(page.locator('#result')).toHaveText('Selected Apples: 120');
+
+    // expect: #bar-apples fill is '#f55524'.
+    await expect(apples).toHaveAttribute('fill', '#f55524');
+
+    // expect: #bar-bananas and #bar-cherries fills remain '#334bc3'.
+    await expect(bananas).toHaveAttribute('fill', '#334bc3');
+    await expect(cherries).toHaveAttribute('fill', '#334bc3');
+
+    // 3. Click #bar-bananas.
+    await bananas.click();
+
+    // expect: #result reads 'Selected Bananas: 180'.
+    await expect(page.locator('#result')).toHaveText('Selected Bananas: 180');
+
+    // expect: #bar-bananas fill is '#f55524'.
+    await expect(bananas).toHaveAttribute('fill', '#f55524');
+
+    // expect: #bar-apples and #bar-cherries fills are reset to '#334bc3'.
+    await expect(apples).toHaveAttribute('fill', '#334bc3');
+    await expect(cherries).toHaveAttribute('fill', '#334bc3');
+
+    // 4. Click #bar-cherries.
+    await cherries.click();
+
+    // expect: #result reads 'Selected Cherries: 60'.
+    await expect(page.locator('#result')).toHaveText('Selected Cherries: 60');
+
+    // expect: #bar-cherries fill is '#f55524'.
+    await expect(cherries).toHaveAttribute('fill', '#f55524');
+
+    // expect: #bar-apples and #bar-bananas fills are '#334bc3'.
+    await expect(apples).toHaveAttribute('fill', '#334bc3');
+    await expect(bananas).toHaveAttribute('fill', '#334bc3');
+
+    // expect: Exactly one bar has fill '#f55524'.
+    expect(
+      await page
+        .locator('#chart rect.bar')
+        .evaluateAll((els) => els.filter((el) => el.getAttribute('fill') === '#f55524').length),
+    ).toBe(1);
+  });
+});

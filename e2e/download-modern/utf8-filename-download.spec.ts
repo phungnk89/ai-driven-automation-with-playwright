@@ -1,0 +1,42 @@
+// spec: specs/download-modern.plan.md
+// seed: e2e/seed.spec.ts
+
+import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+
+test.describe('Content-Disposition from the server', () => {
+  test('UTF-8 filename from filename* is used for the saved file', async ({ page }) => {
+    // 1. Navigate to /download_modern and register page.waitForEvent('download') before clicking the 'résumé.txt' link (href /download_modern/file/utf8).
+    await page.goto('/download_modern');
+    const link = page
+      .locator('#disposition-links')
+      .getByRole('link', { name: 'résumé.txt', exact: true });
+
+    // expect: The link 'résumé.txt' is visible.
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('href', '/download_modern/file/utf8');
+
+    // 2. Click the link and await the download event.
+    const downloadPromise = page.waitForEvent('download');
+    await link.click();
+    const download = await downloadPromise;
+
+    // expect: A download event fires.
+    expect(download).toBeTruthy();
+
+    // expect: download.suggestedFilename() is 'résumé.txt' on Chromium (decoded from filename*=UTF-8''r%C3%A9sum%C3%A9.txt; the plain fallback value is 'resume.txt').
+    expect(download.suggestedFilename()).toBe('résumé.txt');
+
+    // 3. Save the download and read its bytes.
+    const filePath = await download.path();
+    expect(filePath).not.toBeNull();
+    const buffer = readFileSync(filePath!);
+
+    // expect: The saved file is 44 bytes and contains the text 'A file whose name has accents: résumé.txt\n'.
+    expect(buffer).toHaveLength(44);
+    expect(buffer.toString('utf8')).toBe('A file whose name has accents: résumé.txt\n');
+
+    // expect: The page remains at /download_modern (attachment downloads do not navigate).
+    await expect(page).toHaveURL('/download_modern');
+  });
+});

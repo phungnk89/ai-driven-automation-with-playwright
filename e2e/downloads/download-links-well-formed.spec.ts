@@ -1,0 +1,32 @@
+// spec: specs/download.plan.md
+// seed: e2e/seed.spec.ts
+
+import { test, expect } from '@playwright/test';
+
+test.describe('File Downloader', () => {
+  test('All file links are well-formed and unique', async ({ page }) => {
+    // 1. Navigate to https://the-internet.herokuapp.com/download and verify the "File Downloader" heading is visible.
+    await page.goto('/download');
+    await expect(page.getByRole('heading', { name: 'File Downloader' })).toBeVisible();
+
+    // 2. Collect the href and visible text of every file link in the main content area.
+    const fileLinks = page.locator('#content .example a');
+    const hrefs = (await fileLinks.evaluateAll((links) =>
+      links.map((link) => ({
+        href: link.getAttribute('href') ?? '',
+        text: link.textContent?.trim() ?? '',
+      })),
+    )) as { href: string; text: string }[];
+
+    expect(hrefs.length).toBeGreaterThan(0);
+    for (const { href, text } of hrefs) {
+      expect(href).toMatch(/^download\//);
+      expect(text.length).toBeGreaterThan(0);
+      const fileName = href.slice('download/'.length);
+      expect(text).toBe(fileName);
+    }
+
+    // 2. Verify no two links share the same href.
+    expect(new Set(hrefs.map((link) => link.href)).size).toBe(hrefs.length);
+  });
+});

@@ -1,0 +1,45 @@
+// spec: specs/geolocation.plan.md
+// seed: e2e/seed.spec.ts
+
+import { test, expect } from '@playwright/test';
+
+test.describe('Page state and permission handling', () => {
+  test('Without permission the button leaves the prompt unchanged', async ({ page }) => {
+    // 1. Navigate to /geolocation in a fresh context without any geolocation permission.
+    await page.goto('/geolocation');
+
+    // expect: p#demo shows the initial prompt and the 'Where am I?' button is visible.
+    const demo = page.locator('p#demo');
+    await expect(demo).toHaveText('Click the button to get your current latitude and longitude');
+    const button = page.getByRole('button', { name: 'Where am I?' });
+    await expect(button).toBeVisible();
+
+    // 2. Click 'Where am I?' and wait briefly (about 1.5 s).
+    await button.click();
+    await page.waitForTimeout(1500);
+
+    // expect: #demo still shows exactly 'Click the button to get your current latitude and longitude'.
+    await expect(demo).toHaveText('Click the button to get your current latitude and longitude');
+
+    // expect: #lat-value, #long-value and #map-link still do not exist.
+    await expect(page.locator('#lat-value')).toHaveCount(0);
+    await expect(page.locator('#long-value')).toHaveCount(0);
+    await expect(page.locator('#map-link')).toHaveCount(0);
+
+    // expect: The permission state remains 'prompt'.
+    const permission = await page.evaluate(
+      async () => (await navigator.permissions.query({ name: 'geolocation' })).state,
+    );
+    expect(permission).toBe('prompt');
+
+    // 3. Click 'Where am I?' a second time and wait briefly (about 1 s).
+    await button.click();
+    await page.waitForTimeout(1000);
+
+    // expect: #demo is still unchanged and no coordinate elements appear.
+    await expect(demo).toHaveText('Click the button to get your current latitude and longitude');
+    await expect(page.locator('#lat-value')).toHaveCount(0);
+    await expect(page.locator('#long-value')).toHaveCount(0);
+    await expect(page.locator('#map-link')).toHaveCount(0);
+  });
+});
