@@ -9,66 +9,76 @@ const HOLLOW = '☆';
 
 test.describe('Form-associated star rating', () => {
   test('Keyboard activation selects a rating', async ({ page }) => {
-    // 1. Navigate to /shadowdom_advanced and focus the '4 stars' button with getByRole('button', { name: '4 stars' }).focus().
-    await page.goto('/shadowdom_advanced');
-    const fourStars = page.getByRole('button', { name: '4 stars' });
-    await fourStars.focus();
+    let ratingState: () => Promise<{
+      value: string;
+      glyphs: string[];
+      formRating: FormDataEntryValue | null;
+    }>;
+    let state: { value: string; glyphs: string[]; formRating: FormDataEntryValue | null };
 
-    // expect: The '4 stars' button has focus inside the shadow root.
-    expect(
-      await page
-        .locator('#rating')
-        .evaluate(
-          (el: StarRatingElement) =>
-            el.shadowRoot.activeElement?.getAttribute('aria-label') ?? null,
-        ),
-    ).toBe('4 stars');
+    await test.step("Navigate to /shadowdom_advanced and focus the '4 stars' button with getByRole('button', { name: '4 stars' }).focus().", async () => {
+      await page.goto('/shadowdom_advanced');
+      const fourStars = page.getByRole('button', { name: '4 stars' });
+      await fourStars.focus();
 
-    // expect: The rating value is still ''.
-    expect(await page.locator('#rating').evaluate((el: StarRatingElement) => el.value)).toBe('');
-
-    const ratingState = () =>
-      page.locator('#rating').evaluate((el: StarRatingElement) => {
-        const data = new FormData(document.getElementById('rating-form') as HTMLFormElement);
-        return {
-          value: el.value,
-          glyphs: Array.from(el.shadowRoot.querySelectorAll('button')).map(
-            (button) => button.textContent?.trim() ?? '',
+      // expect: The '4 stars' button has focus inside the shadow root.
+      expect(
+        await page
+          .locator('#rating')
+          .evaluate(
+            (el: StarRatingElement) =>
+              el.shadowRoot.activeElement?.getAttribute('aria-label') ?? null,
           ),
-          formRating: data.get('rating'),
-        };
-      });
+      ).toBe('4 stars');
 
-    // 2. Press Enter.
-    await page.keyboard.press('Enter');
+      // expect: The rating value is still ''.
+      expect(await page.locator('#rating').evaluate((el: StarRatingElement) => el.value)).toBe('');
 
-    // expect: The rating value becomes '4'.
-    let state = await ratingState();
-    expect(state.value).toBe('4');
+      ratingState = () =>
+        page.locator('#rating').evaluate((el: StarRatingElement) => {
+          const data = new FormData(document.getElementById('rating-form') as HTMLFormElement);
+          return {
+            value: el.value,
+            glyphs: Array.from(el.shadowRoot.querySelectorAll('button')).map(
+              (button) => button.textContent?.trim() ?? '',
+            ),
+            formRating: data.get('rating'),
+          };
+        });
+    });
 
-    // expect: The first four stars are filled and the fifth is hollow.
-    expect(state.glyphs).toEqual([FILLED, FILLED, FILLED, FILLED, HOLLOW]);
+    await test.step('Press Enter.', async () => {
+      await page.keyboard.press('Enter');
 
-    // expect: FormData rating is '4'.
-    expect(state.formRating).toBe('4');
+      // expect: The rating value becomes '4'.
+      state = await ratingState();
+      expect(state.value).toBe('4');
 
-    // 3. Focus the '2 stars' button and press Space.
-    await page.getByRole('button', { name: '2 stars' }).focus();
-    expect(
-      await page
-        .locator('#rating')
-        .evaluate(
-          (el: StarRatingElement) =>
-            el.shadowRoot.activeElement?.getAttribute('aria-label') ?? null,
-        ),
-    ).toBe('2 stars');
-    await page.keyboard.press('Space');
+      // expect: The first four stars are filled and the fifth is hollow.
+      expect(state.glyphs).toEqual([FILLED, FILLED, FILLED, FILLED, HOLLOW]);
 
-    // expect: The rating value becomes '2'.
-    state = await ratingState();
-    expect(state.value).toBe('2');
+      // expect: FormData rating is '4'.
+      expect(state.formRating).toBe('4');
+    });
 
-    // expect: The first two stars are filled and the last three are hollow.
-    expect(state.glyphs).toEqual([FILLED, FILLED, HOLLOW, HOLLOW, HOLLOW]);
+    await test.step("Focus the '2 stars' button and press Space.", async () => {
+      await page.getByRole('button', { name: '2 stars' }).focus();
+      expect(
+        await page
+          .locator('#rating')
+          .evaluate(
+            (el: StarRatingElement) =>
+              el.shadowRoot.activeElement?.getAttribute('aria-label') ?? null,
+          ),
+      ).toBe('2 stars');
+      await page.keyboard.press('Space');
+
+      // expect: The rating value becomes '2'.
+      state = await ratingState();
+      expect(state.value).toBe('2');
+
+      // expect: The first two stars are filled and the last three are hollow.
+      expect(state.glyphs).toEqual([FILLED, FILLED, HOLLOW, HOLLOW, HOLLOW]);
+    });
   });
 });

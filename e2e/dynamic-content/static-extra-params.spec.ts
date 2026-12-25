@@ -30,21 +30,23 @@ test.describe('Dynamic content behavior', () => {
       );
     };
 
-    // 1. Navigate to /dynamic_content?with_content=static&foo=bar.
-    await page.goto('/dynamic_content?with_content=static&foo=bar');
+    await test.step('Navigate to /dynamic_content?with_content=static&foo=bar.', async () => {
+      await page.goto('/dynamic_content?with_content=static&foo=bar');
 
-    // expect: Page renders the 'Dynamic Content' heading and 3 rows.
-    await expect(page.getByRole('heading', { name: 'Dynamic Content', level: 3 })).toBeVisible();
-    await expectStaticRows();
+      // expect: Page renders the 'Dynamic Content' heading and 3 rows.
+      await expect(page.getByRole('heading', { name: 'Dynamic Content', level: 3 })).toBeVisible();
+      await expectStaticRows();
+    });
 
-    // 2. Navigate to /dynamic_content?foo=bar&with_content=static.
-    await page.goto('/dynamic_content?foo=bar&with_content=static');
+    await test.step('Navigate to /dynamic_content?foo=bar&with_content=static.', async () => {
+      await page.goto('/dynamic_content?foo=bar&with_content=static');
 
-    // expect: Static mode still applies regardless of parameter order: row 1 and row 2 show the same fixed images and texts.
-    await expectStaticRows();
+      // expect: Static mode still applies regardless of parameter order: row 1 and row 2 show the same fixed images and texts.
+      await expectStaticRows();
 
-    // expect: No error page or redirect occurs; page title remains 'The Internet'.
-    await expect(page).toHaveURL('/dynamic_content?foo=bar&with_content=static');
-    await expect(page).toHaveTitle('The Internet');
+      // expect: No error page or redirect occurs; page title remains 'The Internet'.
+      await expect(page).toHaveURL('/dynamic_content?foo=bar&with_content=static');
+      await expect(page).toHaveTitle('The Internet');
+    });
   });
 });

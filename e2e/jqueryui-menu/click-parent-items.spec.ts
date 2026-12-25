@@ -12,50 +12,53 @@ test.describe('Page structure and mouse-driven submenus', () => {
     const csvLink = page.locator('#menu a', { hasText: /^CSV$/ });
     const excelLink = page.locator('#menu a', { hasText: /^Excel$/ });
 
-    // 1. Navigate to /jqueryui/menu, hover 'Enabled' and wait for 'Downloads' to become visible.
-    await page.goto('/jqueryui/menu');
-    await enabledLink.hover();
+    await test.step("Navigate to /jqueryui/menu, hover 'Enabled' and wait for 'Downloads' to become visible.", async () => {
+      await page.goto('/jqueryui/menu');
+      await enabledLink.hover();
 
-    // expect: 'Downloads' and 'Back to JQuery UI' are visible and URL has no '#'.
-    await expect(downloadsLink).toBeVisible();
-    await expect(backLink).toBeVisible();
-    await expect(page).toHaveURL('/jqueryui/menu');
+      // expect: 'Downloads' and 'Back to JQuery UI' are visible and URL has no '#'.
+      await expect(downloadsLink).toBeVisible();
+      await expect(backLink).toBeVisible();
+      await expect(page).toHaveURL('/jqueryui/menu');
+    });
 
-    // 2. Click 'Enabled'.
-    await enabledLink.click();
+    await test.step("Click 'Enabled'.", async () => {
+      await enabledLink.click();
 
-    // expect: URL becomes https://the-internet.herokuapp.com/jqueryui/menu# and `location.hash` is ''.
-    await expect(page).toHaveURL('/jqueryui/menu#');
-    expect(await page.evaluate(() => location.hash)).toBe('');
+      // expect: URL becomes https://the-internet.herokuapp.com/jqueryui/menu# and `location.hash` is ''.
+      await expect(page).toHaveURL('/jqueryui/menu#');
+      expect(await page.evaluate(() => location.hash)).toBe('');
 
-    // expect: The Enabled li keeps `ui-state-focus` and its submenu ('Downloads', 'Back to JQuery UI') stays/become visible after the delay.
-    await expect(page.locator('#ui-id-3')).toHaveClass(/ui-state-focus/);
-    await expect(downloadsLink).toBeVisible();
-    await expect(backLink).toBeVisible();
+      // expect: The Enabled li keeps `ui-state-focus` and its submenu ('Downloads', 'Back to JQuery UI') stays/become visible after the delay.
+      await expect(page.locator('#ui-id-3')).toHaveClass(/ui-state-focus/);
+      await expect(downloadsLink).toBeVisible();
+      await expect(backLink).toBeVisible();
 
-    // expect: The page does not navigate away (title remains 'The Internet', heading 'JQueryUI - Menu' remains).
-    await expect(page).toHaveTitle('The Internet');
-    await expect(page.getByRole('heading', { name: 'JQueryUI - Menu', level: 3 })).toBeVisible();
+      // expect: The page does not navigate away (title remains 'The Internet', heading 'JQueryUI - Menu' remains).
+      await expect(page).toHaveTitle('The Internet');
+      await expect(page.getByRole('heading', { name: 'JQueryUI - Menu', level: 3 })).toBeVisible();
+    });
 
-    // 3. Hover 'Downloads', wait for 'PDF', 'CSV' and 'Excel' to become visible, then click 'Downloads'.
-    await downloadsLink.hover();
-    await expect(pdfLink).toBeVisible();
-    await expect(csvLink).toBeVisible();
-    await expect(excelLink).toBeVisible();
-    await downloadsLink.click();
+    await test.step("Hover 'Downloads', wait for 'PDF', 'CSV' and 'Excel' to become visible, then click 'Downloads'.", async () => {
+      await downloadsLink.hover();
+      await expect(pdfLink).toBeVisible();
+      await expect(csvLink).toBeVisible();
+      await expect(excelLink).toBeVisible();
+      await downloadsLink.click();
 
-    // expect: URL remains `https://the-internet.herokuapp.com/jqueryui/menu#` with `location.hash` ''.
-    await expect(page).toHaveURL('/jqueryui/menu#');
-    expect(await page.evaluate(() => location.hash)).toBe('');
+      // expect: URL remains `https://the-internet.herokuapp.com/jqueryui/menu#` with `location.hash` ''.
+      await expect(page).toHaveURL('/jqueryui/menu#');
+      expect(await page.evaluate(() => location.hash)).toBe('');
 
-    // expect: 'PDF', 'CSV', 'Excel' and 'Back to JQuery UI' remain visible (third-level submenu stays open).
-    await expect(pdfLink).toBeVisible();
-    await expect(csvLink).toBeVisible();
-    await expect(excelLink).toBeVisible();
-    await expect(backLink).toBeVisible();
+      // expect: 'PDF', 'CSV', 'Excel' and 'Back to JQuery UI' remain visible (third-level submenu stays open).
+      await expect(pdfLink).toBeVisible();
+      await expect(csvLink).toBeVisible();
+      await expect(excelLink).toBeVisible();
+      await expect(backLink).toBeVisible();
 
-    // expect: The Downloads li keeps `ui-state-focus` and Enabled li keeps `ui-state-active`.
-    await expect(page.locator('#ui-id-4')).toHaveClass(/ui-state-focus/);
-    await expect(page.locator('#ui-id-3')).toHaveClass(/ui-state-active/);
+      // expect: The Downloads li keeps `ui-state-focus` and Enabled li keeps `ui-state-active`.
+      await expect(page.locator('#ui-id-4')).toHaveClass(/ui-state-focus/);
+      await expect(page.locator('#ui-id-3')).toHaveClass(/ui-state-active/);
+    });
   });
 });

@@ -7,59 +7,64 @@ test.describe('SPA Routing', () => {
   test('Clicking the already-active link is a no-op', async ({ page }) => {
     const nav = page.locator('#spa-nav');
 
-    // 1. Navigate to https://the-internet.herokuapp.com/spa, record history.length, and set window.__marker = 'alive'.
-    await page.goto('/spa');
-    const H = await page.evaluate(() => window.history.length);
-    await page.evaluate(() => {
-      window.__marker = 'alive';
+    let H: number;
+
+    await test.step("Navigate to https://the-internet.herokuapp.com/spa, record history.length, and set window.__marker = 'alive'.", async () => {
+      await page.goto('/spa');
+      H = await page.evaluate(() => window.history.length);
+      await page.evaluate(() => {
+        window.__marker = 'alive';
+      });
+
+      // expect: Home is the active view and #page-loads ends with ': 0'.
+      await expect(page.locator('#view-title')).toHaveText('Home');
+      await expect(page.locator('#page-loads')).toHaveText(
+        /Page loaded once; views shown without a reload: 0$/,
+      );
+
+      // expect: history.length is H.
+      expect(H).toBe(await page.evaluate(() => window.history.length));
     });
 
-    // expect: Home is the active view and #page-loads ends with ': 0'.
-    await expect(page.locator('#view-title')).toHaveText('Home');
-    await expect(page.locator('#page-loads')).toHaveText(
-      /Page loaded once; views shown without a reload: 0$/,
-    );
+    await test.step("Click the active 'Home' link.", async () => {
+      await nav.getByRole('link', { name: 'Home' }).click();
 
-    // expect: history.length is H.
-    expect(H).toBe(await page.evaluate(() => window.history.length));
+      // expect: URL remains https://the-internet.herokuapp.com/spa.
+      await expect(page).toHaveURL('/spa');
 
-    // 2. Click the active 'Home' link.
-    await nav.getByRole('link', { name: 'Home' }).click();
+      // expect: #view-title remains 'Home' and #page-loads remains 'Page loaded once; views shown without a reload: 0'.
+      await expect(page.locator('#view-title')).toHaveText('Home');
+      await expect(page.locator('#page-loads')).toHaveText(
+        'Page loaded once; views shown without a reload: 0',
+      );
 
-    // expect: URL remains https://the-internet.herokuapp.com/spa.
-    await expect(page).toHaveURL('/spa');
+      // expect: history.length remains H and window.__marker is 'alive'.
+      expect(await page.evaluate(() => window.history.length)).toBe(H);
+      expect(await page.evaluate(() => window.__marker)).toBe('alive');
+    });
 
-    // expect: #view-title remains 'Home' and #page-loads remains 'Page loaded once; views shown without a reload: 0'.
-    await expect(page.locator('#view-title')).toHaveText('Home');
-    await expect(page.locator('#page-loads')).toHaveText(
-      'Page loaded once; views shown without a reload: 0',
-    );
+    await test.step("Click 'About', then click 'About' again.", async () => {
+      await nav.getByRole('link', { name: 'About' }).click();
 
-    // expect: history.length remains H and window.__marker is 'alive'.
-    expect(await page.evaluate(() => window.history.length)).toBe(H);
-    expect(await page.evaluate(() => window.__marker)).toBe('alive');
+      // expect: After the first click URL is /spa/about, #view-title is 'About', #page-loads ends with ': 1', and history.length is H+1.
+      await expect(page).toHaveURL('/spa/about');
+      await expect(page.locator('#view-title')).toHaveText('About');
+      await expect(page.locator('#page-loads')).toHaveText(
+        /Page loaded once; views shown without a reload: 1$/,
+      );
+      expect(await page.evaluate(() => window.history.length)).toBe(H + 1);
 
-    // 3. Click 'About', then click 'About' again.
-    await nav.getByRole('link', { name: 'About' }).click();
+      await nav.getByRole('link', { name: 'About' }).click();
 
-    // expect: After the first click URL is /spa/about, #view-title is 'About', #page-loads ends with ': 1', and history.length is H+1.
-    await expect(page).toHaveURL('/spa/about');
-    await expect(page.locator('#view-title')).toHaveText('About');
-    await expect(page.locator('#page-loads')).toHaveText(
-      /Page loaded once; views shown without a reload: 1$/,
-    );
-    expect(await page.evaluate(() => window.history.length)).toBe(H + 1);
-
-    await nav.getByRole('link', { name: 'About' }).click();
-
-    // expect: After clicking About again, URL remains /spa/about, #view-title remains 'About',
-    // #page-loads still ends with ': 1', history.length remains H+1, and window.__marker is 'alive'.
-    await expect(page).toHaveURL('/spa/about');
-    await expect(page.locator('#view-title')).toHaveText('About');
-    await expect(page.locator('#page-loads')).toHaveText(
-      /Page loaded once; views shown without a reload: 1$/,
-    );
-    expect(await page.evaluate(() => window.history.length)).toBe(H + 1);
-    expect(await page.evaluate(() => window.__marker)).toBe('alive');
+      // expect: After clicking About again, URL remains /spa/about, #view-title remains 'About',
+      // #page-loads still ends with ': 1', history.length remains H+1, and window.__marker is 'alive'.
+      await expect(page).toHaveURL('/spa/about');
+      await expect(page.locator('#view-title')).toHaveText('About');
+      await expect(page.locator('#page-loads')).toHaveText(
+        /Page loaded once; views shown without a reload: 1$/,
+      );
+      expect(await page.evaluate(() => window.history.length)).toBe(H + 1);
+      expect(await page.evaluate(() => window.__marker)).toBe('alive');
+    });
   });
 });

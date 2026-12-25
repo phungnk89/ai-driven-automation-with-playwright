@@ -2,42 +2,46 @@
 // seed: e2e/seed.spec.ts
 
 import { test, expect } from '../../fixtures/baseTest';
-import { type Dialog } from '@playwright/test';
 
 test.describe('Right-Click Alert Behavior', () => {
   test('Right-click inside the box triggers an alert with the expected message', async ({
     page,
   }) => {
-    // 1. Navigate to https://the-internet.herokuapp.com/context_menu and wait for the page to be ready, with a dialog listener attached.
-    const observedDialogs: Dialog[] = [];
-    page.on('dialog', (dialog) => {
-      observedDialogs.push(dialog);
+    let observedDialogs: import('@playwright/test').Dialog[];
+    let hotSpot: import('@playwright/test').Locator;
+
+    await test.step('Navigate to https://the-internet.herokuapp.com/context_menu and wait for the page to be ready, with a dialog listener...', async () => {
+      observedDialogs = [];
+      page.on('dialog', (dialog) => {
+        observedDialogs.push(dialog);
+      });
+
+      await page.goto('/context_menu');
+      hotSpot = page.locator('#hot-spot');
+
+      // expect: div#hot-spot is visible and no dialog has appeared yet.
+      await expect(hotSpot).toBeVisible();
+      expect(observedDialogs).toHaveLength(0);
     });
 
-    await page.goto('/context_menu');
-    const hotSpot = page.locator('#hot-spot');
+    await test.step("Right-click in the center of div#hot-spot (`locator('#hot-spot').click({ button: 'right' })`) and inspect the dialog...", async () => {
+      const dialogPromise = page.waitForEvent('dialog');
+      const clickPromise = hotSpot.click({ button: 'right' });
+      const dialog = await dialogPromise;
 
-    // expect: div#hot-spot is visible and no dialog has appeared yet.
-    await expect(hotSpot).toBeVisible();
-    expect(observedDialogs).toHaveLength(0);
+      // expect: A dialog event is emitted.
+      expect(observedDialogs).toHaveLength(1);
 
-    // 2. Right-click in the center of div#hot-spot (`locator('#hot-spot').click({ button: 'right' })`) and inspect the dialog before accepting it.
-    const dialogPromise = page.waitForEvent('dialog');
-    const clickPromise = hotSpot.click({ button: 'right' });
-    const dialog = await dialogPromise;
+      // expect: The dialog type is 'alert' and its message is exactly 'You selected a context menu'.
+      expect(dialog.type()).toBe('alert');
+      expect(dialog.message()).toBe('You selected a context menu');
 
-    // expect: A dialog event is emitted.
-    expect(observedDialogs).toHaveLength(1);
+      await dialog.accept();
+      await clickPromise;
 
-    // expect: The dialog type is 'alert' and its message is exactly 'You selected a context menu'.
-    expect(dialog.type()).toBe('alert');
-    expect(dialog.message()).toBe('You selected a context menu');
-
-    await dialog.accept();
-    await clickPromise;
-
-    // expect: After accepting the dialog, the page URL is still https://the-internet.herokuapp.com/context_menu and heading 'Context Menu' remains visible.
-    await expect(page).toHaveURL('/context_menu');
-    await expect(page.getByRole('heading', { level: 3, name: 'Context Menu' })).toBeVisible();
+      // expect: After accepting the dialog, the page URL is still https://the-internet.herokuapp.com/context_menu and heading 'Context Menu' remains visible.
+      await expect(page).toHaveURL('/context_menu');
+      await expect(page.getByRole('heading', { level: 3, name: 'Context Menu' })).toBeVisible();
+    });
   });
 });

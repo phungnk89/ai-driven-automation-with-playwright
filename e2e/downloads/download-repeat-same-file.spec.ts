@@ -29,29 +29,38 @@ test.describe('File Downloader', () => {
     expect(uploadResponse.status()).toBe(200);
     await expect(page.getByRole('heading', { level: 3, name: 'File Uploaded!' })).toBeVisible();
 
-    // 1. Navigate to https://the-internet.herokuapp.com/download and verify the "File Downloader" heading is visible.
-    await page.goto('/download');
-    await expect(page.getByRole('heading', { name: 'File Downloader' })).toBeVisible();
+    let link: import('@playwright/test').Locator;
+    let downloadPromise: Promise<import('@playwright/test').Download>;
+    let firstDownload: import('@playwright/test').Download;
+    let secondDownload: import('@playwright/test').Download;
 
-    // 2. Click the link with text "hello.txt" and verify a download is initiated and completes with the suggested file name "hello.txt".
-    const link = page.getByRole('link', { name: 'hello.txt' });
-    await expect(link).toBeVisible();
-    let downloadPromise = page.waitForEvent('download');
-    await link.click();
-    const firstDownload = await downloadPromise;
-    expect(firstDownload.suggestedFilename()).toBe('hello.txt');
+    await test.step('Navigate to https://the-internet.herokuapp.com/download and verify the "File Downloader" heading is visible.', async () => {
+      await page.goto('/download');
+      await expect(page.getByRole('heading', { name: 'File Downloader' })).toBeVisible();
+    });
 
-    // 3. Click the link with text "hello.txt" again and verify a second download is initiated and completes with the suggested file name "hello.txt".
-    downloadPromise = page.waitForEvent('download');
-    await link.click();
-    const secondDownload = await downloadPromise;
-    expect(secondDownload.suggestedFilename()).toBe('hello.txt');
+    await test.step('Click the link with text "hello.txt" and verify a download is initiated and completes with the suggested file name "h...', async () => {
+      link = page.getByRole('link', { name: 'hello.txt' });
+      await expect(link).toBeVisible();
+      downloadPromise = page.waitForEvent('download');
+      await link.click();
+      firstDownload = await downloadPromise;
+      expect(firstDownload.suggestedFilename()).toBe('hello.txt');
+    });
 
-    // 4. Save both downloads and verify they have identical content (same size and bytes).
-    const firstPath = path.join(downloadDir, 'hello-first.txt');
-    const secondPath = path.join(downloadDir, 'hello-second.txt');
-    await firstDownload.saveAs(firstPath);
-    await secondDownload.saveAs(secondPath);
-    expect(readFileSync(firstPath)).toEqual(readFileSync(secondPath));
+    await test.step('Click the link with text "hello.txt" again and verify a second download is initiated and completes with the suggested...', async () => {
+      downloadPromise = page.waitForEvent('download');
+      await link.click();
+      secondDownload = await downloadPromise;
+      expect(secondDownload.suggestedFilename()).toBe('hello.txt');
+    });
+
+    await test.step('Save both downloads and verify they have identical content (same size and bytes).', async () => {
+      const firstPath = path.join(downloadDir, 'hello-first.txt');
+      const secondPath = path.join(downloadDir, 'hello-second.txt');
+      await firstDownload.saveAs(firstPath);
+      await secondDownload.saveAs(secondPath);
+      expect(readFileSync(firstPath)).toEqual(readFileSync(secondPath));
+    });
   });
 });

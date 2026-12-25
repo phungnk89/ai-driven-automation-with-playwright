@@ -7,45 +7,51 @@ test.describe('Initial state and pointer selection', () => {
   test('Selecting a color by clicking its input updates the result and exclusivity', async ({
     page,
   }) => {
-    // 1. Navigate to /radio_buttons.
-    await page.goto('/radio_buttons');
-    const result = page.locator('#result');
-    const form = page.locator('form#radio-buttons');
+    let result: import('@playwright/test').Locator;
+    let form: import('@playwright/test').Locator;
 
-    // expect: #result is Color: blue, Sport: none.
-    await expect(result).toHaveText('Color: blue, Sport: none');
+    await test.step('Navigate to /radio_buttons.', async () => {
+      await page.goto('/radio_buttons');
+      result = page.locator('#result');
+      form = page.locator('form#radio-buttons');
 
-    // 2. Click #green.
-    await page.locator('#green').click();
+      // expect: #result is Color: blue, Sport: none.
+      await expect(result).toHaveText('Color: blue, Sport: none');
+    });
 
-    // expect: #result becomes Color: green, Sport: none.
-    await expect(result).toHaveText('Color: green, Sport: none');
+    await test.step('Click #green.', async () => {
+      await page.locator('#green').click();
 
-    // expect: #green is checked; #blue and #red are not checked.
-    await expect(page.locator('#green')).toBeChecked();
-    await expect(page.locator('#blue')).not.toBeChecked();
-    await expect(page.locator('#red')).not.toBeChecked();
+      // expect: #result becomes Color: green, Sport: none.
+      await expect(result).toHaveText('Color: green, Sport: none');
 
-    // expect: Only one radio in the color group is checked, and only one radio overall is checked.
-    await expect(form.locator('input[name="color"]:checked')).toHaveCount(1);
-    await expect(form.locator('input[type="radio"]:checked')).toHaveCount(1);
+      // expect: #green is checked; #blue and #red are not checked.
+      await expect(page.locator('#green')).toBeChecked();
+      await expect(page.locator('#blue')).not.toBeChecked();
+      await expect(page.locator('#red')).not.toBeChecked();
 
-    // expect: #green has a checked attribute and #blue does not.
-    expect(await page.locator('#green').evaluate((el) => el.hasAttribute('checked'))).toBe(true);
-    expect(await page.locator('#blue').evaluate((el) => el.hasAttribute('checked'))).toBe(false);
+      // expect: Only one radio in the color group is checked, and only one radio overall is checked.
+      await expect(form.locator('input[name="color"]:checked')).toHaveCount(1);
+      await expect(form.locator('input[type="radio"]:checked')).toHaveCount(1);
 
-    // 3. Click #red.
-    await page.locator('#red').click();
+      // expect: #green has a checked attribute and #blue does not.
+      expect(await page.locator('#green').evaluate((el) => el.hasAttribute('checked'))).toBe(true);
+      expect(await page.locator('#blue').evaluate((el) => el.hasAttribute('checked'))).toBe(false);
+    });
 
-    // expect: #result becomes Color: red, Sport: none.
-    await expect(result).toHaveText('Color: red, Sport: none');
+    await test.step('Click #red.', async () => {
+      await page.locator('#red').click();
 
-    // expect: #red is checked; #green and #blue are not checked.
-    await expect(page.locator('#red')).toBeChecked();
-    await expect(page.locator('#green')).not.toBeChecked();
-    await expect(page.locator('#blue')).not.toBeChecked();
+      // expect: #result becomes Color: red, Sport: none.
+      await expect(result).toHaveText('Color: red, Sport: none');
 
-    // expect: Exactly one radio overall is checked.
-    await expect(form.locator('input[type="radio"]:checked')).toHaveCount(1);
+      // expect: #red is checked; #green and #blue are not checked.
+      await expect(page.locator('#red')).toBeChecked();
+      await expect(page.locator('#green')).not.toBeChecked();
+      await expect(page.locator('#blue')).not.toBeChecked();
+
+      // expect: Exactly one radio overall is checked.
+      await expect(form.locator('input[type="radio"]:checked')).toHaveCount(1);
+    });
   });
 });

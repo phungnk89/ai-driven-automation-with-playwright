@@ -10,51 +10,56 @@ test.describe('Focus, typing and edge behavior', () => {
     const target = page.locator('#target');
     const result = page.locator('#result');
 
-    // 1. Navigate to /key_presses.
-    await page.goto('/key_presses');
+    await test.step('Navigate to /key_presses.', async () => {
+      await page.goto('/key_presses');
+    });
 
-    // 2. Click the page heading (`h3`) so focus leaves any form control, then press `a`.
-    await page.getByRole('heading', { name: 'Key Presses', level: 3 }).click();
-    await page.keyboard.press('a');
+    await test.step('Click the page heading (`h3`) so focus leaves any form control, then press `a`.', async () => {
+      await page.getByRole('heading', { name: 'Key Presses', level: 3 }).click();
+      await page.keyboard.press('a');
 
-    // expect: `#result` shows 'You entered: A'.
-    await expect(result).toHaveText('You entered: A');
+      // expect: `#result` shows 'You entered: A'.
+      await expect(result).toHaveText('You entered: A');
 
-    // expect: `#target` value remains empty (the key was not typed into the input).
-    await expect(target).toHaveValue('');
+      // expect: `#target` value remains empty (the key was not typed into the input).
+      await expect(target).toHaveValue('');
+    });
 
-    // 3. Press `ArrowDown` with the heading still focused, then press `a` and `b`.
-    await page.keyboard.press('ArrowDown');
+    await test.step('Press `ArrowDown` with the heading still focused, then press `a` and `b`.', async () => {
+      await page.keyboard.press('ArrowDown');
 
-    // expect: After ArrowDown, `#result` shows 'You entered: DOWN'.
-    await expect(result).toHaveText('You entered: DOWN');
+      // expect: After ArrowDown, `#result` shows 'You entered: DOWN'.
+      await expect(result).toHaveText('You entered: DOWN');
 
-    await page.keyboard.press('a');
-    await page.keyboard.press('b');
+      await page.keyboard.press('a');
+      await page.keyboard.press('b');
 
-    // expect: After `a` then `b`, `#result` shows 'You entered: B' (only the last key is displayed).
-    await expect(result).toHaveText('You entered: B');
+      // expect: After `a` then `b`, `#result` shows 'You entered: B' (only the last key is displayed).
+      await expect(result).toHaveText('You entered: B');
 
-    // expect: `#target` value is still empty.
-    await expect(target).toHaveValue('');
+      // expect: `#target` value is still empty.
+      await expect(target).toHaveValue('');
+    });
 
-    // 4. Set `#target` value to 'abc' with `fill('abc')`.
-    await target.fill('abc');
+    await test.step("Set `#target` value to 'abc' with `fill('abc')`.", async () => {
+      await target.fill('abc');
 
-    // expect: `#target` value is 'abc'.
-    await expect(target).toHaveValue('abc');
+      // expect: `#target` value is 'abc'.
+      await expect(target).toHaveValue('abc');
 
-    // expect: `#result` remains 'You entered: B' because `fill()` does not dispatch keydown events.
-    await expect(result).toHaveText('You entered: B');
+      // expect: `#result` remains 'You entered: B' because `fill()` does not dispatch keydown events.
+      await expect(result).toHaveText('You entered: B');
+    });
 
-    // 5. Focus `#target` and press `x`.
-    await target.focus();
-    await page.keyboard.press('x');
+    await test.step('Focus `#target` and press `x`.', async () => {
+      await target.focus();
+      await page.keyboard.press('x');
 
-    // expect: `#target` value is 'abcx'.
-    await expect(target).toHaveValue('abcx');
+      // expect: `#target` value is 'abcx'.
+      await expect(target).toHaveValue('abcx');
 
-    // expect: `#result` shows 'You entered: X'.
-    await expect(result).toHaveText('You entered: X');
+      // expect: `#result` shows 'You entered: X'.
+      await expect(result).toHaveText('You entered: X');
+    });
   });
 });

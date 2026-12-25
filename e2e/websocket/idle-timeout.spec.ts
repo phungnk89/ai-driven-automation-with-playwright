@@ -16,55 +16,60 @@ test.describe('Message limits and server-initiated closes', () => {
     const items = page.locator('#messages li');
     const receivedItems = page.locator('#messages li.message.received');
 
-    // 1. Navigate to /websocket, click 'Connect' and wait for #connection text 'Connected'.
-    await page.goto('/websocket');
-    await connect.click();
-    await expect(connection).toHaveText('Connected');
-    const connectedAt = Date.now();
+    let connectedAt: number;
 
-    // expect: #messages shows only the greeting; #message is enabled.
-    await expect(items).toHaveCount(1);
-    await expect(receivedItems).toHaveCount(1);
-    await expect(receivedItems.first()).toHaveText(greeting);
-    await expect(input).toBeEnabled();
+    await test.step("Navigate to /websocket, click 'Connect' and wait for #connection text 'Connected'.", async () => {
+      await page.goto('/websocket');
+      await connect.click();
+      await expect(connection).toHaveText('Connected');
+      connectedAt = Date.now();
 
-    // expect: Allow an increased test timeout (e.g. 60 seconds) because this scenario waits about 30 seconds.
+      // expect: #messages shows only the greeting; #message is enabled.
+      await expect(items).toHaveCount(1);
+      await expect(receivedItems).toHaveCount(1);
+      await expect(receivedItems.first()).toHaveText(greeting);
+      await expect(input).toBeEnabled();
 
-    // 2. Do not send any message; wait for #connection text to start with 'Disconnected'.
-    await expect(connection).toHaveText(/^Disconnected/, { timeout: 45000 });
-    const elapsed = Date.now() - connectedAt;
+      // expect: Allow an increased test timeout (e.g. 60 seconds) because this scenario waits about 30 seconds.
+    });
 
-    // expect: The close occurs about 30 seconds after connecting (observed at roughly 30.7 seconds).
-    expect(elapsed).toBeGreaterThanOrEqual(25000);
+    await test.step("Do not send any message; wait for #connection text to start with 'Disconnected'.", async () => {
+      await expect(connection).toHaveText(/^Disconnected/, { timeout: 45000 });
+      const elapsed = Date.now() - connectedAt;
 
-    // expect: #connection exact text is 'Disconnected (code 1000: No messages for 30 seconds)'.
-    await expect(connection).toHaveText(closedStatus);
+      // expect: The close occurs about 30 seconds after connecting (observed at roughly 30.7 seconds).
+      expect(elapsed).toBeGreaterThanOrEqual(25000);
 
-    // expect: #connect is enabled; #disconnect, #message and #send are disabled.
-    await expect(connect).toBeEnabled();
-    await expect(disconnect).toBeDisabled();
-    await expect(input).toBeDisabled();
-    await expect(send).toBeDisabled();
+      // expect: #connection exact text is 'Disconnected (code 1000: No messages for 30 seconds)'.
+      await expect(connection).toHaveText(closedStatus);
 
-    // expect: #messages still contains only the greeting received item (1 item); no echo items were added.
-    await expect(items).toHaveCount(1);
-    await expect(receivedItems).toHaveCount(1);
-    await expect(receivedItems.first()).toHaveText(greeting);
+      // expect: #connect is enabled; #disconnect, #message and #send are disabled.
+      await expect(connect).toBeEnabled();
+      await expect(disconnect).toBeDisabled();
+      await expect(input).toBeDisabled();
+      await expect(send).toBeDisabled();
 
-    // 3. Click 'Connect' again and wait for #connection text 'Connected'.
-    await connect.click();
-    await expect(connection).toHaveText('Connected');
+      // expect: #messages still contains only the greeting received item (1 item); no echo items were added.
+      await expect(items).toHaveCount(1);
+      await expect(receivedItems).toHaveCount(1);
+      await expect(receivedItems.first()).toHaveText(greeting);
+    });
 
-    // expect: #messages shows exactly 1 received greeting item.
-    await expect(items).toHaveCount(1);
-    await expect(receivedItems).toHaveCount(1);
-    await expect(receivedItems.first()).toHaveText(greeting);
+    await test.step("Click 'Connect' again and wait for #connection text 'Connected'.", async () => {
+      await connect.click();
+      await expect(connection).toHaveText('Connected');
 
-    // expect: Fill #message with 'after-idle' and click 'Send' and wait for the echo; #messages shows received 'Echo: after-idle' and #connection stays 'Connected'.
-    await input.fill('after-idle');
-    await send.click();
-    await expect(receivedItems).toHaveCount(2, { timeout: 10000 });
-    await expect(receivedItems.last()).toHaveText('Echo: after-idle');
-    await expect(connection).toHaveText('Connected');
+      // expect: #messages shows exactly 1 received greeting item.
+      await expect(items).toHaveCount(1);
+      await expect(receivedItems).toHaveCount(1);
+      await expect(receivedItems.first()).toHaveText(greeting);
+
+      // expect: Fill #message with 'after-idle' and click 'Send' and wait for the echo; #messages shows received 'Echo: after-idle' and #connection stays 'Connected'.
+      await input.fill('after-idle');
+      await send.click();
+      await expect(receivedItems).toHaveCount(2, { timeout: 10000 });
+      await expect(receivedItems.last()).toHaveText('Echo: after-idle');
+      await expect(connection).toHaveText('Connected');
+    });
   });
 });

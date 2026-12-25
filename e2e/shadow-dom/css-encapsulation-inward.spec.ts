@@ -5,14 +5,19 @@ import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Shadow DOM Component', () => {
   test('CSS Encapsulation (Inward)', async ({ page }) => {
-    // 1. Navigate to https://the-internet.herokuapp.com/shadowdom.
-    await page.goto('/shadowdom');
+    let paragraph: import('@playwright/test').Locator;
 
-    // 2. Read the computed color and background-color of the first component's shadow-root paragraph.
-    const paragraph = page.locator('my-paragraph').first().locator('p');
+    await test.step('Navigate to https://the-internet.herokuapp.com/shadowdom.', async () => {
+      await page.goto('/shadowdom');
+    });
 
-    // 3. Verify the computed styles are white text and #666 background.
-    await expect(paragraph).toHaveCSS('color', 'rgb(255, 255, 255)');
-    await expect(paragraph).toHaveCSS('background-color', 'rgb(102, 102, 102)');
+    await test.step("Read the computed color and background-color of the first component's shadow-root paragraph.", async () => {
+      paragraph = page.locator('my-paragraph').first().locator('p');
+    });
+
+    await test.step('Verify the computed styles are white text and #666 background.', async () => {
+      await expect(paragraph).toHaveCSS('color', 'rgb(255, 255, 255)');
+      await expect(paragraph).toHaveCSS('background-color', 'rgb(102, 102, 102)');
+    });
   });
 });

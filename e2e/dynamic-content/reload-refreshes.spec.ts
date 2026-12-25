@@ -23,52 +23,58 @@ test.describe('Dynamic content behavior', () => {
       b: Array<{ src: string | null; text: string }>,
     ) => a.some((row, i) => row.src !== b[i].src || row.text !== b[i].text);
 
-    // 1. Navigate to /dynamic_content and record the 3 rows' image src and text.
-    await page.goto('/dynamic_content');
-    const first = await readRows();
+    let first: { src: string | null; text: string }[];
+    let second: { src: string | null; text: string }[];
 
-    // expect: 3 rows are visible with non-empty text and loaded images.
-    for (let i = 0; i < 3; i++) {
-      await expect(rows.nth(i)).toBeVisible();
-      expect(first[i].text.length).toBeGreaterThan(0);
-      await expect
-        .poll(async () =>
-          rows
-            .nth(i)
-            .locator('img')
-            .evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0),
-        )
-        .toBe(true);
-    }
+    await test.step("Navigate to /dynamic_content and record the 3 rows' image src and text.", async () => {
+      await page.goto('/dynamic_content');
+      first = await readRows();
 
-    // 2. Reload the page once.
-    await page.reload();
+      // expect: 3 rows are visible with non-empty text and loaded images.
+      for (let i = 0; i < 3; i++) {
+        await expect(rows.nth(i)).toBeVisible();
+        expect(first[i].text.length).toBeGreaterThan(0);
+        await expect
+          .poll(async () =>
+            rows
+              .nth(i)
+              .locator('img')
+              .evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0),
+          )
+          .toBe(true);
+      }
+    });
 
-    // expect: Heading 'Dynamic Content' is still visible and there are still exactly 3 rows.
-    await expect(page.getByRole('heading', { name: 'Dynamic Content', level: 3 })).toBeVisible();
-    const second = await readRows();
+    await test.step('Reload the page once.', async () => {
+      await page.reload();
 
-    // expect: At least one row's text or image src differs from the recorded snapshot.
-    expect(differs(second, first)).toBe(true);
+      // expect: Heading 'Dynamic Content' is still visible and there are still exactly 3 rows.
+      await expect(page.getByRole('heading', { name: 'Dynamic Content', level: 3 })).toBeVisible();
+      second = await readRows();
 
-    // 3. Reload the page a second time.
-    await page.reload();
-    const third = await readRows();
+      // expect: At least one row's text or image src differs from the recorded snapshot.
+      expect(differs(second, first)).toBe(true);
+    });
 
-    // expect: Content differs from at least one of the previous loads.
-    expect(differs(third, second) || differs(third, first)).toBe(true);
+    await test.step('Reload the page a second time.', async () => {
+      await page.reload();
+      const third = await readRows();
 
-    // expect: Row count remains 3 and all images still load with naturalWidth > 0.
-    await expect(rows).toHaveCount(3);
-    for (let i = 0; i < 3; i++) {
-      await expect
-        .poll(async () =>
-          rows
-            .nth(i)
-            .locator('img')
-            .evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0),
-        )
-        .toBe(true);
-    }
+      // expect: Content differs from at least one of the previous loads.
+      expect(differs(third, second) || differs(third, first)).toBe(true);
+
+      // expect: Row count remains 3 and all images still load with naturalWidth > 0.
+      await expect(rows).toHaveCount(3);
+      for (let i = 0; i < 3; i++) {
+        await expect
+          .poll(async () =>
+            rows
+              .nth(i)
+              .locator('img')
+              .evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0),
+          )
+          .toBe(true);
+      }
+    });
   });
 });

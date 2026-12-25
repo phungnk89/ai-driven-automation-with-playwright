@@ -5,70 +5,75 @@ import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('SPA Routing', () => {
   test('Direct loading each SPA route renders the matching view', async ({ page }) => {
-    // 1. Navigate directly to https://the-internet.herokuapp.com/spa/about.
-    let response = await page.goto('/spa/about');
+    let response: import('@playwright/test').Response | null;
 
-    // expect: Response status is 200 and page title is 'The Internet'.
-    expect(response?.status()).toBe(200);
-    await expect(page).toHaveTitle('The Internet');
+    await test.step('Navigate directly to https://the-internet.herokuapp.com/spa/about.', async () => {
+      response = await page.goto('/spa/about');
 
-    // expect: URL is https://the-internet.herokuapp.com/spa/about.
-    await expect(page).toHaveURL('/spa/about');
+      // expect: Response status is 200 and page title is 'The Internet'.
+      expect(response?.status()).toBe(200);
+      await expect(page).toHaveTitle('The Internet');
 
-    // expect: Heading 'SPA Routing' is visible.
-    await expect(page.getByRole('heading', { name: 'SPA Routing', level: 3 })).toBeVisible();
+      // expect: URL is https://the-internet.herokuapp.com/spa/about.
+      await expect(page).toHaveURL('/spa/about');
 
-    // expect: #view-title reads 'About' and #view-text reads 'This view was drawn by JavaScript.'.
-    await expect(page.locator('#view-title')).toHaveText('About');
-    await expect(page.locator('#view-text')).toHaveText('This view was drawn by JavaScript.');
+      // expect: Heading 'SPA Routing' is visible.
+      await expect(page.getByRole('heading', { name: 'SPA Routing', level: 3 })).toBeVisible();
 
-    // expect: #page-loads reads 'Page loaded once; views shown without a reload: 0'.
-    await expect(page.locator('#page-loads')).toHaveText(
-      'Page loaded once; views shown without a reload: 0',
-    );
+      // expect: #view-title reads 'About' and #view-text reads 'This view was drawn by JavaScript.'.
+      await expect(page.locator('#view-title')).toHaveText('About');
+      await expect(page.locator('#view-text')).toHaveText('This view was drawn by JavaScript.');
 
-    // expect: About has aria-current="page".
-    await expect(page.locator('#spa-nav').getByRole('link', { name: 'About' })).toHaveAttribute(
-      'aria-current',
-      'page',
-    );
+      // expect: #page-loads reads 'Page loaded once; views shown without a reload: 0'.
+      await expect(page.locator('#page-loads')).toHaveText(
+        'Page loaded once; views shown without a reload: 0',
+      );
 
-    // 2. Navigate directly to https://the-internet.herokuapp.com/spa/contact.
-    response = await page.goto('/spa/contact');
+      // expect: About has aria-current="page".
+      await expect(page.locator('#spa-nav').getByRole('link', { name: 'About' })).toHaveAttribute(
+        'aria-current',
+        'page',
+      );
+    });
 
-    // expect: Response status is 200.
-    expect(response?.status()).toBe(200);
+    await test.step('Navigate directly to https://the-internet.herokuapp.com/spa/contact.', async () => {
+      response = await page.goto('/spa/contact');
 
-    // expect: #view-title reads 'Contact' and #view-text reads 'Write to us at contact@example.com.'.
-    await expect(page.locator('#view-title')).toHaveText('Contact');
-    await expect(page.locator('#view-text')).toHaveText('Write to us at contact@example.com.');
+      // expect: Response status is 200.
+      expect(response?.status()).toBe(200);
 
-    // expect: #page-loads ends with ': 0' and Contact has aria-current="page".
-    await expect(page.locator('#page-loads')).toHaveText(
-      /Page loaded once; views shown without a reload: 0$/,
-    );
-    await expect(page.locator('#spa-nav').getByRole('link', { name: 'Contact' })).toHaveAttribute(
-      'aria-current',
-      'page',
-    );
+      // expect: #view-title reads 'Contact' and #view-text reads 'Write to us at contact@example.com.'.
+      await expect(page.locator('#view-title')).toHaveText('Contact');
+      await expect(page.locator('#view-text')).toHaveText('Write to us at contact@example.com.');
 
-    // 3. Navigate directly to https://the-internet.herokuapp.com/spa.
-    response = await page.goto('/spa');
+      // expect: #page-loads ends with ': 0' and Contact has aria-current="page".
+      await expect(page.locator('#page-loads')).toHaveText(
+        /Page loaded once; views shown without a reload: 0$/,
+      );
+      await expect(page.locator('#spa-nav').getByRole('link', { name: 'Contact' })).toHaveAttribute(
+        'aria-current',
+        'page',
+      );
+    });
 
-    // expect: Response status is 200.
-    expect(response?.status()).toBe(200);
+    await test.step('Navigate directly to https://the-internet.herokuapp.com/spa.', async () => {
+      response = await page.goto('/spa');
 
-    // expect: #view-title reads 'Home' and #view-text reads 'Welcome to the single-page app.'.
-    await expect(page.locator('#view-title')).toHaveText('Home');
-    await expect(page.locator('#view-text')).toHaveText('Welcome to the single-page app.');
+      // expect: Response status is 200.
+      expect(response?.status()).toBe(200);
 
-    // expect: #page-loads ends with ': 0' and Home has aria-current="page".
-    await expect(page.locator('#page-loads')).toHaveText(
-      /Page loaded once; views shown without a reload: 0$/,
-    );
-    await expect(page.locator('#spa-nav').getByRole('link', { name: 'Home' })).toHaveAttribute(
-      'aria-current',
-      'page',
-    );
+      // expect: #view-title reads 'Home' and #view-text reads 'Welcome to the single-page app.'.
+      await expect(page.locator('#view-title')).toHaveText('Home');
+      await expect(page.locator('#view-text')).toHaveText('Welcome to the single-page app.');
+
+      // expect: #page-loads ends with ': 0' and Home has aria-current="page".
+      await expect(page.locator('#page-loads')).toHaveText(
+        /Page loaded once; views shown without a reload: 0$/,
+      );
+      await expect(page.locator('#spa-nav').getByRole('link', { name: 'Home' })).toHaveAttribute(
+        'aria-current',
+        'page',
+      );
+    });
   });
 });

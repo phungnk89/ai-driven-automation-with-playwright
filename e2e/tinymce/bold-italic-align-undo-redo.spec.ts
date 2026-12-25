@@ -13,70 +13,79 @@ test.describe('Editing and formatting', () => {
     const undo = toolbar.locator('button[aria-label="Undo"]');
     const redo = toolbar.locator('button[aria-label="Redo"]');
 
-    // 1. Navigate to /tinymce, wait for the editor, replace the content with "Hello TinyMCE world" (body click, ControlOrMeta+A, type) and select all text with ControlOrMeta+A.
-    await page.goto('/tinymce');
-    await expect(page.locator('.tox-tinymce')).toBeVisible();
-    await expect(body).toHaveText('Your content goes here.');
-    await body.click();
-    await page.keyboard.press('ControlOrMeta+A');
-    await page.keyboard.type('Hello TinyMCE world');
-    await page.keyboard.press('ControlOrMeta+A');
+    await test.step('Navigate to /tinymce, wait for the editor, replace the content with "Hello TinyMCE world" (body click, ControlOrMeta+...', async () => {
+      await page.goto('/tinymce');
+      await expect(page.locator('.tox-tinymce')).toBeVisible();
+      await expect(body).toHaveText('Your content goes here.');
+      await body.click();
+      await page.keyboard.press('ControlOrMeta+A');
+      await page.keyboard.type('Hello TinyMCE world');
+      await page.keyboard.press('ControlOrMeta+A');
 
-    // expect: Iframe body innerHTML is `<p>Hello TinyMCE world</p>`.
-    await expect(body).toHaveJSProperty('innerHTML', '<p>Hello TinyMCE world</p>');
+      // expect: Iframe body innerHTML is `<p>Hello TinyMCE world</p>`.
+      await expect(body).toHaveJSProperty('innerHTML', '<p>Hello TinyMCE world</p>');
+    });
 
-    // 2. Click the "Bold" toolbar button.
-    await bold.click();
+    await test.step('Click the "Bold" toolbar button.', async () => {
+      await bold.click();
 
-    // expect: Iframe body innerHTML is `<p><strong>Hello TinyMCE world</strong></p>`.
-    await expect(body).toHaveJSProperty('innerHTML', '<p><strong>Hello TinyMCE world</strong></p>');
+      // expect: Iframe body innerHTML is `<p><strong>Hello TinyMCE world</strong></p>`.
+      await expect(body).toHaveJSProperty(
+        'innerHTML',
+        '<p><strong>Hello TinyMCE world</strong></p>',
+      );
 
-    // expect: The "Bold" button has aria-pressed "true".
-    await expect(bold).toHaveAttribute('aria-pressed', 'true');
+      // expect: The "Bold" button has aria-pressed "true".
+      await expect(bold).toHaveAttribute('aria-pressed', 'true');
 
-    // expect: The "Undo" button has aria-disabled "false".
-    await expect(undo).toHaveAttribute('aria-disabled', 'false');
+      // expect: The "Undo" button has aria-disabled "false".
+      await expect(undo).toHaveAttribute('aria-disabled', 'false');
+    });
 
-    // 3. Click the "Italic" toolbar button.
-    await italic.click();
+    await test.step('Click the "Italic" toolbar button.', async () => {
+      await italic.click();
 
-    // expect: Iframe body innerHTML is `<p><em><strong>Hello TinyMCE world</strong></em></p>`.
-    await expect(body).toHaveJSProperty(
-      'innerHTML',
-      '<p><em><strong>Hello TinyMCE world</strong></em></p>',
-    );
+      // expect: Iframe body innerHTML is `<p><em><strong>Hello TinyMCE world</strong></em></p>`.
+      await expect(body).toHaveJSProperty(
+        'innerHTML',
+        '<p><em><strong>Hello TinyMCE world</strong></em></p>',
+      );
 
-    // expect: The "Italic" button has aria-pressed "true".
-    await expect(italic).toHaveAttribute('aria-pressed', 'true');
+      // expect: The "Italic" button has aria-pressed "true".
+      await expect(italic).toHaveAttribute('aria-pressed', 'true');
+    });
 
-    // 4. Click the "Align center" toolbar button.
-    await alignCenter.click();
+    await test.step('Click the "Align center" toolbar button.', async () => {
+      await alignCenter.click();
 
-    // expect: Iframe body innerHTML is `<p style="text-align: center;" data-mce-style="text-align: center;"><em><strong>Hello TinyMCE world</strong></em></p>`.
-    await expect(body).toHaveJSProperty(
-      'innerHTML',
-      '<p style="text-align: center;" data-mce-style="text-align: center;"><em><strong>Hello TinyMCE world</strong></em></p>',
-    );
+      // expect: Iframe body innerHTML is `<p style="text-align: center;" data-mce-style="text-align: center;"><em><strong>Hello TinyMCE world</strong></em></p>`.
+      await expect(body).toHaveJSProperty(
+        'innerHTML',
+        '<p style="text-align: center;" data-mce-style="text-align: center;"><em><strong>Hello TinyMCE world</strong></em></p>',
+      );
 
-    // expect: The "Align center" button has aria-pressed "true".
-    await expect(alignCenter).toHaveAttribute('aria-pressed', 'true');
+      // expect: The "Align center" button has aria-pressed "true".
+      await expect(alignCenter).toHaveAttribute('aria-pressed', 'true');
+    });
 
-    // 5. Click "Undo".
-    await undo.click();
+    await test.step('Click "Undo".', async () => {
+      await undo.click();
 
-    // expect: Iframe body innerHTML returns to `<p><em><strong>Hello TinyMCE world</strong></em></p>` (center alignment removed, bold and italic preserved).
-    await expect(body).toHaveJSProperty(
-      'innerHTML',
-      '<p><em><strong>Hello TinyMCE world</strong></em></p>',
-    );
+      // expect: Iframe body innerHTML returns to `<p><em><strong>Hello TinyMCE world</strong></em></p>` (center alignment removed, bold and italic preserved).
+      await expect(body).toHaveJSProperty(
+        'innerHTML',
+        '<p><em><strong>Hello TinyMCE world</strong></em></p>',
+      );
+    });
 
-    // 6. Click "Redo".
-    await redo.click();
+    await test.step('Click "Redo".', async () => {
+      await redo.click();
 
-    // expect: Iframe body innerHTML returns to `<p style="text-align: center;" data-mce-style="text-align: center;"><em><strong>Hello TinyMCE world</strong></em></p>`.
-    await expect(body).toHaveJSProperty(
-      'innerHTML',
-      '<p style="text-align: center;" data-mce-style="text-align: center;"><em><strong>Hello TinyMCE world</strong></em></p>',
-    );
+      // expect: Iframe body innerHTML returns to `<p style="text-align: center;" data-mce-style="text-align: center;"><em><strong>Hello TinyMCE world</strong></em></p>`.
+      await expect(body).toHaveJSProperty(
+        'innerHTML',
+        '<p style="text-align: center;" data-mce-style="text-align: center;"><em><strong>Hello TinyMCE world</strong></em></p>',
+      );
+    });
   });
 });

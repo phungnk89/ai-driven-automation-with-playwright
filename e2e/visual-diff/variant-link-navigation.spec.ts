@@ -10,50 +10,55 @@ test.describe('Combinations, navigation, and determinism', () => {
     const button = page.locator('#card-button');
     const logo = page.locator('#card-logo');
 
-    // 1. Navigate to https://the-internet.herokuapp.com/visual_diff.
-    await page.goto('/visual_diff');
+    await test.step('Navigate to https://the-internet.herokuapp.com/visual_diff.', async () => {
+      await page.goto('/visual_diff');
 
-    // expect: `#active-changes` text is "Changes: none".
-    await expect(activeChanges).toHaveText('Changes: none');
+      // expect: `#active-changes` text is "Changes: none".
+      await expect(activeChanges).toHaveText('Changes: none');
+    });
 
-    // 2. Click the "Button moved 10px" link in `#variants` and wait for navigation.
-    await variants.getByRole('link', { name: 'Button moved 10px' }).click();
+    await test.step('Click the "Button moved 10px" link in `#variants` and wait for navigation.', async () => {
+      await variants.getByRole('link', { name: 'Button moved 10px' }).click();
 
-    // expect: URL becomes https://the-internet.herokuapp.com/visual_diff?shift=10.
-    await expect(page).toHaveURL('/visual_diff?shift=10');
+      // expect: URL becomes https://the-internet.herokuapp.com/visual_diff?shift=10.
+      await expect(page).toHaveURL('/visual_diff?shift=10');
 
-    // expect: `#active-changes` text is "Changes: shift 10px" and `#card-button` inline left is "10px".
-    await expect(activeChanges).toHaveText('Changes: shift 10px');
-    expect(await button.evaluate((el) => (el as HTMLElement).style.left)).toBe('10px');
+      // expect: `#active-changes` text is "Changes: shift 10px" and `#card-button` inline left is "10px".
+      await expect(activeChanges).toHaveText('Changes: shift 10px');
+      expect(await button.evaluate((el) => (el as HTMLElement).style.left)).toBe('10px');
+    });
 
-    // 3. Click the "Baseline" link in `#variants` and wait for navigation.
-    await variants.getByRole('link', { name: 'Baseline', exact: true }).click();
+    await test.step('Click the "Baseline" link in `#variants` and wait for navigation.', async () => {
+      await variants.getByRole('link', { name: 'Baseline', exact: true }).click();
 
-    // expect: URL becomes https://the-internet.herokuapp.com/visual_diff.
-    await expect(page).toHaveURL('/visual_diff');
+      // expect: URL becomes https://the-internet.herokuapp.com/visual_diff.
+      await expect(page).toHaveURL('/visual_diff');
 
-    // expect: `#active-changes` text is "Changes: none" and `#card-button` inline left is "0px".
-    await expect(activeChanges).toHaveText('Changes: none');
-    expect(await button.evaluate((el) => (el as HTMLElement).style.left)).toBe('0px');
+      // expect: `#active-changes` text is "Changes: none" and `#card-button` inline left is "0px".
+      await expect(activeChanges).toHaveText('Changes: none');
+      expect(await button.evaluate((el) => (el as HTMLElement).style.left)).toBe('0px');
+    });
 
-    // 4. Click the "Logo missing" link and wait for navigation.
-    await variants.getByRole('link', { name: 'Logo missing' }).click();
+    await test.step('Click the "Logo missing" link and wait for navigation.', async () => {
+      await variants.getByRole('link', { name: 'Logo missing' }).click();
 
-    // expect: URL becomes https://the-internet.herokuapp.com/visual_diff?hide_logo=true.
-    await expect(page).toHaveURL('/visual_diff?hide_logo=true');
+      // expect: URL becomes https://the-internet.herokuapp.com/visual_diff?hide_logo=true.
+      await expect(page).toHaveURL('/visual_diff?hide_logo=true');
 
-    // expect: `#active-changes` text is "Changes: logo hidden" and `#card-logo` is hidden.
-    await expect(activeChanges).toHaveText('Changes: logo hidden');
-    await expect(logo).toBeHidden();
+      // expect: `#active-changes` text is "Changes: logo hidden" and `#card-logo` is hidden.
+      await expect(activeChanges).toHaveText('Changes: logo hidden');
+      await expect(logo).toBeHidden();
+    });
 
-    // 5. Click the "Typo in the heading" link and wait for navigation.
-    await variants.getByRole('link', { name: 'Typo in the heading' }).click();
+    await test.step('Click the "Typo in the heading" link and wait for navigation.', async () => {
+      await variants.getByRole('link', { name: 'Typo in the heading' }).click();
 
-    // expect: URL becomes https://the-internet.herokuapp.com/visual_diff?typo=true.
-    await expect(page).toHaveURL('/visual_diff?typo=true');
+      // expect: URL becomes https://the-internet.herokuapp.com/visual_diff?typo=true.
+      await expect(page).toHaveURL('/visual_diff?typo=true');
 
-    // expect: `#active-changes` text is "Changes: typo" and `#card-title` text is "Sign up for our newsleter".
-    await expect(activeChanges).toHaveText('Changes: typo');
-    await expect(page.locator('#card-title')).toHaveText('Sign up for our newsleter');
+      // expect: `#active-changes` text is "Changes: typo" and `#card-title` text is "Sign up for our newsleter".
+      await expect(activeChanges).toHaveText('Changes: typo');
+      await expect(page.locator('#card-title')).toHaveText('Sign up for our newsleter');
+    });
   });
 });

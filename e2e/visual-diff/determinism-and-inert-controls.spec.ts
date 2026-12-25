@@ -12,63 +12,71 @@ test.describe('Combinations, navigation, and determinism', () => {
     const button = page.locator('#card-button');
     const email = page.locator('#card-email');
 
-    // 1. Navigate to https://the-internet.herokuapp.com/visual_diff?shift=10&color=red and capture `#card` innerHTML and `#active-changes` text.
-    await page.goto('/visual_diff?shift=10&color=red');
+    let capturedMarkup: string;
 
-    // expect: Captured text is "Changes: shift 10px, color red".
-    await expect(activeChanges).toHaveText('Changes: shift 10px, color red');
-    const capturedMarkup = await card.evaluate((el) => el.innerHTML);
+    await test.step('Navigate to https://the-internet.herokuapp.com/visual_diff?shift=10&color=red and capture `#card` innerHTML and `#act...', async () => {
+      await page.goto('/visual_diff?shift=10&color=red');
 
-    // 2. Reload the same URL and compare.
-    await page.reload();
+      // expect: Captured text is "Changes: shift 10px, color red".
+      await expect(activeChanges).toHaveText('Changes: shift 10px, color red');
+      capturedMarkup = await card.evaluate((el) => el.innerHTML);
+    });
 
-    // expect: `#card` innerHTML is identical to the captured markup.
-    expect(await card.evaluate((el) => el.innerHTML)).toBe(capturedMarkup);
+    await test.step('Reload the same URL and compare.', async () => {
+      await page.reload();
 
-    // expect: `#active-changes` text is still "Changes: shift 10px, color red".
-    await expect(activeChanges).toHaveText('Changes: shift 10px, color red');
+      // expect: `#card` innerHTML is identical to the captured markup.
+      expect(await card.evaluate((el) => el.innerHTML)).toBe(capturedMarkup);
 
-    // expect: Computed button left is "10px" and background is rgb(150, 16, 1).
-    expect(await button.evaluate((el) => getComputedStyle(el).left)).toBe('10px');
-    expect(await button.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(
-      'rgb(150, 16, 1)',
-    );
+      // expect: `#active-changes` text is still "Changes: shift 10px, color red".
+      await expect(activeChanges).toHaveText('Changes: shift 10px, color red');
 
-    // 3. Navigate to https://the-internet.herokuapp.com/visual_diff?shift=10&shift=20.
-    await page.goto('/visual_diff?shift=10&shift=20');
+      // expect: Computed button left is "10px" and background is rgb(150, 16, 1).
+      expect(await button.evaluate((el) => getComputedStyle(el).left)).toBe('10px');
+      expect(await button.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(
+        'rgb(150, 16, 1)',
+      );
+    });
 
-    // expect: `#active-changes` text is "Changes: shift 20px" and button left is "20px" (last duplicate wins).
-    await expect(activeChanges).toHaveText('Changes: shift 20px');
-    expect(await button.evaluate((el) => getComputedStyle(el).left)).toBe('20px');
-    expect(await button.evaluate((el) => (el as HTMLElement).style.left)).toBe('20px');
+    await test.step('Navigate to https://the-internet.herokuapp.com/visual_diff?shift=10&shift=20.', async () => {
+      await page.goto('/visual_diff?shift=10&shift=20');
 
-    // 4. Navigate to https://the-internet.herokuapp.com/visual_diff?color=red&color=blue.
-    await page.goto('/visual_diff?color=red&color=blue');
+      // expect: `#active-changes` text is "Changes: shift 20px" and button left is "20px" (last duplicate wins).
+      await expect(activeChanges).toHaveText('Changes: shift 20px');
+      expect(await button.evaluate((el) => getComputedStyle(el).left)).toBe('20px');
+      expect(await button.evaluate((el) => (el as HTMLElement).style.left)).toBe('20px');
+    });
 
-    // expect: `#active-changes` text is "Changes: color blue" and button background is rgb(51, 75, 195) (last duplicate wins).
-    await expect(activeChanges).toHaveText('Changes: color blue');
-    expect(await button.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(
-      'rgb(51, 75, 195)',
-    );
+    await test.step('Navigate to https://the-internet.herokuapp.com/visual_diff?color=red&color=blue.', async () => {
+      await page.goto('/visual_diff?color=red&color=blue');
 
-    // 5. Navigate to https://the-internet.herokuapp.com/visual_diff, fill `#card-email` with "test@example.com" and click `#card-button` ("Subscribe").
-    await page.goto('/visual_diff');
-    await email.fill('test@example.com');
-    await button.click();
+      // expect: `#active-changes` text is "Changes: color blue" and button background is rgb(51, 75, 195) (last duplicate wins).
+      await expect(activeChanges).toHaveText('Changes: color blue');
+      expect(await button.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(
+        'rgb(51, 75, 195)',
+      );
+    });
 
-    // expect: URL remains https://the-internet.herokuapp.com/visual_diff (no navigation or form submission).
-    await expect(page).toHaveURL('/visual_diff');
+    await test.step('Navigate to https://the-internet.herokuapp.com/visual_diff, fill `#card-email` with "test@example.com" and click `#ca...', async () => {
+      await page.goto('/visual_diff');
+      await email.fill('test@example.com');
+      await button.click();
 
-    // expect: `#card-email` still has value "test@example.com".
-    await expect(email).toHaveValue('test@example.com');
+      // expect: URL remains https://the-internet.herokuapp.com/visual_diff (no navigation or form submission).
+      await expect(page).toHaveURL('/visual_diff');
 
-    // expect: No `#flash` message appears.
-    await expect(page.locator('#flash')).toHaveCount(0);
+      // expect: `#card-email` still has value "test@example.com".
+      await expect(email).toHaveValue('test@example.com');
 
-    // 6. Reload the page.
-    await page.reload();
+      // expect: No `#flash` message appears.
+      await expect(page.locator('#flash')).toHaveCount(0);
+    });
 
-    // expect: `#card-email` value is empty again (nothing is persisted).
-    await expect(email).toHaveValue('');
+    await test.step('Reload the page.', async () => {
+      await page.reload();
+
+      // expect: `#card-email` value is empty again (nothing is persisted).
+      await expect(email).toHaveValue('');
+    });
   });
 });

@@ -9,73 +9,83 @@ test.describe('SPA Routing', () => {
   }) => {
     const nav = page.locator('#spa-nav');
 
-    // 1. Navigate to https://the-internet.herokuapp.com/spa, then click 'About' and 'Contact'.
-    await page.goto('/spa');
-    await nav.getByRole('link', { name: 'About' }).click();
-    await expect(page).toHaveURL('/spa/about');
-    await nav.getByRole('link', { name: 'Contact' }).click();
+    await test.step("Navigate to https://the-internet.herokuapp.com/spa, then click 'About' and 'Contact'.", async () => {
+      await page.goto('/spa');
+      await nav.getByRole('link', { name: 'About' }).click();
+      await expect(page).toHaveURL('/spa/about');
+      await nav.getByRole('link', { name: 'Contact' }).click();
 
-    // expect: URL is /spa/contact, #view-title reads 'Contact',
-    // and #page-loads reads 'Page loaded once; views shown without a reload: 2'.
-    await expect(page).toHaveURL('/spa/contact');
-    await expect(page.locator('#view-title')).toHaveText('Contact');
-    await expect(page.locator('#page-loads')).toHaveText(
-      'Page loaded once; views shown without a reload: 2',
-    );
+      // expect: URL is /spa/contact, #view-title reads 'Contact',
+      // and #page-loads reads 'Page loaded once; views shown without a reload: 2'.
+      await expect(page).toHaveURL('/spa/contact');
+      await expect(page.locator('#view-title')).toHaveText('Contact');
+      await expect(page.locator('#page-loads')).toHaveText(
+        'Page loaded once; views shown without a reload: 2',
+      );
+    });
 
-    // 2. Call page.goBack().
-    await page.goBack();
+    await test.step('Call page.goBack().', async () => {
+      await page.goBack();
 
-    // expect: URL becomes https://the-internet.herokuapp.com/spa/about.
-    await expect(page).toHaveURL('/spa/about');
+      // expect: URL becomes https://the-internet.herokuapp.com/spa/about.
+      await expect(page).toHaveURL('/spa/about');
 
-    // expect: #view-title reads 'About' and #view-text reads 'This view was drawn by JavaScript.'.
-    await expect(page.locator('#view-title')).toHaveText('About');
-    await expect(page.locator('#view-text')).toHaveText('This view was drawn by JavaScript.');
+      // expect: #view-title reads 'About' and #view-text reads 'This view was drawn by JavaScript.'.
+      await expect(page.locator('#view-title')).toHaveText('About');
+      await expect(page.locator('#view-text')).toHaveText('This view was drawn by JavaScript.');
 
-    // expect: #page-loads reads 'Page loaded once; views shown without a reload: 3'.
-    await expect(page.locator('#page-loads')).toHaveText(
-      'Page loaded once; views shown without a reload: 3',
-    );
+      // expect: #page-loads reads 'Page loaded once; views shown without a reload: 3'.
+      await expect(page.locator('#page-loads')).toHaveText(
+        'Page loaded once; views shown without a reload: 3',
+      );
 
-    // expect: About has aria-current="page" and Contact does not.
-    await expect(nav.getByRole('link', { name: 'About' })).toHaveAttribute('aria-current', 'page');
-    await expect(nav.getByRole('link', { name: 'Contact' })).not.toHaveAttribute(
-      'aria-current',
-      /.*/,
-    );
+      // expect: About has aria-current="page" and Contact does not.
+      await expect(nav.getByRole('link', { name: 'About' })).toHaveAttribute(
+        'aria-current',
+        'page',
+      );
+      await expect(nav.getByRole('link', { name: 'Contact' })).not.toHaveAttribute(
+        'aria-current',
+        /.*/,
+      );
+    });
 
-    // 3. Call page.goBack() again.
-    await page.goBack();
+    await test.step('Call page.goBack() again.', async () => {
+      await page.goBack();
 
-    // expect: URL becomes https://the-internet.herokuapp.com/spa.
-    await expect(page).toHaveURL('/spa');
+      // expect: URL becomes https://the-internet.herokuapp.com/spa.
+      await expect(page).toHaveURL('/spa');
 
-    // expect: #view-title reads 'Home' and #page-loads reads 'Page loaded once; views shown without a reload: 4'.
-    await expect(page.locator('#view-title')).toHaveText('Home');
-    await expect(page.locator('#page-loads')).toHaveText(
-      'Page loaded once; views shown without a reload: 4',
-    );
+      // expect: #view-title reads 'Home' and #page-loads reads 'Page loaded once; views shown without a reload: 4'.
+      await expect(page.locator('#view-title')).toHaveText('Home');
+      await expect(page.locator('#page-loads')).toHaveText(
+        'Page loaded once; views shown without a reload: 4',
+      );
 
-    // expect: Home has aria-current="page".
-    await expect(nav.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page');
+      // expect: Home has aria-current="page".
+      await expect(nav.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page');
+    });
 
-    // 4. Call page.goForward().
-    await page.goForward();
+    await test.step('Call page.goForward().', async () => {
+      await page.goForward();
 
-    // expect: URL becomes https://the-internet.herokuapp.com/spa/about.
-    await expect(page).toHaveURL('/spa/about');
+      // expect: URL becomes https://the-internet.herokuapp.com/spa/about.
+      await expect(page).toHaveURL('/spa/about');
 
-    // expect: #view-title reads 'About' and #page-loads reads 'Page loaded once; views shown without a reload: 5'.
-    await expect(page.locator('#view-title')).toHaveText('About');
-    await expect(page.locator('#page-loads')).toHaveText(
-      'Page loaded once; views shown without a reload: 5',
-    );
+      // expect: #view-title reads 'About' and #page-loads reads 'Page loaded once; views shown without a reload: 5'.
+      await expect(page.locator('#view-title')).toHaveText('About');
+      await expect(page.locator('#page-loads')).toHaveText(
+        'Page loaded once; views shown without a reload: 5',
+      );
 
-    // expect: About has aria-current="page".
-    await expect(nav.getByRole('link', { name: 'About' })).toHaveAttribute('aria-current', 'page');
+      // expect: About has aria-current="page".
+      await expect(nav.getByRole('link', { name: 'About' })).toHaveAttribute(
+        'aria-current',
+        'page',
+      );
 
-    // expect: Exactly one h4 exists in #content.
-    await expect(page.locator('#content h4')).toHaveCount(1);
+      // expect: Exactly one h4 exists in #content.
+      await expect(page.locator('#content h4')).toHaveCount(1);
+    });
   });
 });

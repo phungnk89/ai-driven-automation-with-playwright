@@ -6,38 +6,44 @@ import { fullUrl } from '../../data/urls';
 
 test.describe('Sequential dialogs, overwriting and default handling', () => {
   test('Without a dialog listener Playwright auto-dismisses each dialog', async ({ page }) => {
-    // 1. Navigate to /javascript_alerts without registering any `dialog` listener.
-    await page.goto('/javascript_alerts');
-    const result = page.locator('#result');
+    let result: import('@playwright/test').Locator;
 
-    // expect: `#result` is initially empty.
-    await expect(result).toHaveText('');
+    await test.step('Navigate to /javascript_alerts without registering any `dialog` listener.', async () => {
+      await page.goto('/javascript_alerts');
+      result = page.locator('#result');
 
-    // 2. Click 'Click for JS Alert' and wait for the click to resolve.
-    await page.getByRole('button', { name: 'Click for JS Alert' }).click();
+      // expect: `#result` is initially empty.
+      await expect(result).toHaveText('');
+    });
 
-    // expect: The click resolves without hanging (Playwright auto-dismisses the dialog).
-    // expect: `#result` text becomes 'You successfully clicked an alert' (alert result text is the same on dismiss).
-    await expect(result).toHaveText('You successfully clicked an alert');
+    await test.step("Click 'Click for JS Alert' and wait for the click to resolve.", async () => {
+      await page.getByRole('button', { name: 'Click for JS Alert' }).click();
 
-    // 3. Click 'Click for JS Confirm'.
-    await page.getByRole('button', { name: 'Click for JS Confirm' }).click();
+      // expect: The click resolves without hanging (Playwright auto-dismisses the dialog).
+      // expect: `#result` text becomes 'You successfully clicked an alert' (alert result text is the same on dismiss).
+      await expect(result).toHaveText('You successfully clicked an alert');
+    });
 
-    // expect: The click resolves and `#result` text becomes 'You clicked: Cancel' (auto-dismiss treated as Cancel).
-    await expect(result).toHaveText('You clicked: Cancel');
+    await test.step("Click 'Click for JS Confirm'.", async () => {
+      await page.getByRole('button', { name: 'Click for JS Confirm' }).click();
 
-    // 4. Click 'Click for JS Prompt'.
-    await page.getByRole('button', { name: 'Click for JS Prompt' }).click();
+      // expect: The click resolves and `#result` text becomes 'You clicked: Cancel' (auto-dismiss treated as Cancel).
+      await expect(result).toHaveText('You clicked: Cancel');
+    });
 
-    // expect: The click resolves and `#result` text becomes 'You entered: null' (auto-dismiss returns null).
-    await expect(result).toHaveText('You entered: null');
+    await test.step("Click 'Click for JS Prompt'.", async () => {
+      await page.getByRole('button', { name: 'Click for JS Prompt' }).click();
 
-    // expect: Page URL stays /javascript_alerts and all three buttons remain clickable.
-    expect(page.url()).toBe(fullUrl('/javascript_alerts'));
-    for (const name of ['Click for JS Alert', 'Click for JS Confirm', 'Click for JS Prompt']) {
-      const button = page.getByRole('button', { name });
-      await expect(button).toBeVisible();
-      await expect(button).toBeEnabled();
-    }
+      // expect: The click resolves and `#result` text becomes 'You entered: null' (auto-dismiss returns null).
+      await expect(result).toHaveText('You entered: null');
+
+      // expect: Page URL stays /javascript_alerts and all three buttons remain clickable.
+      expect(page.url()).toBe(fullUrl('/javascript_alerts'));
+      for (const name of ['Click for JS Alert', 'Click for JS Confirm', 'Click for JS Prompt']) {
+        const button = page.getByRole('button', { name });
+        await expect(button).toBeVisible();
+        await expect(button).toBeEnabled();
+      }
+    });
   });
 });

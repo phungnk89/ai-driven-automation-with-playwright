@@ -43,47 +43,50 @@ test.describe('Floating menu behavior', () => {
       }
     };
 
-    // 1. Navigate to /floating_menu at 1280x720, scroll to y=1225 and verify the menu is pinned.
-    await page.setViewportSize({ width: 1280, height: 720 });
-    await page.goto('/floating_menu');
-    await page.evaluate(() => window.scrollTo(0, 1225));
-    await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 5000 }).toBe(1225);
+    await test.step('Navigate to /floating_menu at 1280x720, scroll to y=1225 and verify the menu is pinned.', async () => {
+      await page.setViewportSize({ width: 1280, height: 720 });
+      await page.goto('/floating_menu');
+      await page.evaluate(() => window.scrollTo(0, 1225));
+      await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 5000 }).toBe(1225);
 
-    // expect: #menu is visible at top about 70 px with x about 440.
-    await expect(menu).toBeVisible();
-    await expectMenuTop(70);
-    await expectMenuX(440);
+      // expect: #menu is visible at top about 70 px with x about 440.
+      await expect(menu).toBeVisible();
+      await expectMenuTop(70);
+      await expectMenuX(440);
+    });
 
-    // 2. Resize the viewport to 800x600 (page.setViewportSize) and wait for stickyfloat resize handling.
-    await page.setViewportSize({ width: 800, height: 600 });
+    await test.step('Resize the viewport to 800x600 (page.setViewportSize) and wait for stickyfloat resize handling.', async () => {
+      await page.setViewportSize({ width: 800, height: 600 });
 
-    // expect: #menu remains visible and all four links are fully inside the viewport.
-    await expect(menu).toBeVisible();
+      // expect: #menu remains visible and all four links are fully inside the viewport.
+      await expect(menu).toBeVisible();
 
-    // expect: Menu x repositions to about 240 px (left 30% of 800) and its top stays about 70 px.
-    // Wait for stickyfloat's resize handler to reposition the menu before checking link bounds.
-    await expectMenuX(240);
-    await expectMenuTop(70);
-    await expectLinksInsideViewport(800, 600);
+      // expect: Menu x repositions to about 240 px (left 30% of 800) and its top stays about 70 px.
+      // Wait for stickyfloat's resize handler to reposition the menu before checking link bounds.
+      await expectMenuX(240);
+      await expectMenuTop(70);
+      await expectLinksInsideViewport(800, 600);
 
-    // expect: document.documentElement.scrollWidth equals 800 (no horizontal overflow).
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(800);
+      // expect: document.documentElement.scrollWidth equals 800 (no horizontal overflow).
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(800);
+    });
 
-    // 3. Scroll to y=2500 and then back to y=0.
-    await page.evaluate(() => window.scrollTo(0, 2500));
-    await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 5000 }).toBe(2500);
+    await test.step('Scroll to y=2500 and then back to y=0.', async () => {
+      await page.evaluate(() => window.scrollTo(0, 2500));
+      await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 5000 }).toBe(2500);
 
-    // expect: At y=2500 the menu is still pinned at top about 70 px and x about 240 px.
-    await expectMenuTop(70);
-    await expectMenuX(240);
-    await expect(menu).toBeInViewport();
+      // expect: At y=2500 the menu is still pinned at top about 70 px and x about 240 px.
+      await expectMenuTop(70);
+      await expectMenuX(240);
+      await expect(menu).toBeInViewport();
 
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 5000 }).toBe(0);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 5000 }).toBe(0);
 
-    // expect: At y=0 the menu returns to its natural top position (about 99 px) and remains fully visible.
-    await expectMenuTop(99, 5);
-    await expect(menu).toBeVisible();
-    await expectLinksInsideViewport(800, 600);
+      // expect: At y=0 the menu returns to its natural top position (about 99 px) and remains fully visible.
+      await expectMenuTop(99, 5);
+      await expect(menu).toBeVisible();
+      await expectLinksInsideViewport(800, 600);
+    });
   });
 });

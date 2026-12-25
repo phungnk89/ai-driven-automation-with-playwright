@@ -30,38 +30,49 @@ test.describe('File Downloader', () => {
       await expect(page.getByRole('heading', { level: 3, name: 'File Uploaded!' })).toBeVisible();
     }
 
-    // 1. Navigate to https://the-internet.herokuapp.com/download and verify the "File Downloader" heading is visible.
-    await page.goto('/download');
-    await expect(page.getByRole('heading', { name: 'File Downloader' })).toBeVisible();
+    let helloLink: import('@playwright/test').Locator;
+    let downloadPromise: Promise<import('@playwright/test').Download>;
+    let download: import('@playwright/test').Download;
+    let pdfLink: import('@playwright/test').Locator;
+    let csvLink: import('@playwright/test').Locator;
 
-    // 2. Click the link with text "hello.txt" and verify a download is initiated and completes with the suggested file name "hello.txt".
-    const helloLink = page.getByRole('link', { name: 'hello.txt' });
-    await expect(helloLink).toBeVisible();
-    let downloadPromise = page.waitForEvent('download');
-    await helloLink.click();
-    let download = await downloadPromise;
-    expect(download.suggestedFilename()).toBe('hello.txt');
+    await test.step('Navigate to https://the-internet.herokuapp.com/download and verify the "File Downloader" heading is visible.', async () => {
+      await page.goto('/download');
+      await expect(page.getByRole('heading', { name: 'File Downloader' })).toBeVisible();
+    });
 
-    // 3. Click the link with text "sample.pdf" and verify a second download is initiated and completes with the suggested file name "sample.pdf".
-    const pdfLink = page.getByRole('link', { name: 'sample.pdf' });
-    await expect(pdfLink).toBeVisible();
-    downloadPromise = page.waitForEvent('download');
-    await pdfLink.click();
-    download = await downloadPromise;
-    expect(download.suggestedFilename()).toBe('sample.pdf');
+    await test.step('Click the link with text "hello.txt" and verify a download is initiated and completes with the suggested file name "h...', async () => {
+      helloLink = page.getByRole('link', { name: 'hello.txt' });
+      await expect(helloLink).toBeVisible();
+      downloadPromise = page.waitForEvent('download');
+      await helloLink.click();
+      download = await downloadPromise;
+      expect(download.suggestedFilename()).toBe('hello.txt');
+    });
 
-    // 4. Click the link with text "sample.csv" and verify a third download is initiated and completes with the suggested file name "sample.csv".
-    const csvLink = page.getByRole('link', { name: 'sample.csv' });
-    await expect(csvLink).toBeVisible();
-    downloadPromise = page.waitForEvent('download');
-    await csvLink.click();
-    download = await downloadPromise;
-    expect(download.suggestedFilename()).toBe('sample.csv');
+    await test.step('Click the link with text "sample.pdf" and verify a second download is initiated and completes with the suggested file...', async () => {
+      pdfLink = page.getByRole('link', { name: 'sample.pdf' });
+      await expect(pdfLink).toBeVisible();
+      downloadPromise = page.waitForEvent('download');
+      await pdfLink.click();
+      download = await downloadPromise;
+      expect(download.suggestedFilename()).toBe('sample.pdf');
+    });
 
-    // 5. Inspect the page after all downloads and verify it is still on the download page with the "File Downloader" heading visible and all file links remain visible.
-    await expect(page.getByRole('heading', { name: 'File Downloader' })).toBeVisible();
-    await expect(helloLink).toBeVisible();
-    await expect(pdfLink).toBeVisible();
-    await expect(csvLink).toBeVisible();
+    await test.step('Click the link with text "sample.csv" and verify a third download is initiated and completes with the suggested file...', async () => {
+      csvLink = page.getByRole('link', { name: 'sample.csv' });
+      await expect(csvLink).toBeVisible();
+      downloadPromise = page.waitForEvent('download');
+      await csvLink.click();
+      download = await downloadPromise;
+      expect(download.suggestedFilename()).toBe('sample.csv');
+    });
+
+    await test.step('Inspect the page after all downloads and verify it is still on the download page with the "File Downloader" heading v...', async () => {
+      await expect(page.getByRole('heading', { name: 'File Downloader' })).toBeVisible();
+      await expect(helloLink).toBeVisible();
+      await expect(pdfLink).toBeVisible();
+      await expect(csvLink).toBeVisible();
+    });
   });
 });

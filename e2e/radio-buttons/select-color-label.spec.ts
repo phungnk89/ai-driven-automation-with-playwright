@@ -5,32 +5,37 @@ import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Initial state and pointer selection', () => {
   test('Selecting a color through its associated label', async ({ page }) => {
-    // 1. Navigate to /radio_buttons.
-    await page.goto('/radio_buttons');
-    const result = page.locator('#result');
+    let result: import('@playwright/test').Locator;
 
-    // expect: #result is Color: blue, Sport: none.
-    await expect(result).toHaveText('Color: blue, Sport: none');
+    await test.step('Navigate to /radio_buttons.', async () => {
+      await page.goto('/radio_buttons');
+      result = page.locator('#result');
 
-    // 2. Click the Green color label (e.g. page.getByLabel('Green') or label[for=green]).
-    await page.locator('label[for="green"]').click();
+      // expect: #result is Color: blue, Sport: none.
+      await expect(result).toHaveText('Color: blue, Sport: none');
+    });
 
-    // expect: #green becomes checked and #blue is unchecked.
-    await expect(page.locator('#green')).toBeChecked();
-    await expect(page.locator('#blue')).not.toBeChecked();
+    await test.step("Click the Green color label (e.g. page.getByLabel('Green') or label[for=green]).", async () => {
+      await page.locator('label[for="green"]').click();
 
-    // expect: #result becomes Color: green, Sport: none.
-    await expect(result).toHaveText('Color: green, Sport: none');
+      // expect: #green becomes checked and #blue is unchecked.
+      await expect(page.locator('#green')).toBeChecked();
+      await expect(page.locator('#blue')).not.toBeChecked();
 
-    // 3. Click label[for=red].
-    await page.locator('label[for="red"]').click();
+      // expect: #result becomes Color: green, Sport: none.
+      await expect(result).toHaveText('Color: green, Sport: none');
+    });
 
-    // expect: #red becomes checked; #green and #blue are not checked.
-    await expect(page.locator('#red')).toBeChecked();
-    await expect(page.locator('#green')).not.toBeChecked();
-    await expect(page.locator('#blue')).not.toBeChecked();
+    await test.step('Click label[for=red].', async () => {
+      await page.locator('label[for="red"]').click();
 
-    // expect: #result becomes Color: red, Sport: none.
-    await expect(result).toHaveText('Color: red, Sport: none');
+      // expect: #red becomes checked; #green and #blue are not checked.
+      await expect(page.locator('#red')).toBeChecked();
+      await expect(page.locator('#green')).not.toBeChecked();
+      await expect(page.locator('#blue')).not.toBeChecked();
+
+      // expect: #result becomes Color: red, Sport: none.
+      await expect(result).toHaveText('Color: red, Sport: none');
+    });
   });
 });

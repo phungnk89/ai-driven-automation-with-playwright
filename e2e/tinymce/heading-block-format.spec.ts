@@ -24,40 +24,43 @@ test.describe('Editing and formatting', () => {
       await itemLocator.click();
     };
 
-    // 1. Navigate to /tinymce, wait for the editor, click the format dropdown, hover "Headings" and click "Heading 1".
-    await page.goto('/tinymce');
-    await expect(page.locator('.tox-tinymce')).toBeVisible();
-    await expect(body).toHaveText('Your content goes here.');
-    await chooseFromFormatMenu('Headings', 'Heading 1');
+    await test.step('Navigate to /tinymce, wait for the editor, click the format dropdown, hover "Headings" and click "Heading 1".', async () => {
+      await page.goto('/tinymce');
+      await expect(page.locator('.tox-tinymce')).toBeVisible();
+      await expect(body).toHaveText('Your content goes here.');
+      await chooseFromFormatMenu('Headings', 'Heading 1');
 
-    // expect: Iframe body innerHTML is `<h1>Your content goes here.</h1>`.
-    await expect(body).toHaveJSProperty('innerHTML', '<h1>Your content goes here.</h1>');
+      // expect: Iframe body innerHTML is `<h1>Your content goes here.</h1>`.
+      await expect(body).toHaveJSProperty('innerHTML', '<h1>Your content goes here.</h1>');
 
-    // expect: `.tox-statusbar__path` text is "h1".
-    await expect(page.locator('.tox-statusbar__path')).toHaveText('h1');
+      // expect: `.tox-statusbar__path` text is "h1".
+      await expect(page.locator('.tox-statusbar__path')).toHaveText('h1');
 
-    // expect: The format dropdown button label text is "Heading 1" and its aria-label is "Format Heading 1".
-    await expect(formatButton).toHaveText('Heading 1');
-    await expect(formatButton).toHaveAttribute('aria-label', 'Format Heading 1');
+      // expect: The format dropdown button label text is "Heading 1" and its aria-label is "Format Heading 1".
+      await expect(formatButton).toHaveText('Heading 1');
+      await expect(formatButton).toHaveAttribute('aria-label', 'Format Heading 1');
+    });
 
-    // 2. Click into the iframe body, select all with ControlOrMeta+A and type "Title text".
-    await body.click();
-    await page.keyboard.press('ControlOrMeta+A');
-    await page.keyboard.type('Title text');
+    await test.step('Click into the iframe body, select all with ControlOrMeta+A and type "Title text".', async () => {
+      await body.click();
+      await page.keyboard.press('ControlOrMeta+A');
+      await page.keyboard.type('Title text');
 
-    // expect: Iframe body innerHTML is `<h1>Title text</h1>`.
-    await expect(body).toHaveJSProperty('innerHTML', '<h1>Title text</h1>');
+      // expect: Iframe body innerHTML is `<h1>Title text</h1>`.
+      await expect(body).toHaveJSProperty('innerHTML', '<h1>Title text</h1>');
+    });
 
-    // 3. Open the format dropdown, hover "Blocks" and click "Paragraph".
-    await chooseFromFormatMenu('Blocks', 'Paragraph');
+    await test.step('Open the format dropdown, hover "Blocks" and click "Paragraph".', async () => {
+      await chooseFromFormatMenu('Blocks', 'Paragraph');
 
-    // expect: Iframe body innerHTML is `<p>Title text</p>`.
-    await expect(body).toHaveJSProperty('innerHTML', '<p>Title text</p>');
+      // expect: Iframe body innerHTML is `<p>Title text</p>`.
+      await expect(body).toHaveJSProperty('innerHTML', '<p>Title text</p>');
 
-    // expect: `.tox-statusbar__path` text is "p".
-    await expect(page.locator('.tox-statusbar__path')).toHaveText('p');
+      // expect: `.tox-statusbar__path` text is "p".
+      await expect(page.locator('.tox-statusbar__path')).toHaveText('p');
 
-    // expect: The format dropdown button label text is "Paragraph".
-    await expect(formatButton).toHaveText('Paragraph');
+      // expect: The format dropdown button label text is "Paragraph".
+      await expect(formatButton).toHaveText('Paragraph');
+    });
   });
 });

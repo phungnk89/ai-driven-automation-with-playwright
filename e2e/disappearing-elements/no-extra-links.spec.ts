@@ -27,32 +27,34 @@ test.describe('Disappearing Elements', () => {
       expect(texts.length === 4 || texts.length === 5).toBe(true);
     };
 
-    // 1. Navigate to /disappearing_elements and collect all link texts inside the example's navigation list.
-    await page.goto('/disappearing_elements');
-    const initialTexts = await collectTexts();
-    verifyTexts(initialTexts);
+    await test.step("Navigate to /disappearing_elements and collect all link texts inside the example's navigation list.", async () => {
+      await page.goto('/disappearing_elements');
+      const initialTexts = await collectTexts();
+      verifyTexts(initialTexts);
+    });
 
-    // 2. Reload the page 5 times and re-collect the navigation links each time.
-    for (let i = 0; i < 5; i++) {
-      await page.reload();
+    await test.step('Reload the page 5 times and re-collect the navigation links each time.', async () => {
+      for (let i = 0; i < 5; i++) {
+        await page.reload();
 
-      // expect: On every load the core links remain visible and the heading 'Disappearing Elements' is shown.
-      await expect(heading).toBeVisible();
-      for (const name of core) {
-        await expect(page.getByRole('link', { name, exact: true })).toBeVisible();
+        // expect: On every load the core links remain visible and the heading 'Disappearing Elements' is shown.
+        await expect(heading).toBeVisible();
+        for (const name of core) {
+          await expect(page.getByRole('link', { name, exact: true })).toBeVisible();
+        }
+
+        const texts = await collectTexts();
+
+        // expect: On every load no text outside the allowed set appears in the navigation list.
+        for (const text of texts) {
+          expect(allowed).toContain(text);
+        }
+
+        // expect: On every load there are no duplicates among the link texts.
+        expect(new Set(texts).size).toBe(texts.length);
+        expect(texts.slice(0, 4)).toEqual(core);
+        expect(texts.length === 4 || texts.length === 5).toBe(true);
       }
-
-      const texts = await collectTexts();
-
-      // expect: On every load no text outside the allowed set appears in the navigation list.
-      for (const text of texts) {
-        expect(allowed).toContain(text);
-      }
-
-      // expect: On every load there are no duplicates among the link texts.
-      expect(new Set(texts).size).toBe(texts.length);
-      expect(texts.slice(0, 4)).toEqual(core);
-      expect(texts.length === 4 || texts.length === 5).toBe(true);
-    }
+    });
   });
 });

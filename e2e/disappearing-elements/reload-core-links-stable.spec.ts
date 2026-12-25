@@ -42,18 +42,20 @@ test.describe('Disappearing Elements', () => {
       expect(new Set(hrefs).size).toBe(hrefs.length);
     };
 
-    // 1. Navigate to /disappearing_elements.
-    await page.goto('/disappearing_elements');
+    await test.step('Navigate to /disappearing_elements.', async () => {
+      await page.goto('/disappearing_elements');
 
-    // expect: Heading 'Disappearing Elements' is visible and the four core links are present.
-    await expect(heading).toBeVisible();
-    await verifyList();
-
-    // 2. Reload the page 10 times, inspecting the navigation list after each reload.
-    for (let i = 0; i < 10; i++) {
-      await page.reload();
+      // expect: Heading 'Disappearing Elements' is visible and the four core links are present.
       await expect(heading).toBeVisible();
       await verifyList();
-    }
+    });
+
+    await test.step('Reload the page 10 times, inspecting the navigation list after each reload.', async () => {
+      for (let i = 0; i < 10; i++) {
+        await page.reload();
+        await expect(heading).toBeVisible();
+        await verifyList();
+      }
+    });
   });
 });

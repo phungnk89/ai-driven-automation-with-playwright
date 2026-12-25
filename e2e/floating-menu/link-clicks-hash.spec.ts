@@ -38,58 +38,60 @@ test.describe('Floating menu behavior', () => {
       }
     };
 
-    // 1. Navigate to /floating_menu, scroll to y=1200, wait for the menu to stick, then click 'News' in #menu.
-    await page.goto('/floating_menu');
-    await page.evaluate(() => {
-      (window as unknown as { __noReloadMarker: string }).__noReloadMarker = 'kept';
-      window.scrollTo(0, 1200);
-    });
-    await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 5000 }).toBe(1200);
-    await expectMenuTop(70);
-
-    await menu.getByRole('link', { name: 'News', exact: true }).click();
-
-    // expect: location.hash becomes '#news'.
-    await expect.poll(() => page.evaluate(() => location.hash)).toBe('#news');
-
-    // expect: window.scrollY stays at about 1200 (no scroll jump because #news does not exist).
-    await expectScrollAt1200();
-
-    // expect: Menu remains visible with top about 70 px and no page reload occurs.
-    await expect(menu).toBeVisible();
-    await expectMenuTop(70);
-    expect(
-      await page.evaluate(
-        () => (window as unknown as { __noReloadMarker?: string }).__noReloadMarker,
-      ),
-    ).toBe('kept');
-
-    // 2. Click 'Contact', then 'About', then 'Home' in #menu.
-    const clicks: Array<{ name: string; hash: string }> = [
-      { name: 'Contact', hash: '#contact' },
-      { name: 'About', hash: '#about' },
-      { name: 'Home', hash: '#home' },
-    ];
-    for (const { name, hash } of clicks) {
-      await menu.getByRole('link', { name, exact: true }).click();
-
-      // expect: location.hash becomes '#contact', then '#about', then '#home' respectively.
-      await expect.poll(() => page.evaluate(() => location.hash)).toBe(hash);
-
-      // expect: After each click window.scrollY stays about 1200 and the menu stays visible at top about 70 px.
-      await expectScrollAt1200();
-      await expect(menu).toBeVisible();
+    await test.step("Navigate to /floating_menu, scroll to y=1200, wait for the menu to stick, then click 'News' in #menu.", async () => {
+      await page.goto('/floating_menu');
+      await page.evaluate(() => {
+        (window as unknown as { __noReloadMarker: string }).__noReloadMarker = 'kept';
+        window.scrollTo(0, 1200);
+      });
+      await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 5000 }).toBe(1200);
       await expectMenuTop(70);
 
-      // expect: Each link remains fully visible and clickable.
-      await expectAllLinksClickable();
+      await menu.getByRole('link', { name: 'News', exact: true }).click();
+
+      // expect: location.hash becomes '#news'.
+      await expect.poll(() => page.evaluate(() => location.hash)).toBe('#news');
+
+      // expect: window.scrollY stays at about 1200 (no scroll jump because #news does not exist).
+      await expectScrollAt1200();
+
+      // expect: Menu remains visible with top about 70 px and no page reload occurs.
+      await expect(menu).toBeVisible();
+      await expectMenuTop(70);
       expect(
         await page.evaluate(
           () => (window as unknown as { __noReloadMarker?: string }).__noReloadMarker,
         ),
       ).toBe('kept');
-    }
+    });
 
-    await expect(heading).not.toBeInViewport();
+    await test.step("Click 'Contact', then 'About', then 'Home' in #menu.", async () => {
+      const clicks: Array<{ name: string; hash: string }> = [
+        { name: 'Contact', hash: '#contact' },
+        { name: 'About', hash: '#about' },
+        { name: 'Home', hash: '#home' },
+      ];
+      for (const { name, hash } of clicks) {
+        await menu.getByRole('link', { name, exact: true }).click();
+
+        // expect: location.hash becomes '#contact', then '#about', then '#home' respectively.
+        await expect.poll(() => page.evaluate(() => location.hash)).toBe(hash);
+
+        // expect: After each click window.scrollY stays about 1200 and the menu stays visible at top about 70 px.
+        await expectScrollAt1200();
+        await expect(menu).toBeVisible();
+        await expectMenuTop(70);
+
+        // expect: Each link remains fully visible and clickable.
+        await expectAllLinksClickable();
+        expect(
+          await page.evaluate(
+            () => (window as unknown as { __noReloadMarker?: string }).__noReloadMarker,
+          ),
+        ).toBe('kept');
+      }
+
+      await expect(heading).not.toBeInViewport();
+    });
   });
 });

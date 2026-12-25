@@ -16,27 +16,29 @@ test.describe('Login form behavior', () => {
     await expect(loginPage.passwordInput).toHaveAttribute('type', 'password');
     await expect(loginPage.passwordInput).toHaveValue(validUser.password);
 
-    // 2. Focus #password and press Enter.
-    await loginPage.submitWithKeyboard();
+    await test.step('Focus #password and press Enter.', async () => {
+      await loginPage.submitWithKeyboard();
 
-    // expect: URL becomes /secure.
-    await expect(loginPage.page).toHaveURL('/secure');
+      // expect: URL becomes /secure.
+      await expect(loginPage.page).toHaveURL('/secure');
 
-    // expect: #flash contains 'You logged into a secure area!' and has class 'flash success'.
-    await expect(securePage.flash).toContainText('You logged into a secure area!');
-    await expect(securePage.flash).toHaveClass(/flash success/);
+      // expect: #flash contains 'You logged into a secure area!' and has class 'flash success'.
+      await expect(securePage.flash).toContainText('You logged into a secure area!');
+      await expect(securePage.flash).toHaveClass(/flash success/);
+    });
 
-    // 3. Reload the /secure page.
-    await loginPage.page.reload();
+    await test.step('Reload the /secure page.', async () => {
+      await loginPage.page.reload();
 
-    // expect: URL remains /secure.
-    await expect(loginPage.page).toHaveURL('/secure');
+      // expect: URL remains /secure.
+      await expect(loginPage.page).toHaveURL('/secure');
 
-    // expect: span#username still has text 'tomsmith' and heading 'Secure Area' is visible.
-    await expect(securePage.usernameLabel).toHaveText('tomsmith');
-    await expect(securePage.heading).toBeVisible();
+      // expect: span#username still has text 'tomsmith' and heading 'Secure Area' is visible.
+      await expect(securePage.usernameLabel).toHaveText('tomsmith');
+      await expect(securePage.heading).toBeVisible();
 
-    // expect: #flash is no longer present.
-    await expect(securePage.flash).toHaveCount(0);
+      // expect: #flash is no longer present.
+      await expect(securePage.flash).toHaveCount(0);
+    });
   });
 });

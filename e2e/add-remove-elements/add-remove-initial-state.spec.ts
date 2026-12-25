@@ -5,16 +5,20 @@ import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Add/Remove Elements', () => {
   test('Initial page state', async ({ page }) => {
-    // 1. Navigate to https://the-internet.herokuapp.com/add_remove_elements/.
-    await page.goto('/add_remove_elements/');
+    await test.step('Navigate to https://the-internet.herokuapp.com/add_remove_elements/.', async () => {
+      await page.goto('/add_remove_elements/');
+    });
 
-    // 2. Verify the page heading "Add/Remove Elements" is visible.
-    await expect(page.getByRole('heading', { name: 'Add/Remove Elements' })).toBeVisible();
+    await test.step('Verify the page heading "Add/Remove Elements" is visible.', async () => {
+      await expect(page.getByRole('heading', { name: 'Add/Remove Elements' })).toBeVisible();
+    });
 
-    // 3. Verify the "Add Element" button is visible.
-    await expect(page.getByRole('button', { name: 'Add Element' })).toBeVisible();
+    await test.step('Verify the "Add Element" button is visible.', async () => {
+      await expect(page.getByRole('button', { name: 'Add Element' })).toBeVisible();
+    });
 
-    // 4. Verify no "Delete" buttons are present.
-    await expect(page.getByRole('button', { name: 'Delete' })).toHaveCount(0);
+    await test.step('Verify no "Delete" buttons are present.', async () => {
+      await expect(page.getByRole('button', { name: 'Delete' })).toHaveCount(0);
+    });
   });
 });

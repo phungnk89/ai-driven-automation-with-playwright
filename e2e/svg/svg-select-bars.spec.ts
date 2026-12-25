@@ -7,62 +7,70 @@ test.describe('SVG', () => {
   test('Selecting each bar updates result, highlight, and clears the previous selection', async ({
     page,
   }) => {
-    // 1. Navigate to https://the-internet.herokuapp.com/svg.
-    await page.goto('/svg');
-    const apples = page.locator('#bar-apples');
-    const bananas = page.locator('#bar-bananas');
-    const cherries = page.locator('#bar-cherries');
+    let apples: import('@playwright/test').Locator;
+    let bananas: import('@playwright/test').Locator;
+    let cherries: import('@playwright/test').Locator;
 
-    // expect: #result reads 'Nothing selected' and all bars have fill '#334bc3'.
-    await expect(page.locator('#result')).toHaveText('Nothing selected');
-    await expect(apples).toHaveAttribute('fill', '#334bc3');
-    await expect(bananas).toHaveAttribute('fill', '#334bc3');
-    await expect(cherries).toHaveAttribute('fill', '#334bc3');
+    await test.step('Navigate to https://the-internet.herokuapp.com/svg.', async () => {
+      await page.goto('/svg');
+      apples = page.locator('#bar-apples');
+      bananas = page.locator('#bar-bananas');
+      cherries = page.locator('#bar-cherries');
 
-    // 2. Click #bar-apples.
-    await apples.click();
+      // expect: #result reads 'Nothing selected' and all bars have fill '#334bc3'.
+      await expect(page.locator('#result')).toHaveText('Nothing selected');
+      await expect(apples).toHaveAttribute('fill', '#334bc3');
+      await expect(bananas).toHaveAttribute('fill', '#334bc3');
+      await expect(cherries).toHaveAttribute('fill', '#334bc3');
+    });
 
-    // expect: #result reads 'Selected Apples: 120'.
-    await expect(page.locator('#result')).toHaveText('Selected Apples: 120');
+    await test.step('Click #bar-apples.', async () => {
+      await apples.click();
 
-    // expect: #bar-apples fill is '#f55524'.
-    await expect(apples).toHaveAttribute('fill', '#f55524');
+      // expect: #result reads 'Selected Apples: 120'.
+      await expect(page.locator('#result')).toHaveText('Selected Apples: 120');
 
-    // expect: #bar-bananas and #bar-cherries fills remain '#334bc3'.
-    await expect(bananas).toHaveAttribute('fill', '#334bc3');
-    await expect(cherries).toHaveAttribute('fill', '#334bc3');
+      // expect: #bar-apples fill is '#f55524'.
+      await expect(apples).toHaveAttribute('fill', '#f55524');
 
-    // 3. Click #bar-bananas.
-    await bananas.click();
+      // expect: #bar-bananas and #bar-cherries fills remain '#334bc3'.
+      await expect(bananas).toHaveAttribute('fill', '#334bc3');
+      await expect(cherries).toHaveAttribute('fill', '#334bc3');
+    });
 
-    // expect: #result reads 'Selected Bananas: 180'.
-    await expect(page.locator('#result')).toHaveText('Selected Bananas: 180');
+    await test.step('Click #bar-bananas.', async () => {
+      await bananas.click();
 
-    // expect: #bar-bananas fill is '#f55524'.
-    await expect(bananas).toHaveAttribute('fill', '#f55524');
+      // expect: #result reads 'Selected Bananas: 180'.
+      await expect(page.locator('#result')).toHaveText('Selected Bananas: 180');
 
-    // expect: #bar-apples and #bar-cherries fills are reset to '#334bc3'.
-    await expect(apples).toHaveAttribute('fill', '#334bc3');
-    await expect(cherries).toHaveAttribute('fill', '#334bc3');
+      // expect: #bar-bananas fill is '#f55524'.
+      await expect(bananas).toHaveAttribute('fill', '#f55524');
 
-    // 4. Click #bar-cherries.
-    await cherries.click();
+      // expect: #bar-apples and #bar-cherries fills are reset to '#334bc3'.
+      await expect(apples).toHaveAttribute('fill', '#334bc3');
+      await expect(cherries).toHaveAttribute('fill', '#334bc3');
+    });
 
-    // expect: #result reads 'Selected Cherries: 60'.
-    await expect(page.locator('#result')).toHaveText('Selected Cherries: 60');
+    await test.step('Click #bar-cherries.', async () => {
+      await cherries.click();
 
-    // expect: #bar-cherries fill is '#f55524'.
-    await expect(cherries).toHaveAttribute('fill', '#f55524');
+      // expect: #result reads 'Selected Cherries: 60'.
+      await expect(page.locator('#result')).toHaveText('Selected Cherries: 60');
 
-    // expect: #bar-apples and #bar-bananas fills are '#334bc3'.
-    await expect(apples).toHaveAttribute('fill', '#334bc3');
-    await expect(bananas).toHaveAttribute('fill', '#334bc3');
+      // expect: #bar-cherries fill is '#f55524'.
+      await expect(cherries).toHaveAttribute('fill', '#f55524');
 
-    // expect: Exactly one bar has fill '#f55524'.
-    expect(
-      await page
-        .locator('#chart rect.bar')
-        .evaluateAll((els) => els.filter((el) => el.getAttribute('fill') === '#f55524').length),
-    ).toBe(1);
+      // expect: #bar-apples and #bar-bananas fills are '#334bc3'.
+      await expect(apples).toHaveAttribute('fill', '#334bc3');
+      await expect(bananas).toHaveAttribute('fill', '#334bc3');
+
+      // expect: Exactly one bar has fill '#f55524'.
+      expect(
+        await page
+          .locator('#chart rect.bar')
+          .evaluateAll((els) => els.filter((el) => el.getAttribute('fill') === '#f55524').length),
+      ).toBe(1);
+    });
   });
 });

@@ -20,87 +20,91 @@ test.describe('Sending and echoing messages', () => {
     const sentItems = page.locator('#messages li.message.sent');
     const receivedItems = page.locator('#messages li.message.received');
 
-    // 1. Navigate to /websocket, click 'Connect' and wait for #connection text 'Connected'.
-    await page.goto('/websocket');
-    await page.locator('#connect').click();
-    await expect(connection).toHaveText('Connected');
+    await test.step("Navigate to /websocket, click 'Connect' and wait for #connection text 'Connected'.", async () => {
+      await page.goto('/websocket');
+      await page.locator('#connect').click();
+      await expect(connection).toHaveText('Connected');
 
-    // expect: #messages shows only the greeting.
-    await expect(items).toHaveCount(1);
-    await expect(receivedItems).toHaveCount(1);
-    await expect(receivedItems.first()).toHaveText(greeting);
+      // expect: #messages shows only the greeting.
+      await expect(items).toHaveCount(1);
+      await expect(receivedItems).toHaveCount(1);
+      await expect(receivedItems.first()).toHaveText(greeting);
+    });
 
-    // 2. Fill #message with 'first' and press Enter while focus is in #message.
-    await input.fill('first');
-    await input.press('Enter');
+    await test.step("Fill #message with 'first' and press Enter while focus is in #message.", async () => {
+      await input.fill('first');
+      await input.press('Enter');
 
-    // expect: #message value is cleared.
-    await expect(input).toHaveValue('');
+      // expect: #message value is cleared.
+      await expect(input).toHaveValue('');
 
-    // expect: #messages gains a sent item 'first'.
-    await expect(sentItems).toHaveCount(1);
-    await expect(sentItems.first()).toHaveClass('message sent');
-    await expect(sentItems.first()).toHaveText('first');
+      // expect: #messages gains a sent item 'first'.
+      await expect(sentItems).toHaveCount(1);
+      await expect(sentItems.first()).toHaveClass('message sent');
+      await expect(sentItems.first()).toHaveText('first');
+    });
 
-    // 3. Wait for the echo of 'first', then fill #message with 'second' and click 'Send'; wait for the echo of 'second'.
-    await expect(receivedItems).toHaveCount(2);
+    await test.step("Wait for the echo of 'first', then fill #message with 'second' and click 'Send'; wait for the echo of 'second'.", async () => {
+      await expect(receivedItems).toHaveCount(2);
 
-    // expect: After 'first' is echoed, #messages has 3 items: received greeting, sent 'first', received 'Echo: first'.
-    await expect(items).toHaveCount(3);
-    await expect(items.nth(0)).toHaveClass('message received');
-    await expect(items.nth(0)).toHaveText(greeting);
-    await expect(items.nth(1)).toHaveClass('message sent');
-    await expect(items.nth(1)).toHaveText('first');
-    await expect(items.nth(2)).toHaveClass('message received');
-    await expect(items.nth(2)).toHaveText('Echo: first');
+      // expect: After 'first' is echoed, #messages has 3 items: received greeting, sent 'first', received 'Echo: first'.
+      await expect(items).toHaveCount(3);
+      await expect(items.nth(0)).toHaveClass('message received');
+      await expect(items.nth(0)).toHaveText(greeting);
+      await expect(items.nth(1)).toHaveClass('message sent');
+      await expect(items.nth(1)).toHaveText('first');
+      await expect(items.nth(2)).toHaveClass('message received');
+      await expect(items.nth(2)).toHaveText('Echo: first');
 
-    await input.fill('second');
-    await send.click();
-    await expect(receivedItems).toHaveCount(3);
-
-    // expect: After 'second' is echoed, #messages has 5 items: the previous 3, then sent 'second', received 'Echo: second'.
-    await expect(items).toHaveCount(5);
-    await expect(items.nth(3)).toHaveClass('message sent');
-    await expect(items.nth(3)).toHaveText('second');
-    await expect(items.nth(4)).toHaveClass('message received');
-    await expect(items.nth(4)).toHaveText('Echo: second');
-
-    // expect: #connection text stays 'Connected' throughout.
-    await expect(connection).toHaveText('Connected');
-
-    // 4. Without pausing, fill #message with 'third', then send 'fourth' and 'fifth' in quick succession (fill + click 'Send' each), then wait for all echoes.
-    for (const message of ['third', 'fourth', 'fifth']) {
-      await input.fill(message);
+      await input.fill('second');
       await send.click();
-    }
-    await expect(receivedItems).toHaveCount(6);
+      await expect(receivedItems).toHaveCount(3);
 
-    // expect: The three new 'message sent' items read exactly 'third', 'fourth', 'fifth' in that order.
-    await expect(sentItems).toHaveCount(5);
-    expect(await sentItems.evaluateAll((els) => els.map((el) => el.textContent))).toEqual([
-      'first',
-      'second',
-      'third',
-      'fourth',
-      'fifth',
-    ]);
+      // expect: After 'second' is echoed, #messages has 5 items: the previous 3, then sent 'second', received 'Echo: second'.
+      await expect(items).toHaveCount(5);
+      await expect(items.nth(3)).toHaveClass('message sent');
+      await expect(items.nth(3)).toHaveText('second');
+      await expect(items.nth(4)).toHaveClass('message received');
+      await expect(items.nth(4)).toHaveText('Echo: second');
 
-    // expect: The three new 'message received' items read exactly 'Echo: third', 'Echo: fourth', 'Echo: fifth' in that order.
-    const echoes = ['Echo: first', 'Echo: second', 'Echo: third', 'Echo: fourth', 'Echo: fifth'];
-    await expect(receivedItems).toHaveCount(6);
-    expect(await receivedItems.evaluateAll((els) => els.map((el) => el.textContent))).toEqual([
-      greeting,
-      ...echoes,
-    ]);
+      // expect: #connection text stays 'Connected' throughout.
+      await expect(connection).toHaveText('Connected');
+    });
 
-    // expect: Total #messages item count is 11 (greeting + 5 sent + 5 received).
-    await expect(items).toHaveCount(11);
+    await test.step("Without pausing, fill #message with 'third', then send 'fourth' and 'fifth' in quick succession (fill + click 'Send'...", async () => {
+      for (const message of ['third', 'fourth', 'fifth']) {
+        await input.fill(message);
+        await send.click();
+      }
+      await expect(receivedItems).toHaveCount(6);
 
-    // expect: Framereceived payloads for the run read 'Echo: first' through 'Echo: fifth' in send order.
-    await expect.poll(() => received).toEqual([greeting, ...echoes]);
+      // expect: The three new 'message sent' items read exactly 'third', 'fourth', 'fifth' in that order.
+      await expect(sentItems).toHaveCount(5);
+      expect(await sentItems.evaluateAll((els) => els.map((el) => el.textContent))).toEqual([
+        'first',
+        'second',
+        'third',
+        'fourth',
+        'fifth',
+      ]);
 
-    // expect: Do not assert strict alternation of sent/received items for the rapid sends; assert sent items and received echo items separately.
-    expect(sentFrames).toEqual(['first', 'second', 'third', 'fourth', 'fifth']);
-    await expect(connection).toHaveText('Connected');
+      // expect: The three new 'message received' items read exactly 'Echo: third', 'Echo: fourth', 'Echo: fifth' in that order.
+      const echoes = ['Echo: first', 'Echo: second', 'Echo: third', 'Echo: fourth', 'Echo: fifth'];
+      await expect(receivedItems).toHaveCount(6);
+      expect(await receivedItems.evaluateAll((els) => els.map((el) => el.textContent))).toEqual([
+        greeting,
+        ...echoes,
+      ]);
+
+      // expect: Total #messages item count is 11 (greeting + 5 sent + 5 received).
+      await expect(items).toHaveCount(11);
+
+      // expect: Framereceived payloads for the run read 'Echo: first' through 'Echo: fifth' in send order.
+      await expect.poll(() => received).toEqual([greeting, ...echoes]);
+
+      // expect: Do not assert strict alternation of sent/received items for the rapid sends; assert sent items and received echo items separately.
+      expect(sentFrames).toEqual(['first', 'second', 'third', 'fourth', 'fifth']);
+      await expect(connection).toHaveText('Connected');
+    });
   });
 });

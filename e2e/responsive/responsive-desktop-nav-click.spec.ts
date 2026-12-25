@@ -6,33 +6,39 @@ import { VIEWPORTS } from '../../data/viewports';
 
 test.describe('Responsive Layout', () => {
   test('Desktop nav links update result without navigation', async ({ page }) => {
-    // 1. Set viewport to 1280x800 and navigate to https://the-internet.herokuapp.com/responsive.
-    await page.setViewportSize(VIEWPORTS.desktop);
-    await page.goto('/responsive');
-    const toggle = page.locator('#menu-toggle');
-    const nav = page.locator('#site-nav');
-    const result = page.locator('#nav-result');
+    let nav: import('@playwright/test').Locator;
+    let result: import('@playwright/test').Locator;
 
-    // expect: #menu-toggle is hidden and #site-nav is visible.
-    await expect(toggle).toBeHidden();
-    await expect(nav).toBeVisible();
+    await test.step('Set viewport to 1280x800 and navigate to https://the-internet.herokuapp.com/responsive.', async () => {
+      await page.setViewportSize(VIEWPORTS.desktop);
+      await page.goto('/responsive');
+      const toggle = page.locator('#menu-toggle');
+      nav = page.locator('#site-nav');
+      result = page.locator('#nav-result');
 
-    // expect: #nav-result reads 'No menu item clicked'.
-    await expect(result).toHaveText('No menu item clicked');
+      // expect: #menu-toggle is hidden and #site-nav is visible.
+      await expect(toggle).toBeHidden();
+      await expect(nav).toBeVisible();
 
-    // 2. Click each nav link in turn: Home, Products, Pricing, Contact.
-    for (const name of ['Home', 'Products', 'Pricing', 'Contact']) {
-      await nav.getByRole('link', { name, exact: true }).click();
+      // expect: #nav-result reads 'No menu item clicked'.
+      await expect(result).toHaveText('No menu item clicked');
+    });
 
-      // expect: After each click #nav-result reads 'You clicked <name>'.
-      await expect(result).toHaveText(`You clicked ${name}`);
-    }
+    await test.step('Click each nav link in turn: Home, Products, Pricing, Contact.', async () => {
+      for (const name of ['Home', 'Products', 'Pricing', 'Contact']) {
+        await nav.getByRole('link', { name, exact: true }).click();
 
-    // 3. Verify navigation side effects after the clicks.
-    // expect: URL remains https://the-internet.herokuapp.com/responsive with no hash fragment.
-    await expect(page).toHaveURL('/responsive');
+        // expect: After each click #nav-result reads 'You clicked <name>'.
+        await expect(result).toHaveText(`You clicked ${name}`);
+      }
+    });
 
-    // expect: #site-nav remains visible throughout.
-    await expect(nav).toBeVisible();
+    await test.step('Verify navigation side effects after the clicks.', async () => {
+      // expect: URL remains https://the-internet.herokuapp.com/responsive with no hash fragment.
+      await expect(page).toHaveURL('/responsive');
+
+      // expect: #site-nav remains visible throughout.
+      await expect(nav).toBeVisible();
+    });
   });
 });

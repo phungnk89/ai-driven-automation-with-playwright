@@ -7,47 +7,50 @@ const CONGRATULATIONS = 'Congratulations! You must have the proper credentials.'
 
 test.describe('Unauthenticated Access and Challenge Handling', () => {
   test('Non-Basic and malformed Authorization headers are rejected', async ({ request }) => {
-    // 1. Using a Playwright API request context, send a GET request to https://the-internet.herokuapp.com/basic_auth with header Authorization: Bearer YWRtaW46YWRtaW4=.
-    const bearerResponse = await request.get('/basic_auth', {
-      headers: { Authorization: 'Bearer YWRtaW46YWRtaW4=' },
+    await test.step('Using a Playwright API request context, send a GET request to https://the-internet.herokuapp.com/basic_auth with head...', async () => {
+      const bearerResponse = await request.get('/basic_auth', {
+        headers: { Authorization: 'Bearer YWRtaW46YWRtaW4=' },
+      });
+
+      // expect: Response status is 401.
+      expect(bearerResponse.status()).toBe(401);
+
+      // expect: The www-authenticate header equals 'Basic realm="Restricted Area"'.
+      expect(bearerResponse.headers()['www-authenticate']).toBe('Basic realm="Restricted Area"');
+
+      // expect: The response body text is 'Not authorized'.
+      expect((await bearerResponse.text()).trim()).toBe('Not authorized');
     });
 
-    // expect: Response status is 401.
-    expect(bearerResponse.status()).toBe(401);
+    await test.step('Send a GET request to the same URL with header Authorization: Basic !!!notbase64 (a malformed Basic header).', async () => {
+      const malformedResponse = await request.get('/basic_auth', {
+        headers: { Authorization: 'Basic !!!notbase64' },
+      });
 
-    // expect: The www-authenticate header equals 'Basic realm="Restricted Area"'.
-    expect(bearerResponse.headers()['www-authenticate']).toBe('Basic realm="Restricted Area"');
+      // expect: Response status is 401.
+      expect(malformedResponse.status()).toBe(401);
 
-    // expect: The response body text is 'Not authorized'.
-    expect((await bearerResponse.text()).trim()).toBe('Not authorized');
-
-    // 2. Send a GET request to the same URL with header Authorization: Basic !!!notbase64 (a malformed Basic header).
-    const malformedResponse = await request.get('/basic_auth', {
-      headers: { Authorization: 'Basic !!!notbase64' },
+      // expect: The response body text is 'Not authorized'.
+      expect((await malformedResponse.text()).trim()).toBe('Not authorized');
     });
 
-    // expect: Response status is 401.
-    expect(malformedResponse.status()).toBe(401);
+    await test.step("Send a GET request to the same URL with header Authorization: Basic YWRtaW46YWRtaW4= (base64 of 'admin:admin') and an...", async () => {
+      const validResponse = await request.get('/basic_auth', {
+        headers: { Authorization: 'Basic YWRtaW46YWRtaW4=' },
+      });
+      const wrongResponse = await request.get('/basic_auth', {
+        headers: { Authorization: 'Basic YWRtaW46d3Jvbmc=' },
+      });
 
-    // expect: The response body text is 'Not authorized'.
-    expect((await malformedResponse.text()).trim()).toBe('Not authorized');
+      // expect: The request with 'admin:admin' returns status 200 and the response body contains the 'Basic Auth' heading and the congratulations text.
+      expect(validResponse.status()).toBe(200);
+      const validBody = await validResponse.text();
+      expect(validBody).toContain('Basic Auth');
+      expect(validBody).toContain(CONGRATULATIONS);
 
-    // 3. Send a GET request to the same URL with header Authorization: Basic YWRtaW46YWRtaW4= (base64 of 'admin:admin') and another with Authorization: Basic YWRtaW46d3Jvbmc= (base64 of 'admin:wrong').
-    const validResponse = await request.get('/basic_auth', {
-      headers: { Authorization: 'Basic YWRtaW46YWRtaW4=' },
+      // expect: The request with 'admin:wrong' returns status 401 with the body 'Not authorized'.
+      expect(wrongResponse.status()).toBe(401);
+      expect((await wrongResponse.text()).trim()).toBe('Not authorized');
     });
-    const wrongResponse = await request.get('/basic_auth', {
-      headers: { Authorization: 'Basic YWRtaW46d3Jvbmc=' },
-    });
-
-    // expect: The request with 'admin:admin' returns status 200 and the response body contains the 'Basic Auth' heading and the congratulations text.
-    expect(validResponse.status()).toBe(200);
-    const validBody = await validResponse.text();
-    expect(validBody).toContain('Basic Auth');
-    expect(validBody).toContain(CONGRATULATIONS);
-
-    // expect: The request with 'admin:wrong' returns status 401 with the body 'Not authorized'.
-    expect(wrongResponse.status()).toBe(401);
-    expect((await wrongResponse.text()).trim()).toBe('Not authorized');
   });
 });

@@ -24,21 +24,24 @@ test.describe('File Downloader', () => {
     expect(uploadResponse.status()).toBe(200);
     await expect(page.getByRole('heading', { level: 3, name: 'File Uploaded!' })).toBeVisible();
 
-    // 1. Navigate to https://the-internet.herokuapp.com/download and verify the "File Downloader" heading is visible.
-    await page.goto('/download');
-    await expect(page.getByRole('heading', { name: 'File Downloader' })).toBeVisible();
+    await test.step('Navigate to https://the-internet.herokuapp.com/download and verify the "File Downloader" heading is visible.', async () => {
+      await page.goto('/download');
+      await expect(page.getByRole('heading', { name: 'File Downloader' })).toBeVisible();
+    });
 
-    // 2. Click the link with text "hostile.html" and verify a download is initiated with the suggested file name "hostile.html".
-    const link = page.getByRole('link', { name: 'hostile.html' });
-    await expect(link).toBeVisible();
-    const downloadPromise = page.waitForEvent('download');
-    await link.click();
-    const download = await downloadPromise;
-    expect(download.suggestedFilename()).toBe('hostile.html');
+    await test.step('Click the link with text "hostile.html" and verify a download is initiated with the suggested file name "hostile.html".', async () => {
+      const link = page.getByRole('link', { name: 'hostile.html' });
+      await expect(link).toBeVisible();
+      const downloadPromise = page.waitForEvent('download');
+      await link.click();
+      const download = await downloadPromise;
+      expect(download.suggestedFilename()).toBe('hostile.html');
+    });
 
-    // 3. Inspect the page after the click and verify it is still on the download page with the "File Downloader" heading visible (the HTML file is not rendered or executed in the browser).
-    await expect(page.getByRole('heading', { name: 'File Downloader' })).toBeVisible();
-    await expect(page).toHaveURL(/\/download$/);
-    await expect(page.getByText('executed')).toHaveCount(0);
+    await test.step('Inspect the page after the click and verify it is still on the download page with the "File Downloader" heading visib...', async () => {
+      await expect(page.getByRole('heading', { name: 'File Downloader' })).toBeVisible();
+      await expect(page).toHaveURL(/\/download$/);
+      await expect(page.getByText('executed')).toHaveCount(0);
+    });
   });
 });

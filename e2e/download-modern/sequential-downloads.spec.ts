@@ -5,48 +5,53 @@ import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('State, repeated downloads and errors', () => {
   test('Sequential browser-made downloads each fire and update the status', async ({ page }) => {
-    // 1. Navigate to /download_modern and click #blob-download while awaiting the download event.
-    await page.goto('/download_modern');
-    const status = page.locator('#download-status');
-    const blobDownloadPromise = page.waitForEvent('download');
-    await page.locator('#blob-download').click();
-    const blobDownload = await blobDownloadPromise;
+    let status: import('@playwright/test').Locator;
 
-    // expect: A download named 'report.csv' fires.
-    expect(blobDownload.suggestedFilename()).toBe('report.csv');
+    await test.step('Navigate to /download_modern and click #blob-download while awaiting the download event.', async () => {
+      await page.goto('/download_modern');
+      status = page.locator('#download-status');
+      const blobDownloadPromise = page.waitForEvent('download');
+      await page.locator('#blob-download').click();
+      const blobDownload = await blobDownloadPromise;
 
-    // expect: #download-status shows 'Saved report.csv (28 bytes, text/csv)'.
-    await expect(status).toHaveText('Saved report.csv (28 bytes, text/csv)');
+      // expect: A download named 'report.csv' fires.
+      expect(blobDownload.suggestedFilename()).toBe('report.csv');
 
-    // 2. Click #fetch-download while awaiting the download event.
-    const fetchDownloadPromise = page.waitForEvent('download');
-    await page.locator('#fetch-download').click();
-    const fetchDownload = await fetchDownloadPromise;
+      // expect: #download-status shows 'Saved report.csv (28 bytes, text/csv)'.
+      await expect(status).toHaveText('Saved report.csv (28 bytes, text/csv)');
+    });
 
-    // expect: A second download named 'report.json' fires.
-    expect(fetchDownload.suggestedFilename()).toBe('report.json');
+    await test.step('Click #fetch-download while awaiting the download event.', async () => {
+      const fetchDownloadPromise = page.waitForEvent('download');
+      await page.locator('#fetch-download').click();
+      const fetchDownload = await fetchDownloadPromise;
 
-    // expect: #download-status shows 'Saved report.json (28 bytes, application/json)' (replaced, not appended).
-    await expect(status).toHaveText('Saved report.json (28 bytes, application/json)');
+      // expect: A second download named 'report.json' fires.
+      expect(fetchDownload.suggestedFilename()).toBe('report.json');
 
-    // 3. Click #data-url-download while awaiting the download event.
-    const dataDownloadPromise = page.waitForEvent('download');
-    await page.locator('#data-url-download').click();
-    const dataDownload = await dataDownloadPromise;
+      // expect: #download-status shows 'Saved report.json (28 bytes, application/json)' (replaced, not appended).
+      await expect(status).toHaveText('Saved report.json (28 bytes, application/json)');
+    });
 
-    // expect: A third download named 'hello.txt' fires.
-    expect(dataDownload.suggestedFilename()).toBe('hello.txt');
+    await test.step('Click #data-url-download while awaiting the download event.', async () => {
+      const dataDownloadPromise = page.waitForEvent('download');
+      await page.locator('#data-url-download').click();
+      const dataDownload = await dataDownloadPromise;
 
-    // expect: #download-status shows 'Saved hello.txt from a data URL'.
-    await expect(status).toHaveText('Saved hello.txt from a data URL');
+      // expect: A third download named 'hello.txt' fires.
+      expect(dataDownload.suggestedFilename()).toBe('hello.txt');
 
-    // expect: The page is still at /download_modern with heading 'Modern File Download' visible and all three controls still enabled.
-    await expect(page).toHaveURL('/download_modern');
-    await expect(
-      page.getByRole('heading', { level: 3, name: 'Modern File Download' }),
-    ).toBeVisible();
-    await expect(page.locator('#blob-download')).toBeEnabled();
-    await expect(page.locator('#fetch-download')).toBeEnabled();
-    await expect(page.locator('#data-url-download')).toBeEnabled();
+      // expect: #download-status shows 'Saved hello.txt from a data URL'.
+      await expect(status).toHaveText('Saved hello.txt from a data URL');
+
+      // expect: The page is still at /download_modern with heading 'Modern File Download' visible and all three controls still enabled.
+      await expect(page).toHaveURL('/download_modern');
+      await expect(
+        page.getByRole('heading', { level: 3, name: 'Modern File Download' }),
+      ).toBeVisible();
+      await expect(page.locator('#blob-download')).toBeEnabled();
+      await expect(page.locator('#fetch-download')).toBeEnabled();
+      await expect(page.locator('#data-url-download')).toBeEnabled();
+    });
   });
 });

@@ -5,61 +5,67 @@ import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Boundary and error handling', () => {
   test('Trailing slash paths return 404 Not Found', async ({ page }) => {
-    // 1. Navigate to https://the-internet.herokuapp.com/subdirectories/one/ (trailing slash) and keep the response.
-    let response = await page.goto('/subdirectories/one/');
+    let response: import('@playwright/test').Response | null;
 
-    // expect: The response status is 404.
-    expect(response?.status()).toBe(404);
+    await test.step('Navigate to https://the-internet.herokuapp.com/subdirectories/one/ (trailing slash) and keep the response.', async () => {
+      response = await page.goto('/subdirectories/one/');
 
-    // expect: Heading level 1 "Not Found" is visible and the body text (trimmed) is "Not Found".
-    await expect(page.getByRole('heading', { name: 'Not Found', level: 1 })).toBeVisible();
-    expect((await page.locator('body').innerText()).trim()).toBe('Not Found');
+      // expect: The response status is 404.
+      expect(response?.status()).toBe(404);
 
-    // expect: Document title is empty.
-    await expect(page).toHaveTitle('');
+      // expect: Heading level 1 "Not Found" is visible and the body text (trimmed) is "Not Found".
+      await expect(page.getByRole('heading', { name: 'Not Found', level: 1 })).toBeVisible();
+      expect((await page.locator('body').innerText()).trim()).toBe('Not Found');
 
-    // expect: #content and #page-footer do not exist on the page (count 0).
-    await expect(page.locator('#content')).toHaveCount(0);
-    await expect(page.locator('#page-footer')).toHaveCount(0);
+      // expect: Document title is empty.
+      await expect(page).toHaveTitle('');
 
-    // expect: URL remains https://the-internet.herokuapp.com/subdirectories/one/.
-    await expect(page).toHaveURL('/subdirectories/one/');
+      // expect: #content and #page-footer do not exist on the page (count 0).
+      await expect(page.locator('#content')).toHaveCount(0);
+      await expect(page.locator('#page-footer')).toHaveCount(0);
 
-    // 2. Navigate to https://the-internet.herokuapp.com/subdirectories/two/ and keep the response.
-    response = await page.goto('/subdirectories/two/');
+      // expect: URL remains https://the-internet.herokuapp.com/subdirectories/one/.
+      await expect(page).toHaveURL('/subdirectories/one/');
+    });
 
-    // expect: The response status is 404.
-    expect(response?.status()).toBe(404);
+    await test.step('Navigate to https://the-internet.herokuapp.com/subdirectories/two/ and keep the response.', async () => {
+      response = await page.goto('/subdirectories/two/');
 
-    // expect: Heading level 1 "Not Found" is visible and body text is "Not Found".
-    await expect(page.getByRole('heading', { name: 'Not Found', level: 1 })).toBeVisible();
-    expect((await page.locator('body').innerText()).trim()).toBe('Not Found');
+      // expect: The response status is 404.
+      expect(response?.status()).toBe(404);
 
-    // expect: No app content (#content count 0) and no "Subdirectory Two" heading exists.
-    await expect(page.locator('#content')).toHaveCount(0);
-    await expect(page.getByRole('heading', { name: 'Subdirectory Two' })).toHaveCount(0);
+      // expect: Heading level 1 "Not Found" is visible and body text is "Not Found".
+      await expect(page.getByRole('heading', { name: 'Not Found', level: 1 })).toBeVisible();
+      expect((await page.locator('body').innerText()).trim()).toBe('Not Found');
 
-    // 3. Navigate to https://the-internet.herokuapp.com/subdirectories/ (trailing slash on the section root) and keep the response.
-    response = await page.goto('/subdirectories/');
+      // expect: No app content (#content count 0) and no "Subdirectory Two" heading exists.
+      await expect(page.locator('#content')).toHaveCount(0);
+      await expect(page.getByRole('heading', { name: 'Subdirectory Two' })).toHaveCount(0);
+    });
 
-    // expect: The response status is 404.
-    expect(response?.status()).toBe(404);
+    await test.step('Navigate to https://the-internet.herokuapp.com/subdirectories/ (trailing slash on the section root) and keep the resp...', async () => {
+      response = await page.goto('/subdirectories/');
 
-    // expect: Heading level 1 "Not Found" is visible and body text is "Not Found".
-    await expect(page.getByRole('heading', { name: 'Not Found', level: 1 })).toBeVisible();
-    expect((await page.locator('body').innerText()).trim()).toBe('Not Found');
+      // expect: The response status is 404.
+      expect(response?.status()).toBe(404);
 
-    // expect: No "Subdirectories" heading is present.
-    await expect(page.getByRole('heading', { name: 'Subdirectories' })).toHaveCount(0);
+      // expect: Heading level 1 "Not Found" is visible and body text is "Not Found".
+      await expect(page.getByRole('heading', { name: 'Not Found', level: 1 })).toBeVisible();
+      expect((await page.locator('body').innerText()).trim()).toBe('Not Found');
 
-    // 4. Navigate to https://the-internet.herokuapp.com/subdirectories/one// (double trailing slash) and keep the response.
-    response = await page.goto('/subdirectories/one//');
+      // expect: No "Subdirectories" heading is present.
+      await expect(page.getByRole('heading', { name: 'Subdirectories' })).toHaveCount(0);
+    });
 
-    // expect: The response status is 404.
-    expect(response?.status()).toBe(404);
+    await test.step('Navigate to https://the-internet.herokuapp.com/subdirectories/one// (double trailing slash) and keep the response.', async () => {
+      response = await page.goto('/subdirectories/one//');
 
-    // expect: Heading level 1 "Not Found" is visible and no "Subdirectory One" heading exists.
-    await expect(page.getByRole('heading', { name: 'Not Found', level: 1 })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Subdirectory One' })).toHaveCount(0);
+      // expect: The response status is 404.
+      expect(response?.status()).toBe(404);
+
+      // expect: Heading level 1 "Not Found" is visible and no "Subdirectory One" heading exists.
+      await expect(page.getByRole('heading', { name: 'Not Found', level: 1 })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Subdirectory One' })).toHaveCount(0);
+    });
   });
 });

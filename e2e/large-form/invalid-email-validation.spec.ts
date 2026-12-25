@@ -27,75 +27,81 @@ test.describe('Validation and boundaries', () => {
         ),
       );
 
-    // 1. Navigate to /large_form and fill `input[name="email"]` with 'not-an-email'.
-    await page.goto('/large_form');
-    await email.fill('not-an-email');
+    let state: { valid: boolean; typeMismatch: boolean; validationMessage: string };
 
-    // expect: Input validity is invalid: `validity.valid` is false and `validity.typeMismatch` is true.
-    let state = await emailState();
-    expect(state.valid).toBe(false);
-    expect(state.typeMismatch).toBe(true);
+    await test.step('Navigate to /large_form and fill `input[name="email"]` with \'not-an-email\'.', async () => {
+      await page.goto('/large_form');
+      await email.fill('not-an-email');
 
-    // expect: `validationMessage` is non-empty and mentions '@'.
-    expect(state.validationMessage.length).toBeGreaterThan(0);
-    expect(state.validationMessage).toContain('@');
+      // expect: Input validity is invalid: `validity.valid` is false and `validity.typeMismatch` is true.
+      state = await emailState();
+      expect(state.valid).toBe(false);
+      expect(state.typeMismatch).toBe(true);
 
-    // 2. Click 'Submit' and wait briefly.
-    await submit.click();
+      // expect: `validationMessage` is non-empty and mentions '@'.
+      expect(state.validationMessage.length).toBeGreaterThan(0);
+      expect(state.validationMessage).toContain('@');
+    });
 
-    // expect: URL stays https://the-internet.herokuapp.com/large_form.
-    await expect(page).toHaveURL('/large_form');
+    await test.step("Click 'Submit' and wait briefly.", async () => {
+      await submit.click();
 
-    // expect: Heading 'Form Submitted' is not visible.
-    await expect(page.getByRole('heading', { name: 'Form Submitted', level: 3 })).toHaveCount(0);
+      // expect: URL stays https://the-internet.herokuapp.com/large_form.
+      await expect(page).toHaveURL('/large_form');
 
-    // expect: Email input still contains 'not-an-email' and `#large-form` is still displayed.
-    await expect(email).toHaveValue('not-an-email');
-    await expect(page.locator('#large-form')).toBeVisible();
+      // expect: Heading 'Form Submitted' is not visible.
+      await expect(page.getByRole('heading', { name: 'Form Submitted', level: 3 })).toHaveCount(0);
 
-    // expect: The email input is among the form's `:invalid` controls.
-    expect(
-      await page
-        .locator('#large-form :invalid')
-        .evaluateAll((elements) =>
-          elements.includes(document.querySelector('input[name="email"]')!),
+      // expect: Email input still contains 'not-an-email' and `#large-form` is still displayed.
+      await expect(email).toHaveValue('not-an-email');
+      await expect(page.locator('#large-form')).toBeVisible();
+
+      // expect: The email input is among the form's `:invalid` controls.
+      expect(
+        await page
+          .locator('#large-form :invalid')
+          .evaluateAll((elements) =>
+            elements.includes(document.querySelector('input[name="email"]')!),
+          ),
+      ).toBe(true);
+      await expect(page.locator('#large-form input[name="email"]:invalid')).toHaveCount(1);
+    });
+
+    await test.step("Replace email with 'ada@example.com' and click 'Submit'.", async () => {
+      await email.fill('ada@example.com');
+
+      // expect: Email input becomes valid (`validity.valid` is true).
+      state = await emailState();
+      expect(state.valid).toBe(true);
+
+      // expect: Response page shows 'Form Submitted' with row `email` -> 'ada@example.com'.
+      await Promise.all([
+        page.waitForResponse(
+          (res) => res.request().method() === 'POST' && res.url() === fullUrl('/large_form'),
         ),
-    ).toBe(true);
-    await expect(page.locator('#large-form input[name="email"]:invalid')).toHaveCount(1);
+        submit.click(),
+      ]);
+      await expect(page.getByRole('heading', { name: 'Form Submitted', level: 3 })).toBeVisible();
+      expect((await submittedRows()).email).toBe('ada@example.com');
+    });
 
-    // 3. Replace email with 'ada@example.com' and click 'Submit'.
-    await email.fill('ada@example.com');
+    await test.step("Navigate fresh to /large_form, fill email with 'a@b' (minimal valid address) and submit.", async () => {
+      await page.goto('/large_form');
+      await email.fill('a@b');
 
-    // expect: Email input becomes valid (`validity.valid` is true).
-    state = await emailState();
-    expect(state.valid).toBe(true);
+      // expect: Email validity is true and submission succeeds.
+      state = await emailState();
+      expect(state.valid).toBe(true);
+      await Promise.all([
+        page.waitForResponse(
+          (res) => res.request().method() === 'POST' && res.url() === fullUrl('/large_form'),
+        ),
+        submit.click(),
+      ]);
+      await expect(page.getByRole('heading', { name: 'Form Submitted', level: 3 })).toBeVisible();
 
-    // expect: Response page shows 'Form Submitted' with row `email` -> 'ada@example.com'.
-    await Promise.all([
-      page.waitForResponse(
-        (res) => res.request().method() === 'POST' && res.url() === fullUrl('/large_form'),
-      ),
-      submit.click(),
-    ]);
-    await expect(page.getByRole('heading', { name: 'Form Submitted', level: 3 })).toBeVisible();
-    expect((await submittedRows()).email).toBe('ada@example.com');
-
-    // 4. Navigate fresh to /large_form, fill email with 'a@b' (minimal valid address) and submit.
-    await page.goto('/large_form');
-    await email.fill('a@b');
-
-    // expect: Email validity is true and submission succeeds.
-    state = await emailState();
-    expect(state.valid).toBe(true);
-    await Promise.all([
-      page.waitForResponse(
-        (res) => res.request().method() === 'POST' && res.url() === fullUrl('/large_form'),
-      ),
-      submit.click(),
-    ]);
-    await expect(page.getByRole('heading', { name: 'Form Submitted', level: 3 })).toBeVisible();
-
-    // expect: Response table row `email` shows 'a@b'.
-    expect((await submittedRows()).email).toBe('a@b');
+      // expect: Response table row `email` shows 'a@b'.
+      expect((await submittedRows()).email).toBe('a@b');
+    });
   });
 });

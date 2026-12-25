@@ -8,39 +8,43 @@ test.describe('Letters, digits and symbols', () => {
     const target = page.locator('#target');
     const result = page.locator('#result');
 
-    // 1. Navigate to /key_presses and focus `#target`.
-    await page.goto('/key_presses');
-    await target.focus();
+    await test.step('Navigate to /key_presses and focus `#target`.', async () => {
+      await page.goto('/key_presses');
+      await target.focus();
+    });
 
-    // 2. Press the `a` key once.
-    await page.keyboard.press('a');
+    await test.step('Press the `a` key once.', async () => {
+      await page.keyboard.press('a');
 
-    // expect: `#result` shows 'You entered: A'.
-    await expect(result).toHaveText('You entered: A');
+      // expect: `#result` shows 'You entered: A'.
+      await expect(result).toHaveText('You entered: A');
 
-    // expect: `#target` value is 'a'.
-    await expect(target).toHaveValue('a');
+      // expect: `#target` value is 'a'.
+      await expect(target).toHaveValue('a');
+    });
 
-    // 3. Press `Shift+A`.
-    await page.keyboard.press('Shift+A');
+    await test.step('Press `Shift+A`.', async () => {
+      await page.keyboard.press('Shift+A');
 
-    // expect: `#result` shows 'You entered: A'.
-    await expect(result).toHaveText('You entered: A');
+      // expect: `#result` shows 'You entered: A'.
+      await expect(result).toHaveText('You entered: A');
 
-    // expect: `#target` value is 'aA'.
-    await expect(target).toHaveValue('aA');
+      // expect: `#target` value is 'aA'.
+      await expect(target).toHaveValue('aA');
+    });
 
-    // 4. Press `b` and then `z`.
-    await page.keyboard.press('b');
+    await test.step('Press `b` and then `z`.', async () => {
+      await page.keyboard.press('b');
 
-    // expect: After `b`, `#result` shows 'You entered: B' and `#target` value is 'aAb'.
-    await expect(result).toHaveText('You entered: B');
-    await expect(target).toHaveValue('aAb');
+      // expect: After `b`, `#result` shows 'You entered: B' and `#target` value is 'aAb'.
+      await expect(result).toHaveText('You entered: B');
+      await expect(target).toHaveValue('aAb');
 
-    await page.keyboard.press('z');
+      await page.keyboard.press('z');
 
-    // expect: After `z`, `#result` shows 'You entered: Z' (last key replaces the previous result) and `#target` value is 'aAbz'.
-    await expect(result).toHaveText('You entered: Z');
-    await expect(target).toHaveValue('aAbz');
+      // expect: After `z`, `#result` shows 'You entered: Z' (last key replaces the previous result) and `#target` value is 'aAbz'.
+      await expect(result).toHaveText('You entered: Z');
+      await expect(target).toHaveValue('aAbz');
+    });
   });
 });

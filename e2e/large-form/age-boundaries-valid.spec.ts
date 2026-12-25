@@ -31,46 +31,52 @@ test.describe('Validation and boundaries', () => {
       return rows.age;
     };
 
-    // 1. Navigate to /large_form and fill `input[name="age"]` with '0'.
-    await page.goto('/large_form');
-    await age.fill('0');
+    let state: { value: string; valid: boolean; rangeUnderflow: boolean; rangeOverflow: boolean };
 
-    // expect: Input value is '0' and validity.valid is true (no rangeUnderflow).
-    let state = await ageState();
-    expect(state.value).toBe('0');
-    expect(state.valid).toBe(true);
-    expect(state.rangeUnderflow).toBe(false);
+    await test.step('Navigate to /large_form and fill `input[name="age"]` with \'0\'.', async () => {
+      await page.goto('/large_form');
+      await age.fill('0');
 
-    // 2. Click 'Submit' and wait for the response page.
-    await Promise.all([
-      page.waitForResponse(
-        (res) => res.request().method() === 'POST' && res.url() === fullUrl('/large_form'),
-      ),
-      submit.click(),
-    ]);
+      // expect: Input value is '0' and validity.valid is true (no rangeUnderflow).
+      state = await ageState();
+      expect(state.value).toBe('0');
+      expect(state.valid).toBe(true);
+      expect(state.rangeUnderflow).toBe(false);
+    });
 
-    // expect: Heading 'Form Submitted' is visible with row `age` -> '0'.
-    expect(await submittedAge()).toBe('0');
+    await test.step("Click 'Submit' and wait for the response page.", async () => {
+      await Promise.all([
+        page.waitForResponse(
+          (res) => res.request().method() === 'POST' && res.url() === fullUrl('/large_form'),
+        ),
+        submit.click(),
+      ]);
 
-    // 3. Navigate fresh to /large_form and fill age with '120'.
-    await page.goto('/large_form');
-    await age.fill('120');
+      // expect: Heading 'Form Submitted' is visible with row `age` -> '0'.
+      expect(await submittedAge()).toBe('0');
+    });
 
-    // expect: Input value is '120' and validity.valid is true (no rangeOverflow).
-    state = await ageState();
-    expect(state.value).toBe('120');
-    expect(state.valid).toBe(true);
-    expect(state.rangeOverflow).toBe(false);
+    await test.step("Navigate fresh to /large_form and fill age with '120'.", async () => {
+      await page.goto('/large_form');
+      await age.fill('120');
 
-    // 4. Click 'Submit' and wait for the response page.
-    await Promise.all([
-      page.waitForResponse(
-        (res) => res.request().method() === 'POST' && res.url() === fullUrl('/large_form'),
-      ),
-      submit.click(),
-    ]);
+      // expect: Input value is '120' and validity.valid is true (no rangeOverflow).
+      state = await ageState();
+      expect(state.value).toBe('120');
+      expect(state.valid).toBe(true);
+      expect(state.rangeOverflow).toBe(false);
+    });
 
-    // expect: Heading 'Form Submitted' is visible with row `age` -> '120'.
-    expect(await submittedAge()).toBe('120');
+    await test.step("Click 'Submit' and wait for the response page.", async () => {
+      await Promise.all([
+        page.waitForResponse(
+          (res) => res.request().method() === 'POST' && res.url() === fullUrl('/large_form'),
+        ),
+        submit.click(),
+      ]);
+
+      // expect: Heading 'Form Submitted' is visible with row `age` -> '120'.
+      expect(await submittedAge()).toBe('120');
+    });
   });
 });

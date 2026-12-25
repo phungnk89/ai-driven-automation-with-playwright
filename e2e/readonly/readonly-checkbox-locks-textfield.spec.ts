@@ -5,42 +5,48 @@ import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Read-only Inputs', () => {
   test('Checking the checkbox makes the text field read-only', async ({ page }) => {
-    // 1. Navigate to https://the-internet.herokuapp.com/readonly.
-    await page.goto('/readonly');
-    const checkbox = page.locator('#checkbox');
-    const textfield = page.locator('#textfield');
+    let checkbox: import('@playwright/test').Locator;
+    let textfield: import('@playwright/test').Locator;
 
-    // expect: #checkbox is unchecked and #textfield is editable with value 'I am editable'.
-    await expect(checkbox).not.toBeChecked();
-    await expect(textfield).toBeEditable();
-    await expect(textfield).toHaveValue('I am editable');
+    await test.step('Navigate to https://the-internet.herokuapp.com/readonly.', async () => {
+      await page.goto('/readonly');
+      checkbox = page.locator('#checkbox');
+      textfield = page.locator('#textfield');
 
-    // 2. Check #checkbox.
-    await checkbox.check();
+      // expect: #checkbox is unchecked and #textfield is editable with value 'I am editable'.
+      await expect(checkbox).not.toBeChecked();
+      await expect(textfield).toBeEditable();
+      await expect(textfield).toHaveValue('I am editable');
+    });
 
-    // expect: #checkbox is checked.
-    await expect(checkbox).toBeChecked();
+    await test.step('Check #checkbox.', async () => {
+      await checkbox.check();
 
-    // expect: #textfield value becomes 'You cannot change me'.
-    await expect(textfield).toHaveValue('You cannot change me');
+      // expect: #checkbox is checked.
+      await expect(checkbox).toBeChecked();
 
-    // expect: #textfield has the readonly attribute and is no longer editable.
-    await expect(textfield).toHaveAttribute('readonly', '');
-    await expect(textfield).not.toBeEditable();
+      // expect: #textfield value becomes 'You cannot change me'.
+      await expect(textfield).toHaveValue('You cannot change me');
 
-    // expect: #always-readonly value remains 'You cannot change me' and #disabled value remains 'I am disabled'.
-    await expect(page.locator('#always-readonly')).toHaveValue('You cannot change me');
-    await expect(page.locator('#disabled')).toHaveValue('I am disabled');
+      // expect: #textfield has the readonly attribute and is no longer editable.
+      await expect(textfield).toHaveAttribute('readonly', '');
+      await expect(textfield).not.toBeEditable();
 
-    // 3. Click #textfield, type 'XYZ', and press Backspace.
-    await textfield.click();
-    await page.keyboard.type('XYZ');
-    await page.keyboard.press('Backspace');
+      // expect: #always-readonly value remains 'You cannot change me' and #disabled value remains 'I am disabled'.
+      await expect(page.locator('#always-readonly')).toHaveValue('You cannot change me');
+      await expect(page.locator('#disabled')).toHaveValue('I am disabled');
+    });
 
-    // expect: #textfield value remains 'You cannot change me'.
-    await expect(textfield).toHaveValue('You cannot change me');
+    await test.step("Click #textfield, type 'XYZ', and press Backspace.", async () => {
+      await textfield.click();
+      await page.keyboard.type('XYZ');
+      await page.keyboard.press('Backspace');
 
-    // expect: #textfield still has the readonly attribute.
-    await expect(textfield).toHaveAttribute('readonly', '');
+      // expect: #textfield value remains 'You cannot change me'.
+      await expect(textfield).toHaveValue('You cannot change me');
+
+      // expect: #textfield still has the readonly attribute.
+      await expect(textfield).toHaveAttribute('readonly', '');
+    });
   });
 });

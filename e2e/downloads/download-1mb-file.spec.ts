@@ -27,21 +27,26 @@ test.describe('File Downloader', () => {
     expect(uploadResponse.status()).toBe(200);
     await expect(page.getByRole('heading', { level: 3, name: 'File Uploaded!' })).toBeVisible();
 
-    // 1. Navigate to https://the-internet.herokuapp.com/download and verify the "File Downloader" heading is visible.
-    await page.goto('/download');
-    await expect(page.getByRole('heading', { name: 'File Downloader' })).toBeVisible();
+    let download: import('@playwright/test').Download;
 
-    // 2. Click the link with text "1Mb.dat" and verify a download is initiated with the suggested file name "1Mb.dat".
-    const link = page.getByRole('link', { name: '1Mb.dat' });
-    await expect(link).toBeVisible();
-    const downloadPromise = page.waitForEvent('download');
-    await link.click();
-    const download = await downloadPromise;
-    expect(download.suggestedFilename()).toBe('1Mb.dat');
+    await test.step('Navigate to https://the-internet.herokuapp.com/download and verify the "File Downloader" heading is visible.', async () => {
+      await page.goto('/download');
+      await expect(page.getByRole('heading', { name: 'File Downloader' })).toBeVisible();
+    });
 
-    // 3. Save the download to a temporary directory and verify the saved file exists with exactly 1,048,576 bytes (1 MB).
-    const savedPath = path.join(downloadDir, '1Mb.dat');
-    await download.saveAs(savedPath);
-    expect(statSync(savedPath).size).toBe(1048576);
+    await test.step('Click the link with text "1Mb.dat" and verify a download is initiated with the suggested file name "1Mb.dat".', async () => {
+      const link = page.getByRole('link', { name: '1Mb.dat' });
+      await expect(link).toBeVisible();
+      const downloadPromise = page.waitForEvent('download');
+      await link.click();
+      download = await downloadPromise;
+      expect(download.suggestedFilename()).toBe('1Mb.dat');
+    });
+
+    await test.step('Save the download to a temporary directory and verify the saved file exists with exactly 1,048,576 bytes (1 MB).', async () => {
+      const savedPath = path.join(downloadDir, '1Mb.dat');
+      await download.saveAs(savedPath);
+      expect(statSync(savedPath).size).toBe(1048576);
+    });
   });
 });

@@ -35,18 +35,20 @@ test.describe('Disappearing Elements', () => {
       }
     };
 
-    // 1. Navigate to /disappearing_elements and record whether the 'Gallery' link is present.
-    await page.goto('/disappearing_elements');
-    await observe();
-
-    // 2. Reload the page repeatedly (up to 40 reloads) until both states have been observed: at least one load with the 'Gallery' link visible AND at least one load without it.
-    for (let reload = 1; reload <= 40 && !(sawPresent && sawAbsent); reload++) {
-      await page.reload();
+    await test.step("Navigate to /disappearing_elements and record whether the 'Gallery' link is present.", async () => {
+      await page.goto('/disappearing_elements');
       await observe();
-    }
+    });
 
-    // expect: Both states are observed within the bound (each load independently includes Gallery with ~50% probability, so failure is practically impossible).
-    expect(sawPresent).toBe(true);
-    expect(sawAbsent).toBe(true);
+    await test.step("Reload the page repeatedly (up to 40 reloads) until both states have been observed: at least one load with the 'Galle...", async () => {
+      for (let reload = 1; reload <= 40 && !(sawPresent && sawAbsent); reload++) {
+        await page.reload();
+        await observe();
+      }
+
+      // expect: Both states are observed within the bound (each load independently includes Gallery with ~50% probability, so failure is practically impossible).
+      expect(sawPresent).toBe(true);
+      expect(sawAbsent).toBe(true);
+    });
   });
 });

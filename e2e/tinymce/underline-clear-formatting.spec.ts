@@ -15,31 +15,34 @@ test.describe('Editing and formatting', () => {
       await menuItem.first().click();
     };
 
-    // 1. Navigate to /tinymce, wait for the editor, replace the content with "Format me" and select all with ControlOrMeta+A.
-    await page.goto('/tinymce');
-    await expect(page.locator('.tox-tinymce')).toBeVisible();
-    await expect(body).toHaveText('Your content goes here.');
-    await body.click();
-    await page.keyboard.press('ControlOrMeta+A');
-    await page.keyboard.type('Format me');
-    await page.keyboard.press('ControlOrMeta+A');
+    await test.step('Navigate to /tinymce, wait for the editor, replace the content with "Format me" and select all with ControlOrMeta+A.', async () => {
+      await page.goto('/tinymce');
+      await expect(page.locator('.tox-tinymce')).toBeVisible();
+      await expect(body).toHaveText('Your content goes here.');
+      await body.click();
+      await page.keyboard.press('ControlOrMeta+A');
+      await page.keyboard.type('Format me');
+      await page.keyboard.press('ControlOrMeta+A');
 
-    // expect: Iframe body innerHTML is `<p>Format me</p>`.
-    await expect(body).toHaveJSProperty('innerHTML', '<p>Format me</p>');
+      // expect: Iframe body innerHTML is `<p>Format me</p>`.
+      await expect(body).toHaveJSProperty('innerHTML', '<p>Format me</p>');
+    });
 
-    // 2. Open the Format menu and click "Underline".
-    await clickFormatItem('Underline');
+    await test.step('Open the Format menu and click "Underline".', async () => {
+      await clickFormatItem('Underline');
 
-    // expect: Iframe body innerHTML is `<p><span style="text-decoration: underline;" data-mce-style="text-decoration: underline;">Format me</span></p>`.
-    await expect(body).toHaveJSProperty(
-      'innerHTML',
-      '<p><span style="text-decoration: underline;" data-mce-style="text-decoration: underline;">Format me</span></p>',
-    );
+      // expect: Iframe body innerHTML is `<p><span style="text-decoration: underline;" data-mce-style="text-decoration: underline;">Format me</span></p>`.
+      await expect(body).toHaveJSProperty(
+        'innerHTML',
+        '<p><span style="text-decoration: underline;" data-mce-style="text-decoration: underline;">Format me</span></p>',
+      );
+    });
 
-    // 3. Open the Format menu and click "Clear formatting".
-    await clickFormatItem('Clear formatting');
+    await test.step('Open the Format menu and click "Clear formatting".', async () => {
+      await clickFormatItem('Clear formatting');
 
-    // expect: Iframe body innerHTML is `<p>Format me</p>`.
-    await expect(body).toHaveJSProperty('innerHTML', '<p>Format me</p>');
+      // expect: Iframe body innerHTML is `<p>Format me</p>`.
+      await expect(body).toHaveJSProperty('innerHTML', '<p>Format me</p>');
+    });
   });
 });

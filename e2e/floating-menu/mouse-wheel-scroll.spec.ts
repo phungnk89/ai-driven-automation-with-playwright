@@ -32,34 +32,36 @@ test.describe('Floating menu behavior', () => {
       }
     };
 
-    // 1. Navigate to /floating_menu and move the mouse over the page content, then call page.mouse.wheel(0, 1200).
-    await page.goto('/floating_menu');
-    await page.mouse.move(640, 400);
-    await page.mouse.wheel(0, 1200);
+    await test.step('Navigate to /floating_menu and move the mouse over the page content, then call page.mouse.wheel(0, 1200).', async () => {
+      await page.goto('/floating_menu');
+      await page.mouse.move(640, 400);
+      await page.mouse.wheel(0, 1200);
 
-    // expect: window.scrollY becomes greater than 1000.
-    await expect
-      .poll(() => page.evaluate(() => window.scrollY), { timeout: 5000 })
-      .toBeGreaterThan(1000);
+      // expect: window.scrollY becomes greater than 1000.
+      await expect
+        .poll(() => page.evaluate(() => window.scrollY), { timeout: 5000 })
+        .toBeGreaterThan(1000);
 
-    // expect: #menu remains visible and its top is about 70 px from the viewport top.
-    await expect(menu).toBeVisible();
-    await expect(menu).toBeInViewport();
-    await expectMenuTop(70);
+      // expect: #menu remains visible and its top is about 70 px from the viewport top.
+      await expect(menu).toBeVisible();
+      await expect(menu).toBeInViewport();
+      await expectMenuTop(70);
 
-    // expect: All four menu links are still visible within the viewport.
-    await expectLinksInViewport();
+      // expect: All four menu links are still visible within the viewport.
+      await expectLinksInViewport();
+    });
 
-    // 2. Wheel back up (page.mouse.wheel(0, -1500)) and wait for scroll to settle.
-    await page.mouse.wheel(0, -1500);
+    await test.step('Wheel back up (page.mouse.wheel(0, -1500)) and wait for scroll to settle.', async () => {
+      await page.mouse.wheel(0, -1500);
 
-    // expect: window.scrollY returns to 0.
-    await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 5000 }).toBe(0);
+      // expect: window.scrollY returns to 0.
+      await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 5000 }).toBe(0);
 
-    // expect: Menu top returns to about 99 px and inline style top is '0px'.
-    await expectMenuTop(99, 5);
-    await expect
-      .poll(() => menu.evaluate((el) => (el as HTMLElement).style.top), { timeout: 5000 })
-      .toBe('0px');
+      // expect: Menu top returns to about 99 px and inline style top is '0px'.
+      await expectMenuTop(99, 5);
+      await expect
+        .poll(() => menu.evaluate((el) => (el as HTMLElement).style.top), { timeout: 5000 })
+        .toBe('0px');
+    });
   });
 });

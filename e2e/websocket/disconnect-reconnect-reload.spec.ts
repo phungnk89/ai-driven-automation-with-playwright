@@ -21,104 +21,110 @@ test.describe('Connection lifecycle', () => {
     const sentItems = page.locator('#messages li.message.sent');
     const receivedItems = page.locator('#messages li.message.received');
 
-    // 1. Navigate to /websocket, click 'Connect' and wait for #connection text 'Connected'.
-    await page.goto('/websocket');
-    await connect.click();
-    await expect(connection).toHaveText('Connected');
+    await test.step("Navigate to /websocket, click 'Connect' and wait for #connection text 'Connected'.", async () => {
+      await page.goto('/websocket');
+      await connect.click();
+      await expect(connection).toHaveText('Connected');
 
-    // expect: #messages shows the greeting entry.
-    await expect(items).toHaveCount(1);
-    await expect(receivedItems).toHaveCount(1);
-    await expect(receivedItems.first()).toHaveClass('message received');
-    await expect(receivedItems.first()).toHaveText(greeting);
+      // expect: #messages shows the greeting entry.
+      await expect(items).toHaveCount(1);
+      await expect(receivedItems).toHaveCount(1);
+      await expect(receivedItems.first()).toHaveClass('message received');
+      await expect(receivedItems.first()).toHaveText(greeting);
+    });
 
-    // 2. Fill #message with 'one' and click 'Send'; wait for the 'Echo: one' list item.
-    await input.fill('one');
-    await send.click();
-    await expect(receivedItems).toHaveCount(2);
+    await test.step("Fill #message with 'one' and click 'Send'; wait for the 'Echo: one' list item.", async () => {
+      await input.fill('one');
+      await send.click();
+      await expect(receivedItems).toHaveCount(2);
 
-    // expect: #messages has 3 items (greeting, sent 'one', received 'Echo: one').
-    await expect(items).toHaveCount(3);
-    await expect(items.nth(0)).toHaveClass('message received');
-    await expect(items.nth(0)).toHaveText(greeting);
-    await expect(items.nth(1)).toHaveClass('message sent');
-    await expect(items.nth(1)).toHaveText('one');
-    await expect(items.nth(2)).toHaveClass('message received');
-    await expect(items.nth(2)).toHaveText('Echo: one');
+      // expect: #messages has 3 items (greeting, sent 'one', received 'Echo: one').
+      await expect(items).toHaveCount(3);
+      await expect(items.nth(0)).toHaveClass('message received');
+      await expect(items.nth(0)).toHaveText(greeting);
+      await expect(items.nth(1)).toHaveClass('message sent');
+      await expect(items.nth(1)).toHaveText('one');
+      await expect(items.nth(2)).toHaveClass('message received');
+      await expect(items.nth(2)).toHaveText('Echo: one');
+    });
 
-    // 3. Click 'Disconnect' (#disconnect).
-    await disconnect.click();
+    await test.step("Click 'Disconnect' (#disconnect).", async () => {
+      await disconnect.click();
 
-    // expect: #connection exact text is 'Disconnected (code 1000: Closed by the page)'.
-    await expect(connection).toHaveText('Disconnected (code 1000: Closed by the page)');
+      // expect: #connection exact text is 'Disconnected (code 1000: Closed by the page)'.
+      await expect(connection).toHaveText('Disconnected (code 1000: Closed by the page)');
 
-    // expect: #connect is enabled; #disconnect, #message and #send are disabled.
-    await expect(connect).toBeEnabled();
-    await expect(disconnect).toBeDisabled();
-    await expect(input).toBeDisabled();
-    await expect(send).toBeDisabled();
+      // expect: #connect is enabled; #disconnect, #message and #send are disabled.
+      await expect(connect).toBeEnabled();
+      await expect(disconnect).toBeDisabled();
+      await expect(input).toBeDisabled();
+      await expect(send).toBeDisabled();
 
-    // expect: The 3 existing #messages items remain visible and unchanged.
-    await expect(items).toHaveCount(3);
-    for (let i = 0; i < 3; i++) {
-      await expect(items.nth(i)).toBeVisible();
-    }
-    await expect(items.nth(0)).toHaveClass('message received');
-    await expect(items.nth(0)).toHaveText(greeting);
-    await expect(items.nth(1)).toHaveClass('message sent');
-    await expect(items.nth(1)).toHaveText('one');
-    await expect(items.nth(2)).toHaveClass('message received');
-    await expect(items.nth(2)).toHaveText('Echo: one');
+      // expect: The 3 existing #messages items remain visible and unchanged.
+      await expect(items).toHaveCount(3);
+      for (let i = 0; i < 3; i++) {
+        await expect(items.nth(i)).toBeVisible();
+      }
+      await expect(items.nth(0)).toHaveClass('message received');
+      await expect(items.nth(0)).toHaveText(greeting);
+      await expect(items.nth(1)).toHaveClass('message sent');
+      await expect(items.nth(1)).toHaveText('one');
+      await expect(items.nth(2)).toHaveClass('message received');
+      await expect(items.nth(2)).toHaveText('Echo: one');
 
-    // expect: #message value is empty and the input is not editable (disabled).
-    await expect(input).toHaveValue('');
-    await expect(input).toBeDisabled();
+      // expect: #message value is empty and the input is not editable (disabled).
+      await expect(input).toHaveValue('');
+      await expect(input).toBeDisabled();
+    });
 
-    // 4. Click 'Connect' again and wait for #connection text 'Connected'.
-    await connect.click();
-    await expect(connection).toHaveText('Connected');
+    await test.step("Click 'Connect' again and wait for #connection text 'Connected'.", async () => {
+      await connect.click();
+      await expect(connection).toHaveText('Connected');
 
-    // expect: A new WebSocket to webSocketUrl('/websocket/echo') is created.
-    await expect.poll(() => urls.length).toBe(2);
-    expect(urls[1]).toBe(webSocketUrl('/websocket/echo'));
+      // expect: A new WebSocket to webSocketUrl('/websocket/echo') is created.
+      await expect.poll(() => urls.length).toBe(2);
+      expect(urls[1]).toBe(webSocketUrl('/websocket/echo'));
 
-    // expect: The previous message history is cleared; #messages has exactly one item, the received greeting 'Connected. Send a message and the server sends it back.'.
-    await expect(items).toHaveCount(1);
-    await expect(receivedItems).toHaveCount(1);
-    await expect(items.nth(0)).toHaveClass('message received');
-    await expect(items.nth(0)).toHaveText(greeting);
+      // expect: The previous message history is cleared; #messages has exactly one item, the received greeting 'Connected. Send a message and the server sends it back.'.
+      await expect(items).toHaveCount(1);
+      await expect(receivedItems).toHaveCount(1);
+      await expect(items.nth(0)).toHaveClass('message received');
+      await expect(items.nth(0)).toHaveText(greeting);
 
-    // expect: #message, #send and #disconnect are enabled and #connect is disabled.
-    await expect(input).toBeEnabled();
-    await expect(send).toBeEnabled();
-    await expect(disconnect).toBeEnabled();
-    await expect(connect).toBeDisabled();
+      // expect: #message, #send and #disconnect are enabled and #connect is disabled.
+      await expect(input).toBeEnabled();
+      await expect(send).toBeEnabled();
+      await expect(disconnect).toBeEnabled();
+      await expect(connect).toBeDisabled();
+    });
 
-    // 5. Send 'after-reconnect' (fill #message and click 'Send').
-    await input.fill('after-reconnect');
-    await send.click();
+    await test.step("Send 'after-reconnect' (fill #message and click 'Send').", async () => {
+      await input.fill('after-reconnect');
+      await send.click();
 
-    // expect: #messages contains 'Echo: after-reconnect' as a received item.
-    await expect(receivedItems).toHaveCount(2);
-    await expect(receivedItems.last()).toHaveClass('message received');
-    await expect(receivedItems.last()).toHaveText('Echo: after-reconnect');
-    await expect(items).toHaveCount(3);
-    await expect(sentItems).toHaveCount(1);
-    await expect(sentItems.first()).toHaveText('after-reconnect');
+      // expect: #messages contains 'Echo: after-reconnect' as a received item.
+      await expect(receivedItems).toHaveCount(2);
+      await expect(receivedItems.last()).toHaveClass('message received');
+      await expect(receivedItems.last()).toHaveText('Echo: after-reconnect');
+      await expect(items).toHaveCount(3);
+      await expect(sentItems).toHaveCount(1);
+      await expect(sentItems.first()).toHaveText('after-reconnect');
+    });
 
-    // 6. Reload the page (page.reload()) and wait for the page to finish loading.
-    await page.reload({ waitUntil: 'load' });
+    await test.step('Reload the page (page.reload()) and wait for the page to finish loading.', async () => {
+      await page.reload({ waitUntil: 'load' });
 
-    // expect: #connection text is 'Disconnected' (no code suffix).
-    await expect(connection).toHaveText('Disconnected');
+      // expect: #connection text is 'Disconnected' (no code suffix).
+      await expect(connection).toHaveText('Disconnected');
 
-    // expect: #messages is empty.
-    await expect(items).toHaveCount(0);
+      // expect: #messages is empty.
+      await expect(items).toHaveCount(0);
 
-    // expect: Only #connect is enabled; #disconnect, #message and #send are disabled.
-    await expect(connect).toBeEnabled();
-    await expect(disconnect).toBeDisabled();
-    await expect(input).toBeDisabled();
-    await expect(send).toBeDisabled();
+      // expect: Only #connect is enabled; #disconnect, #message and #send are disabled.
+      await expect(connect).toBeEnabled();
+      await expect(disconnect).toBeDisabled();
+      await expect(input).toBeDisabled();
+      await expect(send).toBeDisabled();
+    });
   });
 });

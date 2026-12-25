@@ -5,33 +5,37 @@ import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Opening and managing new windows', () => {
   test('Initial page state', async ({ page, context }) => {
-    // 1. Navigate to https://the-internet.herokuapp.com/windows.
-    await page.goto('/windows');
+    let link: import('@playwright/test').Locator;
 
-    // expect: The document title is "The Internet".
-    await expect(page).toHaveTitle('The Internet');
+    await test.step('Navigate to https://the-internet.herokuapp.com/windows.', async () => {
+      await page.goto('/windows');
 
-    // expect: Heading level 3 "Opening a new window" is visible.
-    await expect(
-      page.getByRole('heading', { level: 3, name: 'Opening a new window' }),
-    ).toBeVisible();
+      // expect: The document title is "The Internet".
+      await expect(page).toHaveTitle('The Internet');
 
-    // expect: Exactly one link named "Click Here" is visible.
-    const link = page.getByRole('link', { name: 'Click Here' });
-    await expect(link).toHaveCount(1);
-    await expect(link).toBeVisible();
+      // expect: Heading level 3 "Opening a new window" is visible.
+      await expect(
+        page.getByRole('heading', { level: 3, name: 'Opening a new window' }),
+      ).toBeVisible();
 
-    // 2. Inspect the attributes of the "Click Here" link.
-    // expect: Its `href` attribute is `/windows/new`.
-    await expect(link).toHaveAttribute('href', '/windows/new');
+      // expect: Exactly one link named "Click Here" is visible.
+      link = page.getByRole('link', { name: 'Click Here' });
+      await expect(link).toHaveCount(1);
+      await expect(link).toBeVisible();
+    });
 
-    // expect: Its `target` attribute is `_blank`.
-    await expect(link).toHaveAttribute('target', '_blank');
+    await test.step('Inspect the attributes of the "Click Here" link.', async () => {
+      // expect: Its `href` attribute is `/windows/new`.
+      await expect(link).toHaveAttribute('href', '/windows/new');
 
-    // expect: It has no `rel` attribute.
-    expect(await link.getAttribute('rel')).toBeNull();
+      // expect: Its `target` attribute is `_blank`.
+      await expect(link).toHaveAttribute('target', '_blank');
 
-    // expect: No new page has been opened yet (one page in the context).
-    expect(context.pages()).toHaveLength(1);
+      // expect: It has no `rel` attribute.
+      expect(await link.getAttribute('rel')).toBeNull();
+
+      // expect: No new page has been opened yet (one page in the context).
+      expect(context.pages()).toHaveLength(1);
+    });
   });
 });

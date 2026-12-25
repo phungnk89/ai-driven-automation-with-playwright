@@ -5,16 +5,18 @@ import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Shadow DOM Component', () => {
   test('Shadow Root Mode', async ({ page }) => {
-    // 1. Navigate to https://the-internet.herokuapp.com/shadowdom.
-    await page.goto('/shadowdom');
-
-    // 2. Create a detached element with a closed shadow root, matching the scenario's hypothetical closed-mode implementation.
-    // 3. Verify the closed root exists internally but is not exposed through the host's shadowRoot property.
-    const closedRootIsInaccessible = await page.locator('body').evaluate(() => {
-      const host = document.createElement('div');
-      const closedRoot = host.attachShadow({ mode: 'closed' });
-      return closedRoot.mode === 'closed' && host.shadowRoot === null;
+    await test.step('Navigate to https://the-internet.herokuapp.com/shadowdom.', async () => {
+      await page.goto('/shadowdom');
     });
-    expect(closedRootIsInaccessible).toBe(true);
+
+    await test.step("Create a detached element with a closed shadow root, matching the scenario's hypothetical closed-mode implementation.", async () => {
+      // 3. Verify the closed root exists internally but is not exposed through the host's shadowRoot property.
+      const closedRootIsInaccessible = await page.locator('body').evaluate(() => {
+        const host = document.createElement('div');
+        const closedRoot = host.attachShadow({ mode: 'closed' });
+        return closedRoot.mode === 'closed' && host.shadowRoot === null;
+      });
+      expect(closedRootIsInaccessible).toBe(true);
+    });
   });
 });
