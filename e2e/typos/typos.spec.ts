@@ -30,7 +30,7 @@ test.describe('fixed-content-stable', () => {
           await expect(heading).toHaveText('Typos');
 
           // expect: After every load, the first paragraph text is exactly "This example demonstrates a typo being introduced. It does it randomly on each page load.".
-          expect((await paragraphs.first().innerText()).trim()).toBe(FIRST_PARAGRAPH);
+          await expect(paragraphs.first()).toHaveText(FIRST_PARAGRAPH);
 
           // expect: After every load, `#content .example p` count is exactly 2.
           await expect(paragraphs).toHaveCount(2);
@@ -85,7 +85,7 @@ test.describe('initial-page-structure', () => {
         const firstParagraph = paragraphs.first();
 
         // expect: Its trimmed text is exactly "This example demonstrates a typo being introduced. It does it randomly on each page load.".
-        expect((await firstParagraph.innerText()).trim()).toBe(FIRST_PARAGRAPH);
+        await expect(firstParagraph).toHaveText(FIRST_PARAGRAPH);
       });
 
       await test.step('Inspect the page chrome.', async () => {
@@ -297,7 +297,7 @@ test.describe('server-rendered-no-js', () => {
         await expect(paragraphs).toHaveCount(2);
 
         // expect: The first paragraph text is exactly "This example demonstrates a typo being introduced. It does it randomly on each page load.".
-        expect((await paragraphs.first().innerText()).trim()).toBe(FIRST_PARAGRAPH);
+        await expect(paragraphs.first()).toHaveText(FIRST_PARAGRAPH);
       });
 
       await test.step('Read the second paragraph (trimmed innerText).', async () => {

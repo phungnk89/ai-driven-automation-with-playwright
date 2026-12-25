@@ -45,7 +45,7 @@ test.describe('click-opens-new-window', () => {
         await expect(newPage.getByRole('heading', { level: 3, name: 'New Window' })).toBeVisible();
 
         // expect: The new page body text is exactly "New Window".
-        expect((await newPage.locator('body').innerText()).trim()).toBe('New Window');
+        await expect(newPage.locator('body')).toHaveText('New Window');
 
         // expect: The original page still shows its heading "Opening a new window".
         await expect(
@@ -146,7 +146,7 @@ test.describe('direct-new-page', () => {
         await expect(page.getByRole('heading', { level: 3, name: 'New Window' })).toBeVisible();
 
         // expect: Body text is exactly "New Window".
-        expect((await page.locator('body').innerText()).trim()).toBe('New Window');
+        await expect(page.locator('body')).toHaveText('New Window');
 
         // expect: There are zero links on the page.
         await expect(page.locator('a')).toHaveCount(0);
@@ -350,7 +350,7 @@ test.describe('new-window-standalone', () => {
         await expect(newPage.getByRole('link', { name: 'Skip to content' })).toHaveCount(0);
 
         // expect: The only visible text is "New Window".
-        expect((await newPage.locator('body').innerText()).trim()).toBe('New Window');
+        await expect(newPage.locator('body')).toHaveText('New Window');
 
         await newPage.close();
       });

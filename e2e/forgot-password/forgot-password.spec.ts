@@ -343,7 +343,7 @@ test.describe('valid-email', () => {
         await expect(page.locator('#content')).toHaveText("Your e-mail's been sent!");
 
         // expect: The entered address 'test@example.com' is not shown anywhere on the confirmation page.
-        expect(await page.locator('body').innerText()).not.toContain('test@example.com');
+        await expect(page.locator('body')).not.toContainText('test@example.com');
 
         // expect: #flash-messages contains no flash message and no form inputs remain on the page.
         await expect(page.locator('#flash-messages')).toHaveText('');

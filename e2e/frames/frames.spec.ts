@@ -471,7 +471,7 @@ test.describe('nested-read-by-name', () => {
         const bottom = page.frame({ name: 'frame-bottom' })!;
 
         // expect: frame-left body text (trimmed) is 'LEFT'.
-        expect((await left!.locator('body').innerText()).trim()).toBe('LEFT');
+        await expect(left!.locator('body')).toHaveText('LEFT');
 
         // expect: frame-middle #content text is 'MIDDLE' and its body HTML is '<div id="content">MIDDLE</div>'.
         await expect(middle.locator('#content')).toHaveText('MIDDLE');
@@ -480,10 +480,10 @@ test.describe('nested-read-by-name', () => {
         );
 
         // expect: frame-right body text is 'RIGHT'.
-        expect((await right.locator('body').innerText()).trim()).toBe('RIGHT');
+        await expect(right.locator('body')).toHaveText('RIGHT');
 
         // expect: frame-bottom body text is 'BOTTOM'.
-        expect((await bottom.locator('body').innerText()).trim()).toBe('BOTTOM');
+        await expect(bottom.locator('body')).toHaveText('BOTTOM');
       });
 
       await test.step('Confirm the frames are same-origin from the main document.', async () => {

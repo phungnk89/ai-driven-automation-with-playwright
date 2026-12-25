@@ -128,7 +128,7 @@ test.describe('download-dynamic-links', () => {
           const fileLinks = page.locator('#content a');
 
           // expect: At least three file links are listed with non-empty labels.
-          expect(await fileLinks.count()).toBeGreaterThanOrEqual(3);
+          await expect.poll(() => fileLinks.count()).toBeGreaterThanOrEqual(3);
           labels = (await fileLinks.allTextContents()).slice(0, 3).map((label) => label.trim());
           expect(labels).toHaveLength(3);
           for (const label of labels) {
@@ -369,7 +369,7 @@ test.describe('missing-file-404', () => {
           await expect(
             page.getByRole('heading', { level: 3, name: 'Secure File Downloader' }),
           ).toBeVisible();
-          expect(await page.locator('#content a').count()).toBeGreaterThan(0);
+          await expect.poll(() => page.locator('#content a').count()).toBeGreaterThan(0);
         }
       });
     });
@@ -509,7 +509,7 @@ test.describe('valid-credentials-access', () => {
 
         // expect: At least one file link is visible inside #content (30 links were listed at exploration time).
         const fileLinks = page.locator('#content a');
-        expect(await fileLinks.count()).toBeGreaterThan(0);
+        await expect.poll(() => fileLinks.count()).toBeGreaterThan(0);
         await expect(fileLinks.first()).toBeVisible();
 
         // expect: Header/home and footer links are present ('The Internet: home' -> '/', footer 'Elemental Selenium' and 'Sauce Labs').

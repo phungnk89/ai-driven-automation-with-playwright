@@ -208,7 +208,7 @@ test.describe('download-initial-state', () => {
       await test.step('Verify the main content area renders a non-empty list of file links, each pointing at a download endpoint.', async () => {
         //    (The shared site's file list is dynamic, so we assert structural properties rather than specific filenames.)
         const fileLinks = page.locator('#content .example a');
-        expect(await fileLinks.count()).toBeGreaterThan(0);
+        await expect.poll(() => fileLinks.count()).toBeGreaterThan(0);
         const hrefs = (await fileLinks.evaluateAll((links) =>
           links.map((link) => link.getAttribute('href') ?? ''),
         )) as string[];

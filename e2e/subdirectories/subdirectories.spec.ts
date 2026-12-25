@@ -446,7 +446,7 @@ test.describe('trailing-slash-404', () => {
 
         // expect: Heading level 1 "Not Found" is visible and the body text (trimmed) is "Not Found".
         await expect(page.getByRole('heading', { name: 'Not Found', level: 1 })).toBeVisible();
-        expect((await page.locator('body').innerText()).trim()).toBe('Not Found');
+        await expect(page.locator('body')).toHaveText('Not Found');
 
         // expect: Document title is empty.
         await expect(page).toHaveTitle('');
@@ -467,7 +467,7 @@ test.describe('trailing-slash-404', () => {
 
         // expect: Heading level 1 "Not Found" is visible and body text is "Not Found".
         await expect(page.getByRole('heading', { name: 'Not Found', level: 1 })).toBeVisible();
-        expect((await page.locator('body').innerText()).trim()).toBe('Not Found');
+        await expect(page.locator('body')).toHaveText('Not Found');
 
         // expect: No app content (#content count 0) and no "Subdirectory Two" heading exists.
         await expect(page.locator('#content')).toHaveCount(0);
@@ -482,7 +482,7 @@ test.describe('trailing-slash-404', () => {
 
         // expect: Heading level 1 "Not Found" is visible and body text is "Not Found".
         await expect(page.getByRole('heading', { name: 'Not Found', level: 1 })).toBeVisible();
-        expect((await page.locator('body').innerText()).trim()).toBe('Not Found');
+        await expect(page.locator('body')).toHaveText('Not Found');
 
         // expect: No "Subdirectories" heading is present.
         await expect(page.getByRole('heading', { name: 'Subdirectories' })).toHaveCount(0);
@@ -518,7 +518,7 @@ test.describe('unknown-paths-404', () => {
 
         // expect: Heading level 1 "Not Found" is visible and body text (trimmed) is "Not Found".
         await expect(page.getByRole('heading', { name: 'Not Found', level: 1 })).toBeVisible();
-        expect((await page.locator('body').innerText()).trim()).toBe('Not Found');
+        await expect(page.locator('body')).toHaveText('Not Found');
 
         // expect: Document title is empty.
         await expect(page).toHaveTitle('');
@@ -537,7 +537,7 @@ test.describe('unknown-paths-404', () => {
 
         // expect: Heading level 1 "Not Found" is visible and body text is "Not Found".
         await expect(page.getByRole('heading', { name: 'Not Found', level: 1 })).toBeVisible();
-        expect((await page.locator('body').innerText()).trim()).toBe('Not Found');
+        await expect(page.locator('body')).toHaveText('Not Found');
 
         // expect: No "Subdirectory One" heading and no #content element are present.
         await expect(page.getByRole('heading', { name: 'Subdirectory One' })).toHaveCount(0);

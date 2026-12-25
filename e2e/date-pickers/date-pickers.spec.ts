@@ -336,7 +336,7 @@ test.describe('page-navigation-links', () => {
         });
         await expect(datePickersLink).toBeVisible();
         await expect(datePickersLink).toHaveAttribute('href', '/date_pickers');
-        expect(await page.locator('#content li a').count()).toBeGreaterThan(0);
+        await expect.poll(() => page.locator('#content li a').count()).toBeGreaterThan(0);
       });
 
       await test.step('Go back to the previous page.', async () => {
