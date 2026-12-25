@@ -13,43 +13,51 @@ test.describe('File list and downloads', () => {
     tempDownloadDir: downloadDir,
   }) => {
     {
-      // 1. With httpCredentials admin/admin, navigate to /download_secure and register page.waitForEvent('download') before clicking the link 'sample.txt'.
-      const { page } = await openPage({ httpCredentials: httpAuth });
-      await page.goto('/download_secure');
-      const fileName = await pickNonEmptyTextFile(page);
-      const link = page.locator('#content').getByRole('link', { name: fileName, exact: true });
+      let page: import('@playwright/test').Page;
+      let fileName: string;
+      let link: import('@playwright/test').Locator;
+      let download: import('@playwright/test').Download;
 
-      // expect: Heading 'Secure File Downloader' and the 'sample.txt' link are visible.
-      await expect(
-        page.getByRole('heading', { level: 3, name: 'Secure File Downloader' }),
-      ).toBeVisible();
-      await expect(link).toBeVisible();
+      await test.step("With httpCredentials admin/admin, navigate to /download_secure and register page.waitForEvent('download') before clic...", async () => {
+        ({ page } = await openPage({ httpCredentials: httpAuth }));
+        await page.goto('/download_secure');
+        fileName = await pickNonEmptyTextFile(page);
+        link = page.locator('#content').getByRole('link', { name: fileName, exact: true });
 
-      // 2. Click the 'sample.txt' link and await the download event.
-      const downloadPromise = page.waitForEvent('download');
-      await link.click();
-      const download = await downloadPromise;
+        // expect: Heading 'Secure File Downloader' and the 'sample.txt' link are visible.
+        await expect(
+          page.getByRole('heading', { level: 3, name: 'Secure File Downloader' }),
+        ).toBeVisible();
+        await expect(link).toBeVisible();
+      });
 
-      // expect: A download event fires.
-      expect(download).toBeTruthy();
+      await test.step("Click the 'sample.txt' link and await the download event.", async () => {
+        const downloadPromise = page.waitForEvent('download');
+        await link.click();
+        download = await downloadPromise;
 
-      // expect: download.suggestedFilename() is 'sample.txt'.
-      expect(download.suggestedFilename()).toBe(fileName);
+        // expect: A download event fires.
+        expect(download).toBeTruthy();
 
-      // expect: The page URL remains https://the-internet.herokuapp.com/download_secure.
-      await expect(page).toHaveURL('/download_secure');
+        // expect: download.suggestedFilename() is 'sample.txt'.
+        expect(download.suggestedFilename()).toBe(fileName);
 
-      // 3. Save the download to a temporary directory and inspect it.
-      const savedPath = path.join(downloadDir, path.basename(fileName));
-      await download.saveAs(savedPath);
+        // expect: The page URL remains https://the-internet.herokuapp.com/download_secure.
+        await expect(page).toHaveURL('/download_secure');
+      });
 
-      // expect: The saved file exists, is non-empty (16 bytes at exploration time) and its contents are readable text.
-      const size = statSync(savedPath).size;
-      expect(size).toBeGreaterThan(0);
-      const text = readFileSync(savedPath, 'utf8');
-      expect(text.trim().length).toBeGreaterThan(0);
-      // eslint-disable-next-line no-control-regex -- printable ASCII + tab/LF/CR
-      expect(text).toMatch(/^[\x09\x0A\x0D\x20-\x7E]+$/);
+      await test.step('Save the download to a temporary directory and inspect it.', async () => {
+        const savedPath = path.join(downloadDir, path.basename(fileName));
+        await download.saveAs(savedPath);
+
+        // expect: The saved file exists, is non-empty (16 bytes at exploration time) and its contents are readable text.
+        const size = statSync(savedPath).size;
+        expect(size).toBeGreaterThan(0);
+        const text = readFileSync(savedPath, 'utf8');
+        expect(text.trim().length).toBeGreaterThan(0);
+        // eslint-disable-next-line no-control-regex -- printable ASCII + tab/LF/CR
+        expect(text).toMatch(/^[\x09\x0A\x0D\x20-\x7E]+$/);
+      });
     }
   });
 });

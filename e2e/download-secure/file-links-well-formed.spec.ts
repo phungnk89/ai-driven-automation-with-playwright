@@ -8,17 +8,21 @@ test.describe('File list and downloads', () => {
   test.use({ httpCredentials: httpAuth });
 
   test('Authorized page lists well-formed unique file links', async ({ page }) => {
+    let links: Array<{ href: string; label: string }>;
+
     // 1. With httpCredentials admin/admin, navigate to /download_secure.
-    {
+    await test.step('With httpCredentials admin/admin, navigate to /download_secure.', async () => {
       await page.goto('/download_secure');
 
       // expect: Heading 'Secure File Downloader' is visible.
       await expect(
         page.getByRole('heading', { level: 3, name: 'Secure File Downloader' }),
       ).toBeVisible();
+    });
 
-      // 2. Collect every file link in #content (href attribute and visible text).
-      const links = await page.locator('#content a').evaluateAll((anchors) =>
+    // 2. Collect every file link in #content (href attribute and visible text).
+    await test.step('Collect every file link in #content (href attribute and visible text).', async () => {
+      links = await page.locator('#content a').evaluateAll((anchors) =>
         anchors.map((anchor) => ({
           href: anchor.getAttribute('href') ?? '',
           label: (anchor.textContent ?? '').trim(),
@@ -48,6 +52,6 @@ test.describe('File list and downloads', () => {
       // previously observed sample files can be rotated out. Assert only the stable
       // structural invariants above (non-empty, relative, label-matching, unique links)
       // instead of hardcoding vanished sample file names.
-    }
+    });
   });
 });
