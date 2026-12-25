@@ -15,7 +15,9 @@ import {
 // From shifting-content-ignored-params-404.spec.ts
 test.describe('shifting-content-ignored-params-404', () => {
   test.describe('Shifting Content', () => {
-    test('Index query parameters are ignored and unknown subpaths return 404', async ({ page }) => {
+    test('@regression Index query parameters are ignored and unknown subpaths return 404', async ({
+      page,
+    }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/shifting_content?mode=menu&time=2&pixel_shift=100.', async () => {
         await page.goto('/shifting_content?mode=menu&time=2&pixel_shift=100');
 
@@ -68,7 +70,7 @@ test.describe('shifting-content-ignored-params-404', () => {
 // From shifting-content-image-default-shift.spec.ts
 test.describe('shifting-content-image-default-shift', () => {
   test.describe('Shifting Content', () => {
-    test('Image page structure and default alternating shift', async ({ page }) => {
+    test('@regression Image page structure and default alternating shift', async ({ page }) => {
       let img: import('@playwright/test').Locator;
       let firstX: number;
 
@@ -144,7 +146,7 @@ test.describe('shifting-content-image-params', () => {
   const SIMPLE_SRC = '/img/avatars/Original-Facebook-Geek-Profile-Avatar-2.jpg';
 
   test.describe('Shifting Content', () => {
-    test('Image query parameters: pixel_shift, mode, image_type=simple, and invalid values', async ({
+    test('@regression Image query parameters: pixel_shift, mode, image_type=simple, and invalid values', async ({
       page,
       context,
     }) => {
@@ -225,7 +227,7 @@ test.describe('shifting-content-image-params', () => {
 // From shifting-content-index.spec.ts
 test.describe('shifting-content-index', () => {
   test.describe('Shifting Content', () => {
-    test('Index page content and links to the three variants', async ({ page }) => {
+    test('@regression Index page content and links to the three variants', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/shifting_content.', async () => {
         await page.goto('/shifting_content');
 
@@ -299,7 +301,7 @@ test.describe('shifting-content-index', () => {
 // From shifting-content-list-random-order.spec.ts
 test.describe('shifting-content-list-random-order', () => {
   test.describe('Shifting Content', () => {
-    test('List page uses br-separated lines with randomized order on each load', async ({
+    test('@regression List page uses br-separated lines with randomized order on each load', async ({
       page,
     }) => {
       let row: import('@playwright/test').Locator;
@@ -382,7 +384,7 @@ test.describe('shifting-content-list-random-order', () => {
 // From shifting-content-menu-default-shift.spec.ts
 test.describe('shifting-content-menu-default-shift', () => {
   test.describe('Shifting Content', () => {
-    test('Menu page structure and default alternating shift in a fresh session', async ({
+    test('@regression Menu page structure and default alternating shift in a fresh session', async ({
       page,
     }) => {
       let menuLinks: import('@playwright/test').Locator;
@@ -474,7 +476,7 @@ test.describe('shifting-content-menu-default-shift', () => {
 // From shifting-content-menu-invalid-shift.spec.ts
 test.describe('shifting-content-menu-invalid-shift', () => {
   test.describe('Shifting Content', () => {
-    test('Menu zero, negative, and non-numeric pixel_shift values produce no shift', async ({
+    test('@regression Menu zero, negative, and non-numeric pixel_shift values produce no shift', async ({
       page,
       context,
     }) => {
@@ -552,7 +554,7 @@ test.describe('shifting-content-menu-invalid-shift', () => {
 // From shifting-content-menu-pixel-shift.spec.ts
 test.describe('shifting-content-menu-pixel-shift', () => {
   test.describe('Shifting Content', () => {
-    test('Menu pixel_shift=100 changes the shift distance', async ({ page }) => {
+    test('@regression Menu pixel_shift=100 changes the shift distance', async ({ page }) => {
       let menuLinks: import('@playwright/test').Locator;
       let gallery: import('@playwright/test').Locator;
       let firstXs: number[];
@@ -615,7 +617,9 @@ test.describe('shifting-content-menu-pixel-shift', () => {
 // From shifting-content-menu-random-mode.spec.ts
 test.describe('shifting-content-menu-random-mode', () => {
   test.describe('Shifting Content', () => {
-    test('Menu mode=random chooses a shift within the allowed range per load', async ({ page }) => {
+    test('@regression Menu mode=random chooses a shift within the allowed range per load', async ({
+      page,
+    }) => {
       // Random mode can require up to ~34 page loads in one test; under full-suite
       // parallel load the default 30 s timeout is too tight for that many navigations.
       test.setTimeout(120000);

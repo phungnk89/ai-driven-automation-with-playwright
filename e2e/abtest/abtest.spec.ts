@@ -6,7 +6,7 @@ import { expect, test } from '../../fixtures/baseTest';
 // From no-javascript-baseline.spec.ts
 test.describe('no-javascript-baseline', () => {
   test.describe('Baseline and variants', () => {
-    test('Baseline page without JavaScript', async ({ openPage }) => {
+    test('@regression Baseline page without JavaScript', async ({ openPage }) => {
       // 1. Create a new browser context with javaScriptEnabled: false and navigate to /abtest.
       const { page } = await openPage({ javaScriptEnabled: false });
       const response = await page.goto('/abtest');
@@ -41,7 +41,7 @@ test.describe('no-javascript-baseline', () => {
 // From query-string.spec.ts
 test.describe('query-string', () => {
   test.describe('Edge cases and shared chrome', () => {
-    test('Query string does not disable the experiment', async ({ page, context }) => {
+    test('@regression Query string does not disable the experiment', async ({ page, context }) => {
       // 1. Navigate to /abtest?utm=test and wait for the H3 to match the variant pattern.
       await page.goto('/abtest?utm=test');
       const heading = page.locator('#content h3');
@@ -75,7 +75,7 @@ test.describe('query-string', () => {
 // From shared-navigation.spec.ts
 test.describe('shared-navigation', () => {
   test.describe('Edge cases and shared chrome', () => {
-    test('Shared header, footer and skip link work', async ({ page }) => {
+    test('@regression Shared header, footer and skip link work', async ({ page }) => {
       let skipLink: import('@playwright/test').Locator;
       let homeLink: import('@playwright/test').Locator;
 
@@ -157,7 +157,7 @@ test.describe('shared-navigation', () => {
 // From trailing-slash-404.spec.ts
 test.describe('trailing-slash-404', () => {
   test.describe('Edge cases and shared chrome', () => {
-    test('Trailing slash returns 404', async ({ page }) => {
+    test('@regression Trailing slash returns 404', async ({ page }) => {
       // 1. Navigate to https://the-internet.herokuapp.com/abtest/ and capture the response.
       const response = await page.goto('/abtest/');
 
@@ -187,7 +187,7 @@ test.describe('variant-content', () => {
     'Also known as split testing. This is a way in which businesses are able to simultaneously test and learn different versions of a page to see which text and/or functionality works best towards a desired outcome (e.g. a user action such as a click-through).';
 
   test.describe('Baseline and variants', () => {
-    test('Loaded page shows one of the two A/B variants', async ({ page, context }) => {
+    test('@regression Loaded page shows one of the two A/B variants', async ({ page, context }) => {
       await test.step('Navigate to /abtest and wait for the H3 to match /A\\/B Test (Control|Variation 1)/.', async () => {
         await page.goto('/abtest');
         const heading = page.locator('#content h3');
@@ -242,7 +242,10 @@ test.describe('variant-persists-navigation', () => {
   const VARIANT_HEADING = /A\/B Test (Control|Variation 1)/;
 
   test.describe('Baseline and variants', () => {
-    test('Variant persists across navigation away and back', async ({ page, context }) => {
+    test('@regression Variant persists across navigation away and back', async ({
+      page,
+      context,
+    }) => {
       let initialHeading: string | undefined;
       let initialBuckets: Record<string, string>;
 
@@ -299,7 +302,7 @@ test.describe('variant-sticky-reload', () => {
   const VARIANT_HEADING = /A\/B Test (Control|Variation 1)/;
 
   test.describe('Baseline and variants', () => {
-    test('Variant is stable across reloads', async ({ page, context }) => {
+    test('@regression Variant is stable across reloads', async ({ page, context }) => {
       let heading: import('@playwright/test').Locator;
       let initialHeading: string | undefined;
       let initialBuckets: import('@playwright/test').Cookie | undefined;

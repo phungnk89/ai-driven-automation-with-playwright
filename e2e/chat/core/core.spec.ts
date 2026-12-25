@@ -6,7 +6,7 @@ import { expect, test } from '../../../fixtures/baseTest';
 // From enforce-30-character-name-boundary.spec.ts
 test.describe('enforce-30-character-name-boundary', () => {
   test.describe('Chat Page Core and Validation', () => {
-    test('Enforce 30-character name boundary', async ({ page }) => {
+    test('@regression Enforce 30-character name boundary', async ({ page }) => {
       await test.step('Enter exactly 30 characters in Name and attempt to join.', async () => {
         await page.goto('/chat?room=name-boundary');
         await expect(page.getByRole('status')).toHaveText('Connected');
@@ -35,7 +35,7 @@ test.describe('enforce-30-character-name-boundary', () => {
 // From enforce-500-character-message-boundary.spec.ts
 test.describe('enforce-500-character-message-boundary', () => {
   test.describe('Chat Page Core and Validation', () => {
-    test('Enforce 500-character message boundary', async ({ page }) => {
+    test('@regression Enforce 500-character message boundary', async ({ page }) => {
       let message: import('@playwright/test').Locator;
 
       await test.step('Join a fresh lobby session.', async () => {
@@ -73,7 +73,7 @@ test.describe('enforce-500-character-message-boundary', () => {
 // From fresh-page-and-connection-status.spec.ts
 test.describe('fresh-page-and-connection-status', () => {
   test.describe('Chat Page Core and Validation', () => {
-    test('Fresh page and connection status', async ({ page }) => {
+    test('@regression Fresh page and connection status', async ({ page }) => {
       await test.step('Navigate directly to https://the-internet.herokuapp.com/chat.', async () => {
         await page.goto('/chat');
         await expect(page.getByRole('heading', { name: 'Chat' })).toBeVisible();
@@ -99,7 +99,7 @@ test.describe('fresh-page-and-connection-status', () => {
 // From join-with-a-valid-name.spec.ts
 test.describe('join-with-a-valid-name', () => {
   test.describe('Chat Page Core and Validation', () => {
-    test('Join with a valid name', async ({ page }) => {
+    test('@regression Join with a valid name', async ({ page }) => {
       let name: 'abcdefghijklmnopqrstuvwxyzABCD';
 
       await test.step('On a fresh lobby page, enter 30-character name "abcdefghijklmnopqrstuvwxyzABCD" in Name.', async () => {
@@ -125,7 +125,7 @@ test.describe('join-with-a-valid-name', () => {
 // From prevent-empty-whitespace-messages.spec.ts
 test.describe('prevent-empty-whitespace-messages', () => {
   test.describe('Chat Page Core and Validation', () => {
-    test('Prevent sending empty or whitespace-only messages', async ({ page }) => {
+    test('@regression Prevent sending empty or whitespace-only messages', async ({ page }) => {
       let messages: import('@playwright/test').Locator;
       let message: import('@playwright/test').Locator;
 
@@ -157,7 +157,7 @@ test.describe('prevent-empty-whitespace-messages', () => {
 // From prevent-joining-with-empty-name.spec.ts
 test.describe('prevent-joining-with-empty-name', () => {
   test.describe('Chat Page Core and Validation', () => {
-    test('Prevent joining with an empty name', async ({ page }) => {
+    test('@regression Prevent joining with an empty name', async ({ page }) => {
       // 1. On a fresh lobby page, leave Name empty and click Join.
       await page.goto('/chat');
       await expect(page.getByRole('status')).toHaveText('Connected');
@@ -176,7 +176,7 @@ test.describe('prevent-joining-with-empty-name', () => {
 // From prevent-joining-with-whitespace-name.spec.ts
 test.describe('prevent-joining-with-whitespace-name', () => {
   test.describe('Chat Page Core and Validation', () => {
-    test('Prevent joining with whitespace-only name', async ({ page }) => {
+    test('@regression Prevent joining with whitespace-only name', async ({ page }) => {
       // 1. On a fresh lobby page, enter spaces in Name and click Join.
       await page.goto('/chat');
       await expect(page.getByRole('status')).toHaveText('Connected');
@@ -195,7 +195,7 @@ test.describe('prevent-joining-with-whitespace-name', () => {
 // From send-message-by-keyboard.spec.ts
 test.describe('send-message-by-keyboard', () => {
   test.describe('Chat Page Core and Validation', () => {
-    test('Send a message by keyboard', async ({ page }) => {
+    test('@regression Send a message by keyboard', async ({ page }) => {
       let message: import('@playwright/test').Locator;
 
       await test.step('Join with name "KeyboardUser".', async () => {
@@ -222,7 +222,7 @@ test.describe('send-message-by-keyboard', () => {
 // From send-normal-message.spec.ts
 test.describe('send-normal-message', () => {
   test.describe('Chat Page Core and Validation', () => {
-    test('Send a normal message after joining', async ({ page }) => {
+    test('@regression Send a normal message after joining', async ({ page }) => {
       let message: import('@playwright/test').Locator;
 
       await test.step('Join a fresh lobby session with name "Alice".', async () => {

@@ -6,7 +6,9 @@ import { expect, test } from '../../fixtures/baseTest';
 // From click-does-not-swap.spec.ts
 test.describe('click-does-not-swap', () => {
   test.describe('Real drag and drop interactions', () => {
-    test('Clicking or double-clicking tiles does not swap them (negative)', async ({ page }) => {
+    test('@regression Clicking or double-clicking tiles does not swap them (negative)', async ({
+      page,
+    }) => {
       await test.step('Navigate to /drag_and_drop and click #column-a, then double-click #column-b.', async () => {
         await page.goto('/drag_and_drop');
         await page.locator('#column-a').click();
@@ -61,7 +63,9 @@ test.describe('click-does-not-swap', () => {
 // From consecutive-swaps.spec.ts
 test.describe('consecutive-swaps', () => {
   test.describe('Real drag and drop interactions', () => {
-    test('Consecutive swaps alternate and then restore the letters', async ({ page }) => {
+    test('@regression Consecutive swaps alternate and then restore the letters', async ({
+      page,
+    }) => {
       await page.goto('/drag_and_drop');
 
       await test.step('Navigate to /drag_and_drop and drag #column-a onto #column-b.', async () => {
@@ -110,7 +114,7 @@ test.describe('consecutive-swaps', () => {
 // From drag-a-onto-b.spec.ts
 test.describe('drag-a-onto-b', () => {
   test.describe('Real drag and drop interactions', () => {
-    test('Drag column A onto column B swaps the letters', async ({ page }) => {
+    test('@regression Drag column A onto column B swaps the letters', async ({ page }) => {
       await test.step("Navigate to /drag_and_drop and confirm the initial letters are column-a = 'A' and column-b = 'B'.", async () => {
         await page.goto('/drag_and_drop');
 
@@ -145,7 +149,7 @@ test.describe('drag-a-onto-b', () => {
 // From drag-onto-self.spec.ts
 test.describe('drag-onto-self', () => {
   test.describe('Real drag and drop interactions', () => {
-    test('Dropping a column onto itself does nothing', async ({ page }) => {
+    test('@regression Dropping a column onto itself does nothing', async ({ page }) => {
       await test.step('Navigate to /drag_and_drop and drag #column-a onto #column-a (dragTo with the same source and target).', async () => {
         await page.goto('/drag_and_drop');
         await page.locator('#column-a').dragTo(page.locator('#column-a'));
@@ -180,7 +184,9 @@ test.describe('drag-onto-self', () => {
 // From dragenter-dragleave-over-class.spec.ts
 test.describe('dragenter-dragleave-over-class', () => {
   test.describe('Drag events and visual feedback', () => {
-    test('Dragenter adds and dragleave removes the over highlight', async ({ page }) => {
+    test('@regression Dragenter adds and dragleave removes the over highlight', async ({
+      page,
+    }) => {
       await page.goto('/drag_and_drop');
 
       await test.step("Navigate to /drag_and_drop, create a DataTransfer and dispatch 'dragstart' on #column-a.", async () => {
@@ -309,7 +315,9 @@ test.describe('dragenter-dragleave-over-class', () => {
 // From dragstart-data-and-opacity.spec.ts
 test.describe('dragstart-data-and-opacity', () => {
   test.describe('Drag events and visual feedback', () => {
-    test('Dragstart dims the source and stores its HTML in dataTransfer', async ({ page }) => {
+    test('@regression Dragstart dims the source and stores its HTML in dataTransfer', async ({
+      page,
+    }) => {
       await page.goto('/drag_and_drop');
 
       await test.step("Navigate to /drag_and_drop and, in page.evaluate, create a new DataTransfer() and dispatch a 'dragstart' DragEvent (b...", async () => {
@@ -372,7 +380,7 @@ test.describe('dragstart-data-and-opacity', () => {
 // From drop-outside.spec.ts
 test.describe('drop-outside', () => {
   test.describe('Real drag and drop interactions', () => {
-    test('Dropping outside the tiles does not swap and resets the visual state', async ({
+    test('@regression Dropping outside the tiles does not swap and resets the visual state', async ({
       page,
     }) => {
       await page.goto('/drag_and_drop');
@@ -432,7 +440,7 @@ test.describe('drop-outside', () => {
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Real drag and drop interactions', () => {
-    test('Initial page state', async ({ page }) => {
+    test('@regression Initial page state', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/drag_and_drop (baseURL + /drag_and_drop).', async () => {
         await page.goto('/drag_and_drop');
 
@@ -500,7 +508,7 @@ test.describe('initial-state', () => {
 // From keyboard-not-supported.spec.ts
 test.describe('keyboard-not-supported', () => {
   test.describe('Persistence and accessibility', () => {
-    test('Tiles are not keyboard operable (negative)', async ({ page }) => {
+    test('@regression Tiles are not keyboard operable (negative)', async ({ page }) => {
       await test.step('Navigate to /drag_and_drop and inspect focusability of the tiles.', async () => {
         await page.goto('/drag_and_drop');
         const focusability = await page.evaluate(() => {
@@ -554,7 +562,7 @@ test.describe('keyboard-not-supported', () => {
 // From reload-restores-state.spec.ts
 test.describe('reload-restores-state', () => {
   test.describe('Persistence and accessibility', () => {
-    test('Reload restores the initial A/B arrangement', async ({ page }) => {
+    test('@regression Reload restores the initial A/B arrangement', async ({ page }) => {
       await test.step('Navigate to /drag_and_drop and drag #column-a onto #column-b.', async () => {
         await page.goto('/drag_and_drop');
         await page.locator('#column-a').dragTo(page.locator('#column-b'));
@@ -605,7 +613,7 @@ test.describe('reload-restores-state', () => {
 // From synthetic-self-drop-cleanup.spec.ts
 test.describe('synthetic-self-drop-cleanup', () => {
   test.describe('Drag events and visual feedback', () => {
-    test('Synthetic drop onto the same tile leaves content unchanged and dragend cleans up', async ({
+    test('@regression Synthetic drop onto the same tile leaves content unchanged and dragend cleans up', async ({
       page,
     }) => {
       await page.goto('/drag_and_drop');

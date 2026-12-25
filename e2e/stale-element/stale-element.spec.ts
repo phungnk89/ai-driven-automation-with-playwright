@@ -6,7 +6,7 @@ import { expect, test } from '../../fixtures/baseTest';
 // From detached-handles-after-rebuild.spec.ts
 test.describe('detached-handles-after-rebuild', () => {
   test.describe('Manual list rebuilds', () => {
-    test('Element handles from before a rebuild are detached after the list is rebuilt', async ({
+    test('@regression Element handles from before a rebuild are detached after the list is rebuilt', async ({
       page,
     }) => {
       let ulHandle: import('@playwright/test').ElementHandle<SVGElement | HTMLElement>;
@@ -84,7 +84,7 @@ test.describe('detached-handles-after-rebuild', () => {
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Manual list rebuilds', () => {
-    test('Initial page state', async ({ page }) => {
+    test('@regression Initial page state', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/stale_element (baseURL + /stale_element).', async () => {
         await page.goto('/stale_element');
 
@@ -157,7 +157,7 @@ test.describe('initial-state', () => {
 // From inline-example-link.spec.ts
 test.describe('inline-example-link', () => {
   test.describe('Timer mode (?interval query parameter)', () => {
-    test('The inline example link navigates to the timed page', async ({ page }) => {
+    test('@regression The inline example link navigates to the timed page', async ({ page }) => {
       await test.step('Navigate to /stale_element.', async () => {
         await page.goto('/stale_element');
 
@@ -200,7 +200,7 @@ test.describe('inline-example-link', () => {
 // From manual-rebuild-with-timer.spec.ts
 test.describe('manual-rebuild-with-timer', () => {
   test.describe('Timer mode (?interval query parameter)', () => {
-    test('Manual rebuilds combine with an active timer', async ({ page }) => {
+    test('@regression Manual rebuilds combine with an active timer', async ({ page }) => {
       await test.step('Navigate to /stale_element?interval=6000 (timer enabled but no automatic tick expected during the test).', async () => {
         await page.goto('/stale_element?interval=6000');
 
@@ -245,7 +245,9 @@ test.describe('manual-rebuild-with-timer', () => {
 // From rebuild-once.spec.ts
 test.describe('rebuild-once', () => {
   test.describe('Manual list rebuilds', () => {
-    test('Rebuilding the list once updates the counter with singular wording', async ({ page }) => {
+    test('@regression Rebuilding the list once updates the counter with singular wording', async ({
+      page,
+    }) => {
       await test.step('Navigate to /stale_element.', async () => {
         await page.goto('/stale_element');
 
@@ -293,7 +295,9 @@ test.describe('rebuild-once', () => {
 // From reload-and-navigation-reset.spec.ts
 test.describe('reload-and-navigation-reset', () => {
   test.describe('State reset', () => {
-    test('Reload and navigation reset the rebuild counter and timer', async ({ page }) => {
+    test('@regression Reload and navigation reset the rebuild counter and timer', async ({
+      page,
+    }) => {
       let button: import('@playwright/test').Locator;
       let count: import('@playwright/test').Locator;
 
@@ -361,7 +365,7 @@ test.describe('reload-and-navigation-reset', () => {
 // From repeated-rebuilds.spec.ts
 test.describe('repeated-rebuilds', () => {
   test.describe('Manual list rebuilds', () => {
-    test('Repeated rebuilds increment the counter and recreate identical items', async ({
+    test('@regression Repeated rebuilds increment the counter and recreate identical items', async ({
       page,
     }) => {
       let button: import('@playwright/test').Locator;
@@ -445,7 +449,7 @@ test.describe('repeated-rebuilds', () => {
 // From timer-2000ms.spec.ts
 test.describe('timer-2000ms', () => {
   test.describe('Timer mode (?interval query parameter)', () => {
-    test('Enabling the timer with ?interval=2000 rebuilds the list automatically', async ({
+    test('@regression Enabling the timer with ?interval=2000 rebuilds the list automatically', async ({
       page,
     }) => {
       let items: import('@playwright/test').Locator;
@@ -492,7 +496,9 @@ test.describe('timer-2000ms', () => {
 // From timer-invalid-intervals.spec.ts
 test.describe('timer-invalid-intervals', () => {
   test.describe('Timer mode (?interval query parameter)', () => {
-    test('Values below 500 ms and malformed intervals keep the timer off', async ({ page }) => {
+    test('@regression Values below 500 ms and malformed intervals keep the timer off', async ({
+      page,
+    }) => {
       await test.step('For each value in ["499", "0", "-1000", "abc", "500.5", ""], navigate to /stale_element?interval=<value>.', async () => {
         for (const value of ['499', '0', '-1000', 'abc', '500.5', '']) {
           await page.goto(`/stale_element?interval=${value}`);
@@ -555,7 +561,7 @@ test.describe('timer-invalid-intervals', () => {
 // From timer-minimum-500ms.spec.ts
 test.describe('timer-minimum-500ms', () => {
   test.describe('Timer mode (?interval query parameter)', () => {
-    test('The minimum interval of 500 ms rebuilds repeatedly', async ({ page }) => {
+    test('@regression The minimum interval of 500 ms rebuilds repeatedly', async ({ page }) => {
       let items: import('@playwright/test').Locator;
 
       await test.step('Navigate to /stale_element?interval=500.', async () => {

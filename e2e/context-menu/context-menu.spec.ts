@@ -6,7 +6,7 @@ import { expect, test } from '../../fixtures/baseTest';
 // From hot-spot-markup.spec.ts
 test.describe('hot-spot-markup', () => {
   test.describe('Page Structure and Initial State', () => {
-    test('Hot-spot box geometry, styling, and markup', async ({ page }) => {
+    test('@regression Hot-spot box geometry, styling, and markup', async ({ page }) => {
       // 1. Navigate to https://the-internet.herokuapp.com/context_menu and inspect div#hot-spot.
       await page.goto('/context_menu');
       const hotSpot = page.locator('div#hot-spot');
@@ -58,7 +58,7 @@ test.describe('hot-spot-markup', () => {
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Page Structure and Initial State', () => {
-    test('Initial page state and instruction paragraphs', async ({ page }) => {
+    test('@regression Initial page state and instruction paragraphs', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/context_menu.', async () => {
         await page.goto('/context_menu');
 
@@ -114,7 +114,7 @@ test.describe('initial-state', () => {
 // From inside-box-points.spec.ts
 test.describe('inside-box-points', () => {
   test.describe('Right-Click Alert Behavior', () => {
-    test('Right-clicking any point inside the box, including its dashed border, triggers the alert', async ({
+    test('@regression Right-clicking any point inside the box, including its dashed border, triggers the alert', async ({
       page,
     }) => {
       let records: Array<{ type: string; message: string }>;
@@ -185,7 +185,9 @@ test.describe('inside-box-points', () => {
 // From left-and-double-click.spec.ts
 test.describe('left-and-double-click', () => {
   test.describe('Right-Click Alert Behavior', () => {
-    test('Left-click and double-click inside the box do not trigger an alert', async ({ page }) => {
+    test('@regression Left-click and double-click inside the box do not trigger an alert', async ({
+      page,
+    }) => {
       let records: Array<{ type: string; message: string }>;
       let hotSpot: import('@playwright/test').Locator;
 
@@ -231,7 +233,7 @@ test.describe('left-and-double-click', () => {
 // From navigation.spec.ts
 test.describe('navigation', () => {
   test.describe('Navigation and Page Chrome', () => {
-    test('Header navigation works and returning to the page preserves the alert behavior', async ({
+    test('@regression Header navigation works and returning to the page preserves the alert behavior', async ({
       page,
     }) => {
       const records: Array<{ type: string; message: string }> = [];
@@ -293,7 +295,7 @@ test.describe('navigation', () => {
 // From no-dialog-on-load.spec.ts
 test.describe('no-dialog-on-load', () => {
   test.describe('Page Structure and Initial State', () => {
-    test('No dialog fires on load or reload and the box is not keyboard-focusable', async ({
+    test('@regression No dialog fires on load or reload and the box is not keyboard-focusable', async ({
       page,
     }) => {
       // 1. Register a dialog listener, navigate to https://the-internet.herokuapp.com/context_menu, then reload the page and wait for load.
@@ -334,7 +336,7 @@ test.describe('no-dialog-on-load', () => {
 // From repeated-right-clicks.spec.ts
 test.describe('repeated-right-clicks', () => {
   test.describe('Right-Click Alert Behavior', () => {
-    test('Accepting or dismissing the alert leaves the page unchanged and alerts repeat', async ({
+    test('@regression Accepting or dismissing the alert leaves the page unchanged and alerts repeat', async ({
       page,
     }) => {
       let records: Array<{ type: string; message: string }>;
@@ -410,7 +412,7 @@ test.describe('repeated-right-clicks', () => {
 // From right-click-alert.spec.ts
 test.describe('right-click-alert', () => {
   test.describe('Right-Click Alert Behavior', () => {
-    test('Right-click inside the box triggers an alert with the expected message', async ({
+    test('@regression Right-click inside the box triggers an alert with the expected message', async ({
       page,
     }) => {
       let observedDialogs: import('@playwright/test').Dialog[];
@@ -456,7 +458,9 @@ test.describe('right-click-alert', () => {
 // From right-click-outside.spec.ts
 test.describe('right-click-outside', () => {
   test.describe('Right-Click Alert Behavior', () => {
-    test('Right-clicking outside the box does not trigger an alert', async ({ page }) => {
+    test('@regression Right-clicking outside the box does not trigger an alert', async ({
+      page,
+    }) => {
       let records: Array<{ type: string; message: string }>;
       let box: { x: number; y: number; width: number; height: number } | null;
 

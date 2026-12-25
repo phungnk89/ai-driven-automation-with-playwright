@@ -23,7 +23,7 @@ test.describe('blocked-extensions', () => {
   }
 
   test.describe('File upload behavior', () => {
-    test('Blocked extensions are rejected case-insensitively', async ({ page }) => {
+    test('@regression Blocked extensions are rejected case-insensitively', async ({ page }) => {
       await test.step("Navigate to /upload and submit a file named 'malware.EXE'.", async () => {
         const response = await upload(page, 'malware.EXE');
 
@@ -68,7 +68,9 @@ test.describe('blocked-extensions', () => {
 // From drag-drop-upload.spec.ts
 test.describe('drag-drop-upload', () => {
   test.describe('File upload behavior', () => {
-    test('Drag-and-drop area uploads via Dropzone without navigating', async ({ page }) => {
+    test('@regression Drag-and-drop area uploads via Dropzone without navigating', async ({
+      page,
+    }) => {
       await test.step('Navigate to /upload and trigger a drop on #drag-drop-upload by dispatching dragover and drop DragEvents with a DataTr...', async () => {
         await page.goto('/upload');
         const responsePromise = page.waitForResponse(
@@ -137,7 +139,7 @@ test.describe('filename-display', () => {
   }
 
   test.describe('File upload behavior', () => {
-    test('Original filenames with spaces and HTML characters are displayed safely', async ({
+    test('@regression Original filenames with spaces and HTML characters are displayed safely', async ({
       page,
     }) => {
       await test.step("Navigate to /upload and upload a file named 'space name (1).txt' via #file-upload and #file-submit.", async () => {
@@ -176,7 +178,7 @@ test.describe('filename-display', () => {
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('File upload behavior', () => {
-    test('Initial page layout, form and dropzone', async ({ page }) => {
+    test('@regression Initial page layout, form and dropzone', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/upload.', async () => {
         await page.goto('/upload');
 
@@ -284,7 +286,7 @@ test.describe('invalid-filename', () => {
   }
 
   test.describe('File upload behavior', () => {
-    test('Filename without any letter or digit is rejected', async ({ page }) => {
+    test('@regression Filename without any letter or digit is rejected', async ({ page }) => {
       await test.step("Navigate to /upload and submit a file named '-._-' (only dots, dashes and underscores).", async () => {
         const response = await upload(page, '-._-');
 
@@ -322,7 +324,9 @@ test.describe('invalid-filename', () => {
 // From no-file-selected.spec.ts
 test.describe('no-file-selected', () => {
   test.describe('File upload behavior', () => {
-    test('Submitting with no file returns a 500 error page and recovery link', async ({ page }) => {
+    test('@regression Submitting with no file returns a 500 error page and recovery link', async ({
+      page,
+    }) => {
       let back: import('@playwright/test').Locator;
 
       await test.step('Navigate to /upload, leave #file-upload empty, and click #file-submit while capturing the POST response.', async () => {
@@ -369,7 +373,9 @@ test.describe('no-file-selected', () => {
 // From size-boundaries-accepted.spec.ts
 test.describe('size-boundaries-accepted', () => {
   test.describe('File upload behavior', () => {
-    test('Boundary sizes: empty file and exactly 2 MB are accepted', async ({ page }) => {
+    test('@regression Boundary sizes: empty file and exactly 2 MB are accepted', async ({
+      page,
+    }) => {
       await test.step("Navigate to /upload and upload a 0-byte file named 'empty-file.txt'.", async () => {
         await page.goto('/upload');
         await page.locator('#file-upload').setInputFiles({
@@ -420,7 +426,7 @@ test.describe('size-boundaries-accepted', () => {
 // From size-limit-exceeded.spec.ts
 test.describe('size-limit-exceeded', () => {
   test.describe('File upload behavior', () => {
-    test('File larger than 2 MB is rejected with 413', async ({ page }) => {
+    test('@regression File larger than 2 MB is rejected with 413', async ({ page }) => {
       // 1. Navigate to /upload and submit a file named 'too-big.bin' with buffer size 2*1024*1024 + 1 bytes.
       await page.goto('/upload');
       await page.locator('#file-upload').setInputFiles({
@@ -456,7 +462,7 @@ test.describe('size-limit-exceeded', () => {
 // From upload-valid-file.spec.ts
 test.describe('upload-valid-file', () => {
   test.describe('File upload behavior', () => {
-    test('Upload a valid text file through the form', async ({ page }) => {
+    test('@regression Upload a valid text file through the form', async ({ page }) => {
       await test.step("Prepare a temp file 'upload-test.txt' containing 'Hello from Playwright upload test' (or use a buffer with that name/...", async () => {
         await page.goto('/upload');
         await page.locator('#file-upload').setInputFiles({

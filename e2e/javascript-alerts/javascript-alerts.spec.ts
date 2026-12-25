@@ -7,7 +7,7 @@ import { fullUrl } from '../../data/urls';
 // From alert-accept.spec.ts
 test.describe('alert-accept', () => {
   test.describe('Page state, alert and confirm', () => {
-    test('JS Alert shows its message and logs success on accept', async ({ page }) => {
+    test('@regression JS Alert shows its message and logs success on accept', async ({ page }) => {
       let result: import('@playwright/test').Locator;
       let dialogCount: 0;
       let dialogInfo: { type: string; message: string; defaultValue: string } | undefined;
@@ -59,7 +59,7 @@ test.describe('alert-accept', () => {
 // From confirm-accept.spec.ts
 test.describe('confirm-accept', () => {
   test.describe('Page state, alert and confirm', () => {
-    test('JS Confirm accepted returns Ok', async ({ page }) => {
+    test('@regression JS Confirm accepted returns Ok', async ({ page }) => {
       let result: import('@playwright/test').Locator;
       let dialogCount: 0;
       let dialogInfo: { type: string; message: string; defaultValue: string } | undefined;
@@ -107,7 +107,7 @@ test.describe('confirm-accept', () => {
 // From confirm-dismiss.spec.ts
 test.describe('confirm-dismiss', () => {
   test.describe('Page state, alert and confirm', () => {
-    test('JS Confirm dismissed returns Cancel', async ({ page }) => {
+    test('@regression JS Confirm dismissed returns Cancel', async ({ page }) => {
       let result: import('@playwright/test').Locator;
       let dialogCount: 0;
       let dialogInfo: { type: string; message: string; defaultValue: string } | undefined;
@@ -158,7 +158,7 @@ test.describe('confirm-dismiss', () => {
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Page state, alert and confirm', () => {
-    test('Initial page state', async ({ page }) => {
+    test('@regression Initial page state', async ({ page }) => {
       let dialogCount = 0;
       page.on('dialog', async (dialog) => {
         dialogCount++;
@@ -250,7 +250,9 @@ test.describe('initial-state', () => {
 // From no-handler-auto-dismiss.spec.ts
 test.describe('no-handler-auto-dismiss', () => {
   test.describe('Sequential dialogs, overwriting and default handling', () => {
-    test('Without a dialog listener Playwright auto-dismisses each dialog', async ({ page }) => {
+    test('@regression Without a dialog listener Playwright auto-dismisses each dialog', async ({
+      page,
+    }) => {
       let result: import('@playwright/test').Locator;
 
       await test.step('Navigate to /javascript_alerts without registering any `dialog` listener.', async () => {
@@ -297,7 +299,7 @@ test.describe('no-handler-auto-dismiss', () => {
 // From prompt-accept-empty-whitespace.spec.ts
 test.describe('prompt-accept-empty-whitespace', () => {
   test.describe('Prompt handling', () => {
-    test('JS Prompt accepted with empty and whitespace text preserves the raw value', async ({
+    test('@regression JS Prompt accepted with empty and whitespace text preserves the raw value', async ({
       page,
     }) => {
       let result: import('@playwright/test').Locator;
@@ -361,7 +363,7 @@ test.describe('prompt-accept-empty-whitespace', () => {
 // From prompt-accept-text.spec.ts
 test.describe('prompt-accept-text', () => {
   test.describe('Prompt handling', () => {
-    test('JS Prompt accepted with text logs the entered value', async ({ page }) => {
+    test('@regression JS Prompt accepted with text logs the entered value', async ({ page }) => {
       let result: import('@playwright/test').Locator;
       let dialogCount: 0;
       let dialogInfo: { type: string; message: string; defaultValue: string } | undefined;
@@ -409,7 +411,7 @@ test.describe('prompt-accept-text', () => {
 // From prompt-dismiss.spec.ts
 test.describe('prompt-dismiss', () => {
   test.describe('Prompt handling', () => {
-    test('JS Prompt dismissed logs null', async ({ page }) => {
+    test('@regression JS Prompt dismissed logs null', async ({ page }) => {
       let result: import('@playwright/test').Locator;
       let dialogCount: 0;
       let dialogInfo: { type: string; message: string; defaultValue: string } | undefined;
@@ -457,7 +459,7 @@ test.describe('prompt-dismiss', () => {
 // From prompt-html-markup.spec.ts
 test.describe('prompt-html-markup', () => {
   test.describe('Prompt handling', () => {
-    test('JS Prompt value is rendered as HTML via innerHTML', async ({ page }) => {
+    test('@regression JS Prompt value is rendered as HTML via innerHTML', async ({ page }) => {
       let result: import('@playwright/test').Locator;
       let dialogInfo: { type: string; message: string; defaultValue: string } | undefined;
 
@@ -508,7 +510,9 @@ test.describe('prompt-html-markup', () => {
 // From sequential-dialogs-reload.spec.ts
 test.describe('sequential-dialogs-reload', () => {
   test.describe('Sequential dialogs, overwriting and default handling', () => {
-    test('Sequential dialogs overwrite the result and reload clears it', async ({ page }) => {
+    test('@regression Sequential dialogs overwrite the result and reload clears it', async ({
+      page,
+    }) => {
       let result: import('@playwright/test').Locator;
       let handledTypes: string[];
 

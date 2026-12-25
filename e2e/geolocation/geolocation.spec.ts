@@ -11,7 +11,7 @@ test.describe('coordinate-variations', () => {
       geolocation: { latitude: 0, longitude: 0 },
     });
 
-    test('Negative, fractional and extreme coordinates follow the configured position', async ({
+    test('@regression Negative, fractional and extreme coordinates follow the configured position', async ({
       page,
       context,
     }) => {
@@ -83,7 +83,7 @@ test.describe('custom-coordinates', () => {
       geolocation: { latitude: 52.52, longitude: 13.405 },
     });
 
-    test('Granted permission with custom coordinates displays latitude, longitude and map link', async ({
+    test('@regression Granted permission with custom coordinates displays latitude, longitude and map link', async ({
       page,
     }) => {
       let demo: import('@playwright/test').Locator;
@@ -152,7 +152,7 @@ test.describe('custom-coordinates', () => {
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Page state and permission handling', () => {
-    test('Initial page state', async ({ page }) => {
+    test('@regression Initial page state', async ({ page }) => {
       // 1. Navigate to https://the-internet.herokuapp.com/geolocation in a fresh context with no geolocation permission granted.
       await page.goto('/geolocation');
 
@@ -203,7 +203,9 @@ test.describe('initial-state', () => {
 // From permission-not-granted.spec.ts
 test.describe('permission-not-granted', () => {
   test.describe('Page state and permission handling', () => {
-    test('Without permission the button leaves the prompt unchanged', async ({ page }) => {
+    test('@regression Without permission the button leaves the prompt unchanged', async ({
+      page,
+    }) => {
       let demo: import('@playwright/test').Locator;
       let button: import('@playwright/test').Locator;
 
@@ -266,7 +268,7 @@ test.describe('permission-revoked', () => {
       geolocation: { latitude: 52.52, longitude: 13.405 },
     });
 
-    test('Revoking permission returns the page to the unchanged prompt state', async ({
+    test('@regression Revoking permission returns the page to the unchanged prompt state', async ({
       page,
       context,
     }) => {
@@ -325,7 +327,7 @@ test.describe('permission-without-coordinates', () => {
   test.describe('Page state and permission handling', () => {
     test.use({ permissions: ['geolocation'] });
 
-    test('Permission granted without configured coordinates leaves the prompt unchanged', async ({
+    test('@regression Permission granted without configured coordinates leaves the prompt unchanged', async ({
       page,
     }) => {
       let demo: import('@playwright/test').Locator;
@@ -373,7 +375,7 @@ test.describe('reload-resets', () => {
       geolocation: { latitude: 52.52, longitude: 13.405 },
     });
 
-    test('Reloading clears the displayed coordinates', async ({ page }) => {
+    test('@regression Reloading clears the displayed coordinates', async ({ page }) => {
       await test.step("Create a fresh context with permissions ['geolocation'] and geolocation { latitude: 52.52, longitude: 13.405 }, navig...", async () => {
         await page.goto('/geolocation');
         await page.getByRole('button', { name: 'Where am I?' }).click();
@@ -412,7 +414,7 @@ test.describe('zero-coordinates', () => {
       geolocation: { latitude: 0, longitude: 0 },
     });
 
-    test('Zero coordinates are rendered and linked correctly', async ({ page }) => {
+    test('@regression Zero coordinates are rendered and linked correctly', async ({ page }) => {
       let demo: import('@playwright/test').Locator;
 
       await test.step("Create a fresh context with permissions ['geolocation'] and geolocation { latitude: 0, longitude: 0 }, then navigate...", async () => {

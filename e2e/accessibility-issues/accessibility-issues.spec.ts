@@ -6,7 +6,7 @@ import { expect, test } from '../../fixtures/baseTest';
 // From broken-page-structure.spec.ts
 test.describe('broken-page-structure', () => {
   test.describe('Broken variant (default)', () => {
-    test('Initial broken page and known-issues table', async ({ page }) => {
+    test('@regression Initial broken page and known-issues table', async ({ page }) => {
       await test.step('Navigate to /accessibility_issues.', async () => {
         await page.goto('/accessibility_issues');
 
@@ -84,7 +84,9 @@ test.describe('broken-page-structure', () => {
 // From broken-widget-defects.spec.ts
 test.describe('broken-widget-defects', () => {
   test.describe('Broken variant (default)', () => {
-    test('Broken widgets expose the documented accessibility defects', async ({ page }) => {
+    test('@regression Broken widgets expose the documented accessibility defects', async ({
+      page,
+    }) => {
       await test.step('Navigate to /accessibility_issues and inspect each widget in #widgets.', async () => {
         await page.goto('/accessibility_issues');
         await expect(
@@ -164,7 +166,9 @@ test.describe('broken-widget-defects', () => {
 // From broken-widgets-functional.spec.ts
 test.describe('broken-widgets-functional', () => {
   test.describe('Broken variant (default)', () => {
-    test('Broken widgets remain functional but inert controls do nothing', async ({ page }) => {
+    test('@regression Broken widgets remain functional but inert controls do nothing', async ({
+      page,
+    }) => {
       const navigations: string[] = [];
       const dialogs: string[] = [];
       page.on('framenavigated', (frame) => {
@@ -248,7 +252,7 @@ test.describe('broken-widgets-functional', () => {
 // From fixed-accessible-names.spec.ts
 test.describe('fixed-accessible-names', () => {
   test.describe('Fixed variant (?fixed=true)', () => {
-    test('Fixed widgets expose accessible names', async ({ page }) => {
+    test('@regression Fixed widgets expose accessible names', async ({ page }) => {
       await test.step('Navigate to /accessibility_issues?fixed=true and inspect the widget attributes.', async () => {
         await page.goto('/accessibility_issues?fixed=true');
         await expect(page.locator('#mode')).toContainText('All issues on this page are fixed');
@@ -312,7 +316,7 @@ test.describe('fixed-accessible-names', () => {
 // From fixed-page-structure.spec.ts
 test.describe('fixed-page-structure', () => {
   test.describe('Fixed variant (?fixed=true)', () => {
-    test('Fixed page structure and known-issues table', async ({ page }) => {
+    test('@regression Fixed page structure and known-issues table', async ({ page }) => {
       await test.step('Navigate to /accessibility_issues?fixed=true.', async () => {
         await page.goto('/accessibility_issues?fixed=true');
 
@@ -388,7 +392,9 @@ test.describe('fixed-param-boundary', () => {
   ];
 
   test.describe('Variant switching and edge cases', () => {
-    test('Only the exact fixed=true parameter enables the fixed variant', async ({ page }) => {
+    test('@regression Only the exact fixed=true parameter enables the fixed variant', async ({
+      page,
+    }) => {
       await test.step('Navigate to each of /accessibility_issues?fixed=false, ?fixed=1, ?fixed=0, ?fixed=TRUE, ?fixed=yes, ?fixed and ?other=1.', async () => {
         for (const query of NON_FIXED_QUERIES) {
           await page.goto('/accessibility_issues' + query);
@@ -431,7 +437,7 @@ test.describe('fixed-param-boundary', () => {
 // From history-reload.spec.ts
 test.describe('history-reload', () => {
   test.describe('Variant switching and edge cases', () => {
-    test('Reload and history preserve the selected variant', async ({ page }) => {
+    test('@regression Reload and history preserve the selected variant', async ({ page }) => {
       await test.step('Navigate to /accessibility_issues?fixed=true and reload.', async () => {
         await page.goto('/accessibility_issues?fixed=true');
         await expect(page.locator('#profile-image')).toHaveAttribute('alt', 'Profile photo');
@@ -474,7 +480,7 @@ test.describe('history-reload', () => {
 // From toggle-variants.spec.ts
 test.describe('toggle-variants', () => {
   test.describe('Variant switching and edge cases', () => {
-    test('Toggle links switch between broken and fixed variants', async ({ page }) => {
+    test('@regression Toggle links switch between broken and fixed variants', async ({ page }) => {
       await test.step("Navigate to /accessibility_issues and click the 'Show the fixed page' link.", async () => {
         await page.goto('/accessibility_issues');
         await page.getByRole('link', { name: 'Show the fixed page' }).click();
@@ -514,7 +520,7 @@ test.describe('toggle-variants', () => {
 // From trailing-slash-404.spec.ts
 test.describe('trailing-slash-404', () => {
   test.describe('Variant switching and edge cases', () => {
-    test('Trailing slash returns 404', async ({ page }) => {
+    test('@regression Trailing slash returns 404', async ({ page }) => {
       // 1. Navigate to https://the-internet.herokuapp.com/accessibility_issues/ and capture the response.
       const response = await page.goto('/accessibility_issues/');
 

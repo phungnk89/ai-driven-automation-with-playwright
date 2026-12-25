@@ -6,7 +6,7 @@ import { expect, test } from '../../fixtures/baseTest';
 // From digit-and-symbol-keys.spec.ts
 test.describe('digit-and-symbol-keys', () => {
   test.describe('Letters, digits and symbols', () => {
-    test('Digit, symbol and empty-mapping keys', async ({ page }) => {
+    test('@regression Digit, symbol and empty-mapping keys', async ({ page }) => {
       const target = page.locator('#target');
       const result = page.locator('#result');
 
@@ -113,7 +113,7 @@ test.describe('digit-and-symbol-keys', () => {
 // From document-listener-and-fill.spec.ts
 test.describe('document-listener-and-fill', () => {
   test.describe('Focus, typing and edge behavior', () => {
-    test('Document-level listener fires without focus, and programmatic fill does not', async ({
+    test('@regression Document-level listener fires without focus, and programmatic fill does not', async ({
       page,
     }) => {
       const target = page.locator('#target');
@@ -177,7 +177,7 @@ test.describe('document-listener-and-fill', () => {
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Initial state', () => {
-    test('Fresh page shows empty input and empty result', async ({ page }) => {
+    test('@regression Fresh page shows empty input and empty result', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/key_presses.', async () => {
         await page.goto('/key_presses');
 
@@ -228,7 +228,7 @@ test.describe('initial-state', () => {
 // From letter-keys.spec.ts
 test.describe('letter-keys', () => {
   test.describe('Letters, digits and symbols', () => {
-    test('Pressing letter keys reports uppercase key names', async ({ page }) => {
+    test('@regression Pressing letter keys reports uppercase key names', async ({ page }) => {
       const target = page.locator('#target');
       const result = page.locator('#result');
 
@@ -277,7 +277,7 @@ test.describe('letter-keys', () => {
 // From modifier-combos.spec.ts
 test.describe('modifier-combos', () => {
   test.describe('Special keys, modifiers and arrows', () => {
-    test('Modifiers alone and modifier combinations', async ({ page }) => {
+    test('@regression Modifiers alone and modifier combinations', async ({ page }) => {
       const target = page.locator('#target');
       const result = page.locator('#result');
 
@@ -369,7 +369,7 @@ test.describe('modifier-combos', () => {
 // From reload-resets-state.spec.ts
 test.describe('reload-resets-state', () => {
   test.describe('Reload', () => {
-    test('Reload clears result and input value', async ({ page }) => {
+    test('@regression Reload clears result and input value', async ({ page }) => {
       const target = page.locator('#target');
       const result = page.locator('#result');
 
@@ -413,7 +413,7 @@ test.describe('reload-resets-state', () => {
 // From special-navigation-function-keys.spec.ts
 test.describe('special-navigation-function-keys', () => {
   test.describe('Special keys, modifiers and arrows', () => {
-    test('Non-printing, navigation, arrow and function keys report mapped names', async ({
+    test('@regression Non-printing, navigation, arrow and function keys report mapped names', async ({
       page,
     }) => {
       const target = page.locator('#target');
@@ -558,7 +558,9 @@ test.describe('special-navigation-function-keys', () => {
 // From typing-in-target.spec.ts
 test.describe('typing-in-target', () => {
   test.describe('Focus, typing and edge behavior', () => {
-    test('Typing into the target input updates the result on each keystroke', async ({ page }) => {
+    test('@regression Typing into the target input updates the result on each keystroke', async ({
+      page,
+    }) => {
       const target = page.locator('#target');
       const result = page.locator('#result');
 
@@ -606,7 +608,9 @@ test.describe('typing-in-target', () => {
 // From unmapped-key-codes.spec.ts
 test.describe('unmapped-key-codes', () => {
   test.describe('Focus, typing and edge behavior', () => {
-    test('Keys outside the keyboard map yield blank or undefined names', async ({ page }) => {
+    test('@regression Keys outside the keyboard map yield blank or undefined names', async ({
+      page,
+    }) => {
       const result = page.locator('#result');
 
       let dispatchSyntheticKeydown: (which: number) => Promise<void>;

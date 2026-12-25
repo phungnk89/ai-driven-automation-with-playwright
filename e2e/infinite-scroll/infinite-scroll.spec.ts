@@ -8,7 +8,9 @@ import { fullUrl } from '../../data/urls';
 // From bottom-scroll-appends-row.spec.ts
 test.describe('bottom-scroll-appends-row', () => {
   test.describe('Scroll-triggered loading', () => {
-    test('Scrolling to the bottom appends one row and loads the next page', async ({ page }) => {
+    test('@regression Scrolling to the bottom appends one row and loads the next page', async ({
+      page,
+    }) => {
       await page.setViewportSize({ width: 1280, height: 720 });
 
       let rows: import('@playwright/test').Locator;
@@ -67,7 +69,7 @@ test.describe('bottom-scroll-appends-row', () => {
 // From direct-fragment-urls.spec.ts
 test.describe('direct-fragment-urls', () => {
   test.describe('Hidden link and direct fragment URLs', () => {
-    test('Direct fragment URLs render bare next-page fragments', async ({ page }) => {
+    test('@regression Direct fragment URLs render bare next-page fragments', async ({ page }) => {
       await test.step('Navigate directly to https://the-internet.herokuapp.com/infinite_scroll/1.', async () => {
         const response1 = await page.goto('/infinite_scroll/1');
         expect(response1).not.toBeNull();
@@ -132,7 +134,7 @@ test.describe('direct-fragment-urls', () => {
 // From hidden-next-link.spec.ts
 test.describe('hidden-next-link', () => {
   test.describe('Hidden link and direct fragment URLs', () => {
-    test('Hidden next-page link is not actionable through roles', async ({ page }) => {
+    test('@regression Hidden next-page link is not actionable through roles', async ({ page }) => {
       await page.setViewportSize({ width: 1280, height: 720 });
 
       let rows: import('@playwright/test').Locator;
@@ -209,7 +211,7 @@ test.describe('hidden-next-link', () => {
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Scroll-triggered loading', () => {
-    test('Initial page state and auto-loaded baseline', async ({ page }) => {
+    test('@regression Initial page state and auto-loaded baseline', async ({ page }) => {
       await page.setViewportSize({ width: 1280, height: 720 });
 
       let nextLink: import('@playwright/test').Locator;
@@ -294,7 +296,7 @@ test.describe('initial-state', () => {
 // From mouse-wheel-load.spec.ts
 test.describe('mouse-wheel-load', () => {
   test.describe('Scroll-triggered loading', () => {
-    test('Mouse wheel scrolling to the bottom triggers a load', async ({ page }) => {
+    test('@regression Mouse wheel scrolling to the bottom triggers a load', async ({ page }) => {
       await page.setViewportSize({ width: 1280, height: 720 });
 
       let rows: import('@playwright/test').Locator;
@@ -339,7 +341,7 @@ test.describe('mouse-wheel-load', () => {
 // From partial-scroll-no-load.spec.ts
 test.describe('partial-scroll-no-load', () => {
   test.describe('Scroll-triggered loading', () => {
-    test('Partial scrolling does not load more content', async ({ page }) => {
+    test('@regression Partial scrolling does not load more content', async ({ page }) => {
       await page.setViewportSize({ width: 1280, height: 720 });
 
       let rows: import('@playwright/test').Locator;
@@ -389,7 +391,7 @@ test.describe('partial-scroll-no-load', () => {
 // From rapid-scroll-coalesce.spec.ts
 test.describe('rapid-scroll-coalesce', () => {
   test.describe('Scroll-triggered loading', () => {
-    test('Rapid repeated bottom scrolls coalesce into one load', async ({ page }) => {
+    test('@regression Rapid repeated bottom scrolls coalesce into one load', async ({ page }) => {
       await page.setViewportSize({ width: 1280, height: 720 });
 
       let rows: import('@playwright/test').Locator;
@@ -443,7 +445,7 @@ test.describe('rapid-scroll-coalesce', () => {
 // From reload-resets.spec.ts
 test.describe('reload-resets', () => {
   test.describe('Scroll-triggered loading', () => {
-    test('Reload resets loaded rows and scroll position', async ({ page }) => {
+    test('@regression Reload resets loaded rows and scroll position', async ({ page }) => {
       await page.setViewportSize({ width: 1280, height: 720 });
 
       let rows: import('@playwright/test').Locator;
@@ -493,7 +495,9 @@ test.describe('reload-resets', () => {
 // From repeated-scrolls.spec.ts
 test.describe('repeated-scrolls', () => {
   test.describe('Scroll-triggered loading', () => {
-    test('Repeated bottom scrolls append one sequential row each time', async ({ page }) => {
+    test('@regression Repeated bottom scrolls append one sequential row each time', async ({
+      page,
+    }) => {
       await page.setViewportSize({ width: 1280, height: 720 });
 
       let rows: import('@playwright/test').Locator;

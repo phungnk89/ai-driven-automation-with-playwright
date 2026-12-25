@@ -6,7 +6,7 @@ import { expect, test } from '../../fixtures/baseTest';
 // From age-boundaries.spec.ts
 test.describe('age-boundaries', () => {
   test.describe('Client-side validation', () => {
-    test('Age range, boundary values and step validation', async ({ page }) => {
+    test('@regression Age range, boundary values and step validation', async ({ page }) => {
       const age = page.locator('#age');
       const result = page.locator('#result');
       const submit = page.getByRole('button', { name: 'Create account' });
@@ -152,7 +152,7 @@ test.describe('age-boundaries', () => {
 // From email-website-format.spec.ts
 test.describe('email-website-format', () => {
   test.describe('Client-side validation', () => {
-    test('Email and optional website format validation', async ({ page }) => {
+    test('@regression Email and optional website format validation', async ({ page }) => {
       const submit = page.getByRole('button', { name: 'Create account' });
       const result = page.locator('#result');
 
@@ -255,7 +255,7 @@ test.describe('email-website-format', () => {
 // From empty-submit.spec.ts
 test.describe('empty-submit', () => {
   test.describe('Client-side validation', () => {
-    test('Empty submit is blocked by native validation at the first required field', async ({
+    test('@regression Empty submit is blocked by native validation at the first required field', async ({
       page,
     }) => {
       let submit: import('@playwright/test').Locator;
@@ -326,7 +326,7 @@ test.describe('empty-submit', () => {
 // From in-flight-and-enter.spec.ts
 test.describe('in-flight-and-enter', () => {
   test.describe('Server-side validation and submission', () => {
-    test('In-flight request state and Enter-key submission', async ({ page }) => {
+    test('@regression In-flight request state and Enter-key submission', async ({ page }) => {
       const result = page.locator('#result');
       const submit = page.getByRole('button', { name: 'Create account' });
       const fillValidFields = async () => {
@@ -408,7 +408,7 @@ test.describe('in-flight-and-enter', () => {
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Client-side validation', () => {
-    test('Initial form state and field attributes', async ({ page }) => {
+    test('@regression Initial form state and field attributes', async ({ page }) => {
       let username: import('@playwright/test').Locator;
       let email: import('@playwright/test').Locator;
       let age: import('@playwright/test').Locator;
@@ -559,7 +559,7 @@ test.describe('initial-state', () => {
 // From required-combinations.spec.ts
 test.describe('required-combinations', () => {
   test.describe('Client-side validation', () => {
-    test('Password, terms and required-field combinations', async ({ page }) => {
+    test('@regression Password, terms and required-field combinations', async ({ page }) => {
       const result = page.locator('#result');
       const submit = page.getByRole('button', { name: 'Create account' });
       const password = page.locator('#password');
@@ -695,7 +695,9 @@ test.describe('required-combinations', () => {
 // From server-api-rules.spec.ts
 test.describe('server-api-rules', () => {
   test.describe('Server-side validation and submission', () => {
-    test('Server-side API rules when browser validation is bypassed', async ({ request }) => {
+    test('@regression Server-side API rules when browser validation is bypassed', async ({
+      request,
+    }) => {
       const validFields = {
         username: 'alice123',
         email: 'alice@example.com',
@@ -825,7 +827,9 @@ test.describe('server-api-rules', () => {
 // From success-and-reload.spec.ts
 test.describe('success-and-reload', () => {
   test.describe('Server-side validation and submission', () => {
-    test('Successful submission, repeated submission and reload reset', async ({ page }) => {
+    test('@regression Successful submission, repeated submission and reload reset', async ({
+      page,
+    }) => {
       const result = page.locator('#result');
       const submit = page.getByRole('button', { name: 'Create account' });
       const expectNoErrorText = async () => {
@@ -937,7 +941,7 @@ test.describe('success-and-reload', () => {
 // From taken-username.spec.ts
 test.describe('taken-username', () => {
   test.describe('Server-side validation and submission', () => {
-    test('Taken usernames are rejected by the server and fixing the username succeeds', async ({
+    test('@regression Taken usernames are rejected by the server and fixing the username succeeds', async ({
       page,
     }) => {
       const result = page.locator('#result');
@@ -1042,7 +1046,7 @@ test.describe('taken-username', () => {
 // From username-rules.spec.ts
 test.describe('username-rules', () => {
   test.describe('Client-side validation', () => {
-    test('Username format rules and maximum length', async ({ page }) => {
+    test('@regression Username format rules and maximum length', async ({ page }) => {
       const username = page.locator('#username');
       const submit = page.getByRole('button', { name: 'Create account' });
       const usernameState = () =>

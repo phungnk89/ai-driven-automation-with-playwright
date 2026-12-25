@@ -14,7 +14,7 @@ import { VIEWPORTS } from '../../data/viewports';
 // From responsive-breakpoint-boundary.spec.ts
 test.describe('responsive-breakpoint-boundary', () => {
   test.describe('Responsive Layout', () => {
-    test('Breakpoint boundary at 640px and 641px', async ({ page }) => {
+    test('@regression Breakpoint boundary at 640px and 641px', async ({ page }) => {
       let toggle: import('@playwright/test').Locator;
       let nav: import('@playwright/test').Locator;
 
@@ -77,7 +77,7 @@ test.describe('responsive-breakpoint-boundary', () => {
 // From responsive-desktop-initial.spec.ts
 test.describe('responsive-desktop-initial', () => {
   test.describe('Responsive Layout', () => {
-    test('Desktop layout at 1280px', async ({ page }) => {
+    test('@regression Desktop layout at 1280px', async ({ page }) => {
       await test.step('Set viewport to 1280x800, then navigate to https://the-internet.herokuapp.com/responsive.', async () => {
         await page.setViewportSize(VIEWPORTS.desktop);
         await page.goto('/responsive');
@@ -153,7 +153,7 @@ test.describe('responsive-desktop-initial', () => {
 // From responsive-desktop-nav-click.spec.ts
 test.describe('responsive-desktop-nav-click', () => {
   test.describe('Responsive Layout', () => {
-    test('Desktop nav links update result without navigation', async ({ page }) => {
+    test('@regression Desktop nav links update result without navigation', async ({ page }) => {
       let nav: import('@playwright/test').Locator;
       let result: import('@playwright/test').Locator;
 
@@ -195,7 +195,7 @@ test.describe('responsive-desktop-nav-click', () => {
 // From responsive-mobile-initial.spec.ts
 test.describe('responsive-mobile-initial', () => {
   test.describe('Responsive Layout', () => {
-    test('Mobile layout at 375px', async ({ page }) => {
+    test('@regression Mobile layout at 375px', async ({ page }) => {
       await test.step('Set viewport to 375x800, then navigate to https://the-internet.herokuapp.com/responsive.', async () => {
         await page.setViewportSize(VIEWPORTS.mobile);
         await page.goto('/responsive');
@@ -256,7 +256,7 @@ test.describe('responsive-mobile-initial', () => {
 // From responsive-mobile-menu-toggle.spec.ts
 test.describe('responsive-mobile-menu-toggle', () => {
   test.describe('Responsive Layout', () => {
-    test('Mobile menu toggle opens and closes the navigation', async ({ page }) => {
+    test('@regression Mobile menu toggle opens and closes the navigation', async ({ page }) => {
       let toggle: import('@playwright/test').Locator;
       let nav: import('@playwright/test').Locator;
 
@@ -330,7 +330,9 @@ test.describe('responsive-mobile-menu-toggle', () => {
 // From responsive-mobile-nav-click.spec.ts
 test.describe('responsive-mobile-nav-click', () => {
   test.describe('Responsive Layout', () => {
-    test('Mobile nav link click updates result and closes the menu', async ({ page }) => {
+    test('@regression Mobile nav link click updates result and closes the menu', async ({
+      page,
+    }) => {
       let toggle: import('@playwright/test').Locator;
       let nav: import('@playwright/test').Locator;
       let result: import('@playwright/test').Locator;
@@ -392,7 +394,7 @@ test.describe('responsive-mobile-nav-click', () => {
 // From responsive-reload-reset.spec.ts
 test.describe('responsive-reload-reset', () => {
   test.describe('Responsive Layout', () => {
-    test('Reload resets navigation result and menu state', async ({ page }) => {
+    test('@regression Reload resets navigation result and menu state', async ({ page }) => {
       let toggle: import('@playwright/test').Locator;
       let nav: import('@playwright/test').Locator;
 
@@ -450,7 +452,9 @@ test.describe('responsive-reload-reset', () => {
 // From responsive-resize-open-menu.spec.ts
 test.describe('responsive-resize-open-menu', () => {
   test.describe('Responsive Layout', () => {
-    test('Resizing with the mobile menu open preserves the open state', async ({ page }) => {
+    test('@regression Resizing with the mobile menu open preserves the open state', async ({
+      page,
+    }) => {
       let toggle: import('@playwright/test').Locator;
       let nav: import('@playwright/test').Locator;
 
@@ -506,7 +510,9 @@ test.describe('responsive-resize-open-menu', () => {
 // From responsive-widths-matrix.spec.ts
 test.describe('responsive-widths-matrix', () => {
   test.describe('Responsive Layout', () => {
-    test('Across multiple viewport widths, layout switches only at 640px', async ({ page }) => {
+    test('@regression Across multiple viewport widths, layout switches only at 640px', async ({
+      page,
+    }) => {
       let toggle: import('@playwright/test').Locator;
       let nav: import('@playwright/test').Locator;
 

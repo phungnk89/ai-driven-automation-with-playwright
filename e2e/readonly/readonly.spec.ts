@@ -6,7 +6,9 @@ import { expect, test } from '../../fixtures/baseTest';
 // From readonly-always-readonly.spec.ts
 test.describe('readonly-always-readonly', () => {
   test.describe('Read-only Inputs', () => {
-    test('Always read-only field rejects edits while remaining focusable', async ({ page }) => {
+    test('@regression Always read-only field rejects edits while remaining focusable', async ({
+      page,
+    }) => {
       let alwaysReadonly: import('@playwright/test').Locator;
 
       await test.step('Navigate to https://the-internet.herokuapp.com/readonly.', async () => {
@@ -65,7 +67,7 @@ test.describe('readonly-always-readonly', () => {
 // From readonly-checkbox-locks-textfield.spec.ts
 test.describe('readonly-checkbox-locks-textfield', () => {
   test.describe('Read-only Inputs', () => {
-    test('Checking the checkbox makes the text field read-only', async ({ page }) => {
+    test('@regression Checking the checkbox makes the text field read-only', async ({ page }) => {
       let checkbox: import('@playwright/test').Locator;
       let textfield: import('@playwright/test').Locator;
 
@@ -116,7 +118,9 @@ test.describe('readonly-checkbox-locks-textfield', () => {
 // From readonly-checkbox-restores-textfield.spec.ts
 test.describe('readonly-checkbox-restores-textfield', () => {
   test.describe('Read-only Inputs', () => {
-    test('Unchecking the checkbox restores the editable text field', async ({ page }) => {
+    test('@regression Unchecking the checkbox restores the editable text field', async ({
+      page,
+    }) => {
       let checkbox: import('@playwright/test').Locator;
       let textfield: import('@playwright/test').Locator;
       let alwaysReadonly: import('@playwright/test').Locator;
@@ -171,7 +175,7 @@ test.describe('readonly-checkbox-restores-textfield', () => {
 // From readonly-clear-and-retype.spec.ts
 test.describe('readonly-clear-and-retype', () => {
   test.describe('Read-only Inputs', () => {
-    test('Clearing the editable text field and retyping', async ({ page }) => {
+    test('@regression Clearing the editable text field and retyping', async ({ page }) => {
       let textfield: import('@playwright/test').Locator;
 
       await test.step('Navigate to https://the-internet.herokuapp.com/readonly.', async () => {
@@ -218,7 +222,7 @@ test.describe('readonly-clear-and-retype', () => {
 // From readonly-disabled-input.spec.ts
 test.describe('readonly-disabled-input', () => {
   test.describe('Read-only Inputs', () => {
-    test('Disabled field cannot be focused, edited, or tabbed to', async ({ page }) => {
+    test('@regression Disabled field cannot be focused, edited, or tabbed to', async ({ page }) => {
       let disabled: import('@playwright/test').Locator;
 
       await test.step('Navigate to https://the-internet.herokuapp.com/readonly.', async () => {
@@ -268,7 +272,7 @@ test.describe('readonly-disabled-input', () => {
 // From readonly-editable-input.spec.ts
 test.describe('readonly-editable-input', () => {
   test.describe('Read-only Inputs', () => {
-    test('Editable text field accepts typing and fill', async ({ page }) => {
+    test('@regression Editable text field accepts typing and fill', async ({ page }) => {
       let textfield: import('@playwright/test').Locator;
 
       await test.step('Navigate to https://the-internet.herokuapp.com/readonly.', async () => {
@@ -315,7 +319,7 @@ test.describe('readonly-editable-input', () => {
 // From readonly-initial-state.spec.ts
 test.describe('readonly-initial-state', () => {
   test.describe('Read-only Inputs', () => {
-    test('Initial state of the read-only form', async ({ page }) => {
+    test('@regression Initial state of the read-only form', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/readonly (fresh page load).', async () => {
         await page.goto('/readonly');
 
@@ -376,7 +380,7 @@ test.describe('readonly-initial-state', () => {
 // From readonly-reload-reset.spec.ts
 test.describe('readonly-reload-reset', () => {
   test.describe('Read-only Inputs', () => {
-    test('Reload resets checkbox-driven state and values', async ({ page }) => {
+    test('@regression Reload resets checkbox-driven state and values', async ({ page }) => {
       let checkbox: import('@playwright/test').Locator;
       let textfield: import('@playwright/test').Locator;
 
@@ -435,7 +439,7 @@ test.describe('readonly-reload-reset', () => {
 // From readonly-tab-order-labels.spec.ts
 test.describe('readonly-tab-order-labels', () => {
   test.describe('Read-only Inputs', () => {
-    test('Tab order and label associations of the form controls', async ({ page }) => {
+    test('@regression Tab order and label associations of the form controls', async ({ page }) => {
       let label: import('@playwright/test').Locator;
 
       await test.step('Navigate to https://the-internet.herokuapp.com/readonly and press Tab repeatedly from the top of the page.', async () => {

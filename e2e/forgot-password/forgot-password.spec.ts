@@ -6,7 +6,7 @@ import { expect, test } from '../../fixtures/baseTest';
 // From email-sent-navigation.spec.ts
 test.describe('email-sent-navigation', () => {
   test.describe('Forgot Password form', () => {
-    test('Confirmation page is directly addressable and Back restores the form', async ({
+    test('@regression Confirmation page is directly addressable and Back restores the form', async ({
       page,
     }) => {
       await test.step('Navigate directly to https://the-internet.herokuapp.com/email_sent.', async () => {
@@ -58,7 +58,9 @@ test.describe('email-sent-navigation', () => {
 // From empty-email.spec.ts
 test.describe('empty-email', () => {
   test.describe('Forgot Password form', () => {
-    test('Empty email is accepted and shows the confirmation page', async ({ page }) => {
+    test('@regression Empty email is accepted and shows the confirmation page', async ({
+      page,
+    }) => {
       await test.step('Navigate to /forgot_password and leave #email empty.', async () => {
         await page.goto('/forgot_password');
         const email = page.locator('#email');
@@ -93,7 +95,7 @@ test.describe('empty-email', () => {
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Forgot Password form', () => {
-    test('Initial page state', async ({ page }) => {
+    test('@regression Initial page state', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/forgot_password.', async () => {
         await page.goto('/forgot_password');
 
@@ -173,7 +175,7 @@ test.describe('initial-state', () => {
 // From keyboard-submit.spec.ts
 test.describe('keyboard-submit', () => {
   test.describe('Forgot Password form', () => {
-    test('Pressing Enter in the email field submits the form', async ({ page }) => {
+    test('@regression Pressing Enter in the email field submits the form', async ({ page }) => {
       let email: import('@playwright/test').Locator;
 
       await test.step("Navigate to /forgot_password and fill #email with 'enter@example.com'.", async () => {
@@ -203,7 +205,7 @@ test.describe('keyboard-submit', () => {
 // From malformed-email.spec.ts
 test.describe('malformed-email', () => {
   test.describe('Forgot Password form', () => {
-    test('Malformed, whitespace and special-character values are all accepted', async ({
+    test('@regression Malformed, whitespace and special-character values are all accepted', async ({
       page,
     }) => {
       const email = page.locator('#email');
@@ -266,7 +268,7 @@ test.describe('malformed-email', () => {
 // From navigation-links.spec.ts
 test.describe('navigation-links', () => {
   test.describe('Forgot Password form', () => {
-    test('Home link navigates to the examples index', async ({ page }) => {
+    test('@regression Home link navigates to the examples index', async ({ page }) => {
       let homeLink: import('@playwright/test').Locator;
 
       await test.step('Navigate to /forgot_password.', async () => {
@@ -308,7 +310,7 @@ test.describe('navigation-links', () => {
 // From valid-email.spec.ts
 test.describe('valid-email', () => {
   test.describe('Forgot Password form', () => {
-    test('Valid email redirects to the confirmation page', async ({ page }) => {
+    test('@regression Valid email redirects to the confirmation page', async ({ page }) => {
       let email: import('@playwright/test').Locator;
 
       await test.step('Navigate to /forgot_password.', async () => {

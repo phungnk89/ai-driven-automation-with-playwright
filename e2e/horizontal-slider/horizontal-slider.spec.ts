@@ -6,7 +6,7 @@ import { expect, test } from '../../fixtures/baseTest';
 // From arrow-keys.spec.ts
 test.describe('arrow-keys', () => {
   test.describe('Slider state and keyboard control', () => {
-    test('Arrow keys step the slider by 0.5 after clicking it', async ({ page }) => {
+    test('@regression Arrow keys step the slider by 0.5 after clicking it', async ({ page }) => {
       let input: import('@playwright/test').Locator;
 
       await test.step("Navigate to /horizontal_slider and click the mouse at the center of the range input's bounding box.", async () => {
@@ -50,7 +50,7 @@ test.describe('arrow-keys', () => {
 // From boundaries.spec.ts
 test.describe('boundaries', () => {
   test.describe('Slider state and keyboard control', () => {
-    test('Home, End and boundary clamping at 0 and 5', async ({ page }) => {
+    test('@regression Home, End and boundary clamping at 0 and 5', async ({ page }) => {
       let input: import('@playwright/test').Locator;
       let readout: import('@playwright/test').Locator;
 
@@ -107,7 +107,9 @@ test.describe('boundaries', () => {
 // From click-positions.spec.ts
 test.describe('click-positions', () => {
   test.describe('Mouse interaction, events and value display', () => {
-    test('Mouse clicks at different positions map to expected values', async ({ page }) => {
+    test('@regression Mouse clicks at different positions map to expected values', async ({
+      page,
+    }) => {
       const input = page.locator('.sliderContainer input[type=range]');
       const readout = page.locator('span#range');
 
@@ -150,7 +152,7 @@ test.describe('click-positions', () => {
 // From drag.spec.ts
 test.describe('drag', () => {
   test.describe('Mouse interaction, events and value display', () => {
-    test('Dragging updates the value during the drag and the readout on release', async ({
+    test('@regression Dragging updates the value during the drag and the readout on release', async ({
       page,
     }) => {
       let input: import('@playwright/test').Locator;
@@ -205,7 +207,9 @@ test.describe('drag', () => {
 // From events.spec.ts
 test.describe('events', () => {
   test.describe('Mouse interaction, events and value display', () => {
-    test('Input and change events fire for keyboard and click interactions', async ({ page }) => {
+    test('@regression Input and change events fire for keyboard and click interactions', async ({
+      page,
+    }) => {
       const input = page.locator('.sliderContainer input[type=range]');
       const readout = page.locator('span#range');
       const attachListeners = async () => {
@@ -282,7 +286,7 @@ test.describe('events', () => {
 // From focus-keyboard.spec.ts
 test.describe('focus-keyboard', () => {
   test.describe('Slider state and keyboard control', () => {
-    test('Programmatic focus enables keyboard control without changing the initial value', async ({
+    test('@regression Programmatic focus enables keyboard control without changing the initial value', async ({
       page,
     }) => {
       let input: import('@playwright/test').Locator;
@@ -315,7 +319,7 @@ test.describe('focus-keyboard', () => {
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Slider state and keyboard control', () => {
-    test('Initial page state', async ({ page }) => {
+    test('@regression Initial page state', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/horizontal_slider.', async () => {
         await page.goto('/horizontal_slider');
 
@@ -379,7 +383,7 @@ test.describe('initial-state', () => {
 // From other-keys.spec.ts
 test.describe('other-keys', () => {
   test.describe('Slider state and keyboard control', () => {
-    test('PageUp, PageDown, ArrowUp and ArrowDown keys', async ({ page }) => {
+    test('@regression PageUp, PageDown, ArrowUp and ArrowDown keys', async ({ page }) => {
       let input: import('@playwright/test').Locator;
       let readout: import('@playwright/test').Locator;
 
@@ -431,7 +435,7 @@ test.describe('other-keys', () => {
 // From reload-reset.spec.ts
 test.describe('reload-reset', () => {
   test.describe('Mouse interaction, events and value display', () => {
-    test('Reloading resets the slider and readout', async ({ page }) => {
+    test('@regression Reloading resets the slider and readout', async ({ page }) => {
       let input: import('@playwright/test').Locator;
       let readout: import('@playwright/test').Locator;
 
@@ -470,7 +474,9 @@ test.describe('reload-reset', () => {
 // From value-formatting.spec.ts
 test.describe('value-formatting', () => {
   test.describe('Mouse interaction, events and value display', () => {
-    test('Display formatting across the full range has no trailing zeros', async ({ page }) => {
+    test('@regression Display formatting across the full range has no trailing zeros', async ({
+      page,
+    }) => {
       let input: import('@playwright/test').Locator;
       let readout: import('@playwright/test').Locator;
 

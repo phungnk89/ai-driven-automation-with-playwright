@@ -7,7 +7,9 @@ import { fullUrl } from '../../data/urls';
 // From gallery-navigation.spec.ts
 test.describe('gallery-navigation', () => {
   test.describe('Disappearing Elements', () => {
-    test('Gallery link is clickable when present and navigates to its target', async ({ page }) => {
+    test('@regression Gallery link is clickable when present and navigates to its target', async ({
+      page,
+    }) => {
       const gallery = page.getByRole('link', { name: 'Gallery', exact: true });
 
       await test.step("Navigate to /disappearing_elements and reload (up to 40 times) until the 'Gallery' link is visible.", async () => {
@@ -57,7 +59,7 @@ test.describe('gallery-navigation', () => {
 // From gallery-variability.spec.ts
 test.describe('gallery-variability', () => {
   test.describe('Disappearing Elements', () => {
-    test('Gallery link appears and disappears across reloads', async ({ page }) => {
+    test('@regression Gallery link appears and disappears across reloads', async ({ page }) => {
       const heading = page.getByRole('heading', { name: 'Disappearing Elements', level: 3 });
       const links = page.locator('#content .example ul li a');
       const coreLinks = ['Home', 'About', 'Contact Us', 'Portfolio'].map((name) =>
@@ -110,7 +112,7 @@ test.describe('gallery-variability', () => {
 // From home-navigation.spec.ts
 test.describe('home-navigation', () => {
   test.describe('Disappearing Elements', () => {
-    test('Home link navigates to the examples index', async ({ page }) => {
+    test('@regression Home link navigates to the examples index', async ({ page }) => {
       let homeLink: import('@playwright/test').Locator;
 
       await test.step('Navigate to /disappearing_elements.', async () => {
@@ -159,7 +161,7 @@ test.describe('home-navigation', () => {
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Disappearing Elements', () => {
-    test('Initial page state', async ({ page }) => {
+    test('@regression Initial page state', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/disappearing_elements (baseURL + /disappearing_elements).', async () => {
         await page.goto('/disappearing_elements');
 
@@ -235,7 +237,7 @@ test.describe('initial-state', () => {
 // From link-hrefs-order.spec.ts
 test.describe('link-hrefs-order', () => {
   test.describe('Disappearing Elements', () => {
-    test('Navigation links have correct hrefs and order', async ({ page }) => {
+    test('@regression Navigation links have correct hrefs and order', async ({ page }) => {
       let items: { text: string; href: string | null }[];
 
       await test.step('Navigate to /disappearing_elements and collect the text and href of every link inside the main navigation list.', async () => {
@@ -295,7 +297,9 @@ test.describe('link-hrefs-order', () => {
 // From no-extra-links.spec.ts
 test.describe('no-extra-links', () => {
   test.describe('Disappearing Elements', () => {
-    test('No extra or duplicate navigation items are ever rendered', async ({ page }) => {
+    test('@regression No extra or duplicate navigation items are ever rendered', async ({
+      page,
+    }) => {
       const heading = page.getByRole('heading', { name: 'Disappearing Elements', level: 3 });
       const links = page.locator('#content .example ul li a');
       const allowed = ['Home', 'About', 'Contact Us', 'Portfolio', 'Gallery'];
@@ -354,7 +358,7 @@ test.describe('no-extra-links', () => {
 // From placeholder-links-404.spec.ts
 test.describe('placeholder-links-404', () => {
   test.describe('Disappearing Elements', () => {
-    test('Placeholder links About, Contact Us and Portfolio return 404 (negative)', async ({
+    test('@regression Placeholder links About, Contact Us and Portfolio return 404 (negative)', async ({
       page,
     }) => {
       const targets = [
@@ -408,7 +412,9 @@ test.describe('placeholder-links-404', () => {
 // From reload-core-links-stable.spec.ts
 test.describe('reload-core-links-stable', () => {
   test.describe('Disappearing Elements', () => {
-    test('Repeated reloads never drop core links or duplicate items', async ({ page }) => {
+    test('@regression Repeated reloads never drop core links or duplicate items', async ({
+      page,
+    }) => {
       const heading = page.getByRole('heading', { name: 'Disappearing Elements', level: 3 });
       const links = page.locator('#content .example ul li a');
       const core = [

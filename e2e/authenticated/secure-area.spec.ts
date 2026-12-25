@@ -4,7 +4,9 @@
 import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Secure area (authenticated)', () => {
-  test('@smoke Authenticated session lands on the Secure Area', async ({ securePage }) => {
+  test('@smoke @regression Authenticated session lands on the Secure Area', async ({
+    securePage,
+  }) => {
     await securePage.goto();
 
     await expect(securePage.page).toHaveURL('/secure');
@@ -13,7 +15,7 @@ test.describe('Secure area (authenticated)', () => {
     await expect(securePage.logoutLink).toBeVisible();
   });
 
-  test('Session survives a reload', async ({ securePage }) => {
+  test('@regression Session survives a reload', async ({ securePage }) => {
     await securePage.goto();
     await securePage.page.reload();
 

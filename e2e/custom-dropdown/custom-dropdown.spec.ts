@@ -6,7 +6,9 @@ import { expect, test } from '../../fixtures/baseTest';
 // From disabled-option.spec.ts
 test.describe('disabled-option', () => {
   test.describe('Custom Dropdown', () => {
-    test('Disabled "Cherry (out of stock)" option cannot be selected', async ({ page }) => {
+    test('@regression Disabled "Cherry (out of stock)" option cannot be selected', async ({
+      page,
+    }) => {
       const combo = page.getByRole('combobox', { name: 'Fruit' });
       const listbox = page.locator('#fruit-listbox');
       const result = page.locator('#result');
@@ -132,7 +134,7 @@ test.describe('disabled-option', () => {
 // From focus-unhandled-keys.spec.ts
 test.describe('focus-unhandled-keys', () => {
   test.describe('Custom Dropdown', () => {
-    test('Focus behavior, unhandled keys and type-ahead', async ({ page }) => {
+    test('@regression Focus behavior, unhandled keys and type-ahead', async ({ page }) => {
       const combo = page.getByRole('combobox', { name: 'Fruit' });
       const listbox = page.locator('#fruit-listbox');
       const result = page.locator('#result');
@@ -305,7 +307,7 @@ test.describe('focus-unhandled-keys', () => {
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Custom Dropdown', () => {
-    test('Initial state of the custom dropdown', async ({ page }) => {
+    test('@regression Initial state of the custom dropdown', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/custom_dropdown.', async () => {
         await page.goto('/custom_dropdown');
 
@@ -395,7 +397,7 @@ test.describe('initial-state', () => {
 // From keyboard-navigation.spec.ts
 test.describe('keyboard-navigation', () => {
   test.describe('Custom Dropdown', () => {
-    test('Arrow navigation skips the disabled option and wraps', async ({ page }) => {
+    test('@regression Arrow navigation skips the disabled option and wraps', async ({ page }) => {
       const combo = page.getByRole('combobox', { name: 'Fruit' });
       const result = page.locator('#result');
       const optionIds = [
@@ -514,7 +516,7 @@ test.describe('keyboard-navigation', () => {
 // From keyboard-open-close.spec.ts
 test.describe('keyboard-open-close', () => {
   test.describe('Custom Dropdown', () => {
-    test('Open and close the dropdown with the keyboard', async ({ page }) => {
+    test('@regression Open and close the dropdown with the keyboard', async ({ page }) => {
       const combo = page.getByRole('combobox', { name: 'Fruit' });
       const listbox = page.locator('#fruit-listbox');
       const result = page.locator('#result');
@@ -654,7 +656,7 @@ test.describe('keyboard-open-close', () => {
 // From keyboard-select.spec.ts
 test.describe('keyboard-select', () => {
   test.describe('Custom Dropdown', () => {
-    test('Keyboard selection with Enter and Space, and Escape preserves selection', async ({
+    test('@regression Keyboard selection with Enter and Space, and Escape preserves selection', async ({
       page,
     }) => {
       const combo = page.getByRole('combobox', { name: 'Fruit' });
@@ -812,7 +814,7 @@ test.describe('keyboard-select', () => {
 // From mouse-open-close.spec.ts
 test.describe('mouse-open-close', () => {
   test.describe('Custom Dropdown', () => {
-    test('Open and close the dropdown with the mouse', async ({ page }) => {
+    test('@regression Open and close the dropdown with the mouse', async ({ page }) => {
       const combo = page.getByRole('combobox', { name: 'Fruit' });
       const listbox = page.locator('#fruit-listbox');
       const result = page.locator('#result');
@@ -924,7 +926,7 @@ test.describe('mouse-open-close', () => {
 // From mouse-select.spec.ts
 test.describe('mouse-select', () => {
   test.describe('Custom Dropdown', () => {
-    test('Select and change the fruit with the mouse', async ({ page }) => {
+    test('@regression Select and change the fruit with the mouse', async ({ page }) => {
       const combo = page.getByRole('combobox', { name: 'Fruit' });
       const listbox = page.locator('#fruit-listbox');
       const result = page.locator('#result');
@@ -1024,7 +1026,7 @@ test.describe('mouse-select', () => {
 // From reload-reset.spec.ts
 test.describe('reload-reset', () => {
   test.describe('Custom Dropdown', () => {
-    test('Reload resets the dropdown state', async ({ page }) => {
+    test('@regression Reload resets the dropdown state', async ({ page }) => {
       const combo = page.getByRole('combobox', { name: 'Fruit' });
       const listbox = page.locator('#fruit-listbox');
       const result = page.locator('#result');

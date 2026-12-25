@@ -10,7 +10,10 @@ test.describe('accept-all', () => {
   const ONE_YEAR_SECONDS = 31536000;
 
   test.describe('Saving a Consent Choice', () => {
-    test('Accept all saves cookie_consent=all and shows allowed', async ({ page, context }) => {
+    test('@regression Accept all saves cookie_consent=all and shows allowed', async ({
+      page,
+      context,
+    }) => {
       // 1. In a fresh context, navigate to https://the-internet.herokuapp.com/cookie_consent and click 'Accept all' while waiting for the resulting page reload to finish.
       await page.goto('/cookie_consent');
       await Promise.all([
@@ -57,7 +60,7 @@ test.describe('banner-accessibility', () => {
     'We use cookies. Necessary cookies make the site work. Analytics cookies help us improve it.';
 
   test.describe('Initial Banner and Page Content', () => {
-    test('Banner exposes dialog semantics, fixed positioning, and hidden settings', async ({
+    test('@regression Banner exposes dialog semantics, fixed positioning, and hidden settings', async ({
       page,
     }) => {
       let settings: import('@playwright/test').Locator;
@@ -136,7 +139,10 @@ test.describe('banner-accessibility', () => {
 // From consent-persistence.spec.ts
 test.describe('consent-persistence', () => {
   test.describe('Saving a Consent Choice', () => {
-    test('Saved consent persists across reloads and navigation', async ({ page, context }) => {
+    test('@regression Saved consent persists across reloads and navigation', async ({
+      page,
+      context,
+    }) => {
       const dialogs: string[] = [];
       page.on('dialog', (dialog) => {
         dialogs.push(dialog.message());
@@ -208,7 +214,10 @@ test.describe('consent-persistence', () => {
 // From customize-save-all.spec.ts
 test.describe('customize-save-all', () => {
   test.describe('Saving a Consent Choice', () => {
-    test('Save my choice with Analytics checked saves all', async ({ page, context }) => {
+    test('@regression Save my choice with Analytics checked saves all', async ({
+      page,
+      context,
+    }) => {
       // 1. In a fresh context, navigate to https://the-internet.herokuapp.com/cookie_consent, click 'Customize', tick the 'Analytics' checkbox, then click 'Save my choice' while waiting for the reload.
       await page.goto('/cookie_consent');
       await page.getByRole('button', { name: 'Customize' }).click();
@@ -246,7 +255,10 @@ test.describe('customize-save-all', () => {
 // From customize-save-necessary.spec.ts
 test.describe('customize-save-necessary', () => {
   test.describe('Saving a Consent Choice', () => {
-    test('Save my choice with Analytics unchecked saves necessary', async ({ page, context }) => {
+    test('@regression Save my choice with Analytics unchecked saves necessary', async ({
+      page,
+      context,
+    }) => {
       // 1. In a fresh context, navigate to https://the-internet.herokuapp.com/cookie_consent, click 'Customize', leave the 'Analytics' checkbox unchecked, and click 'Save my choice' while waiting for the reload.
       await page.goto('/cookie_consent');
       await page.getByRole('button', { name: 'Customize' }).click();
@@ -282,7 +294,7 @@ test.describe('customize-toggle', () => {
   const UNDECIDED = 'Analytics cookies: not decided yet';
 
   test.describe('Initial Banner and Page Content', () => {
-    test('Customize expands and collapses settings without saving a choice', async ({
+    test('@regression Customize expands and collapses settings without saving a choice', async ({
       page,
       context,
     }) => {
@@ -383,7 +395,7 @@ test.describe('initial-state', () => {
     'We use cookies. Necessary cookies make the site work. Analytics cookies help us improve it.';
 
   test.describe('Initial Banner and Page Content', () => {
-    test('Initial page state with undecided consent', async ({ page, context }) => {
+    test('@regression Initial page state with undecided consent', async ({ page, context }) => {
       const dialogs: string[] = [];
       page.on('dialog', (dialog) => {
         dialogs.push(dialog.message());
@@ -451,7 +463,7 @@ test.describe('initial-state', () => {
 // From invalid-cookie-values.spec.ts
 test.describe('invalid-cookie-values', () => {
   test.describe('Reset and Edge Cases', () => {
-    test('Invalid and case-mismatched cookie_consent values are treated as undecided', async ({
+    test('@regression Invalid and case-mismatched cookie_consent values are treated as undecided', async ({
       page,
       context,
     }) => {
@@ -548,7 +560,7 @@ test.describe('only-necessary', () => {
   const ONE_YEAR_SECONDS = 31536000;
 
   test.describe('Saving a Consent Choice', () => {
-    test('Only necessary saves cookie_consent=necessary and shows blocked', async ({
+    test('@regression Only necessary saves cookie_consent=necessary and shows blocked', async ({
       page,
       context,
     }) => {
@@ -583,7 +595,7 @@ test.describe('only-necessary', () => {
 // From reset-consent.spec.ts
 test.describe('reset-consent', () => {
   test.describe('Reset and Edge Cases', () => {
-    test('Forget my choice and /cookie_consent/reset clear the cookie and restore the banner', async ({
+    test('@regression Forget my choice and /cookie_consent/reset clear the cookie and restore the banner', async ({
       page,
       context,
     }) => {

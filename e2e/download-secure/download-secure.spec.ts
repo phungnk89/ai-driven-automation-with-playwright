@@ -10,7 +10,10 @@ import { pickNonEmptyTextFile } from '../../utils/downloads';
 // From direct-file-requires-auth.spec.ts
 test.describe('direct-file-requires-auth', () => {
   test.describe('Edge cases and error handling', () => {
-    test('Direct file URLs also require authentication', async ({ openPage, request }) => {
+    test('@regression Direct file URLs also require authentication', async ({
+      openPage,
+      request,
+    }) => {
       await test.step('In a fresh browser context without httpCredentials, navigate directly to https://the-internet.herokuapp.com/download_...', async () => {
         {
           const { page } = await openPage();
@@ -48,7 +51,7 @@ test.describe('direct-file-requires-auth', () => {
 // From download-data-files.spec.ts
 test.describe('download-data-files', () => {
   test.describe('File list and downloads', () => {
-    test('Download structured data files (sample.csv and sample.json)', async ({
+    test('@regression Download structured data files (sample.csv and sample.json)', async ({
       openPage,
       tempDownloadDir: downloadDir,
     }) => {
@@ -111,7 +114,7 @@ test.describe('download-data-files', () => {
 // From download-dynamic-links.spec.ts
 test.describe('download-dynamic-links', () => {
   test.describe('File list and downloads', () => {
-    test('Download files chosen dynamically from the list', async ({
+    test('@regression Download files chosen dynamically from the list', async ({
       openPage,
       tempDownloadDir: downloadDir,
     }) => {
@@ -161,7 +164,7 @@ test.describe('download-dynamic-links', () => {
 // From download-pdf-file.spec.ts
 test.describe('download-pdf-file', () => {
   test.describe('File list and downloads', () => {
-    test('Download a PDF file (sample.pdf)', async ({
+    test('@regression Download a PDF file (sample.pdf)', async ({
       openPage,
       apiClient,
       tempDownloadDir: downloadDir,
@@ -219,7 +222,7 @@ test.describe('download-pdf-file', () => {
 // From download-text-file.spec.ts
 test.describe('download-text-file', () => {
   test.describe('File list and downloads', () => {
-    test('Download a plain text file (sample.txt)', async ({
+    test('@regression Download a plain text file (sample.txt)', async ({
       openPage,
       tempDownloadDir: downloadDir,
     }) => {
@@ -279,7 +282,7 @@ test.describe('file-links-well-formed', () => {
   test.describe('File list and downloads', () => {
     test.use({ httpCredentials: httpAuth });
 
-    test('Authorized page lists well-formed unique file links', async ({ page }) => {
+    test('@regression Authorized page lists well-formed unique file links', async ({ page }) => {
       let links: Array<{ href: string; label: string }>;
 
       // 1. With httpCredentials admin/admin, navigate to /download_secure.
@@ -332,7 +335,10 @@ test.describe('file-links-well-formed', () => {
 // From missing-file-404.spec.ts
 test.describe('missing-file-404', () => {
   test.describe('Edge cases and error handling', () => {
-    test('Nonexistent file returns 404 after authentication', async ({ openPage, apiClient }) => {
+    test('@regression Nonexistent file returns 404 after authentication', async ({
+      openPage,
+      apiClient,
+    }) => {
       await test.step('Using the request fixture with httpCredentials admin/admin, GET https://the-internet.herokuapp.com/download_secure/do...', async () => {
         {
           const api = await apiClient({ httpCredentials: httpAuth });
@@ -373,7 +379,7 @@ test.describe('missing-file-404', () => {
 // From reload-preserves-session.spec.ts
 test.describe('reload-preserves-session', () => {
   test.describe('Edge cases and error handling', () => {
-    test('Reload preserves authentication and downloads keep working', async ({
+    test('@regression Reload preserves authentication and downloads keep working', async ({
       openPage,
       tempDownloadDir: downloadDir,
     }) => {
@@ -437,7 +443,7 @@ test.describe('reload-preserves-session', () => {
 // From unauthenticated-401.spec.ts
 test.describe('unauthenticated-401', () => {
   test.describe('Authentication', () => {
-    test('Unauthenticated access is rejected with 401 and a Basic challenge', async ({
+    test('@regression Unauthenticated access is rejected with 401 and a Basic challenge', async ({
       openPage,
       request,
     }) => {
@@ -484,7 +490,7 @@ test.describe('valid-credentials-access', () => {
   test.describe('Authentication', () => {
     test.use({ httpCredentials: httpAuth });
 
-    test('Correct credentials admin/admin open the file list', async ({ page }) => {
+    test('@regression Correct credentials admin/admin open the file list', async ({ page }) => {
       // 1. Create a browser context with httpCredentials { username: 'admin', password: 'admin' } and navigate to /download_secure.
       {
         const response = await page.goto('/download_secure');
@@ -519,7 +525,7 @@ test.describe('valid-credentials-access', () => {
 // From wrong-credentials-401.spec.ts
 test.describe('wrong-credentials-401', () => {
   test.describe('Authentication', () => {
-    test('Wrong credentials are rejected', async ({ openPage, apiClient }) => {
+    test('@regression Wrong credentials are rejected', async ({ openPage, apiClient }) => {
       await test.step("Create a browser context with httpCredentials { username: 'admin', password: 'wrong' } and navigate to /download_secure.", async () => {
         {
           const { page } = await openPage({ httpCredentials: httpAuthWrong });

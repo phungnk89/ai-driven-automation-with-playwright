@@ -6,7 +6,7 @@ import { expect, test } from '../../fixtures/baseTest';
 // From svg-bar-circle-independence.spec.ts
 test.describe('svg-bar-circle-independence', () => {
   test.describe('SVG', () => {
-    test('Bar and circle states are independent and result reflects the last action', async ({
+    test('@regression Bar and circle states are independent and result reflects the last action', async ({
       page,
     }) => {
       let apples: import('@playwright/test').Locator;
@@ -64,7 +64,7 @@ test.describe('svg-bar-circle-independence', () => {
 // From svg-circle-label-click.spec.ts
 test.describe('svg-circle-label-click', () => {
   test.describe('SVG', () => {
-    test('Clicking the circle label area toggles the circle due to pointer-events none', async ({
+    test('@regression Clicking the circle label area toggles the circle due to pointer-events none', async ({
       page,
     }) => {
       let label: import('@playwright/test').Locator;
@@ -103,7 +103,7 @@ test.describe('svg-circle-label-click', () => {
 // From svg-initial-structure.spec.ts
 test.describe('svg-initial-structure', () => {
   test.describe('SVG', () => {
-    test('Initial SVG structure, attributes, and accessibility', async ({ page }) => {
+    test('@regression Initial SVG structure, attributes, and accessibility', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/svg.', async () => {
         await page.goto('/svg');
 
@@ -252,7 +252,9 @@ test.describe('svg-initial-structure', () => {
 // From svg-keyboard-accessibility.spec.ts
 test.describe('svg-keyboard-accessibility', () => {
   test.describe('SVG', () => {
-    test('SVG shapes are not keyboard operable and have no button semantics', async ({ page }) => {
+    test('@regression SVG shapes are not keyboard operable and have no button semantics', async ({
+      page,
+    }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/svg.', async () => {
         await page.goto('/svg');
 
@@ -356,7 +358,7 @@ test.describe('svg-keyboard-accessibility', () => {
 // From svg-locator-strategies.spec.ts
 test.describe('svg-locator-strategies', () => {
   test.describe('SVG', () => {
-    test('Namespace-aware locators resolve SVG shapes and text', async ({ page }) => {
+    test('@regression Namespace-aware locators resolve SVG shapes and text', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/svg.', async () => {
         await page.goto('/svg');
 
@@ -422,7 +424,9 @@ test.describe('svg-locator-strategies', () => {
 // From svg-non-target-clicks.spec.ts
 test.describe('svg-non-target-clicks', () => {
   test.describe('SVG', () => {
-    test('Clicking axis labels and blank SVG areas changes nothing', async ({ page }) => {
+    test('@regression Clicking axis labels and blank SVG areas changes nothing', async ({
+      page,
+    }) => {
       let apples: import('@playwright/test').Locator;
       let bananas: import('@playwright/test').Locator;
       let cherries: import('@playwright/test').Locator;
@@ -474,7 +478,7 @@ test.describe('svg-non-target-clicks', () => {
 // From svg-reload-reset.spec.ts
 test.describe('svg-reload-reset', () => {
   test.describe('SVG', () => {
-    test('Reload resets all SVG visual state and result text', async ({ page }) => {
+    test('@regression Reload resets all SVG visual state and result text', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/svg, click #bar-cherries, then click #toggle-circle.', async () => {
         await page.goto('/svg');
         const cherries = page.locator('#bar-cherries');
@@ -517,7 +521,7 @@ test.describe('svg-reload-reset', () => {
 // From svg-select-bars.spec.ts
 test.describe('svg-select-bars', () => {
   test.describe('SVG', () => {
-    test('Selecting each bar updates result, highlight, and clears the previous selection', async ({
+    test('@regression Selecting each bar updates result, highlight, and clears the previous selection', async ({
       page,
     }) => {
       let apples: import('@playwright/test').Locator;
@@ -592,7 +596,7 @@ test.describe('svg-select-bars', () => {
 // From svg-toggle-circle.spec.ts
 test.describe('svg-toggle-circle', () => {
   test.describe('SVG', () => {
-    test('Circle click toggles colour, label, and result message', async ({ page }) => {
+    test('@regression Circle click toggles colour, label, and result message', async ({ page }) => {
       let circle: import('@playwright/test').Locator;
       let label: import('@playwright/test').Locator;
       let result: import('@playwright/test').Locator;

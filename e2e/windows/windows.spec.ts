@@ -7,7 +7,7 @@ import { fullUrl } from '../../data/urls';
 // From click-opens-new-window.spec.ts
 test.describe('click-opens-new-window', () => {
   test.describe('Opening and managing new windows', () => {
-    test('Clicking "Click Here" opens a new window', async ({ page, context }) => {
+    test('@regression Clicking "Click Here" opens a new window', async ({ page, context }) => {
       let popupPromise: Promise<import('@playwright/test').Page>;
       let newPage: import('@playwright/test').Page;
 
@@ -61,7 +61,7 @@ test.describe('click-opens-new-window', () => {
 // From close-and-reopen.spec.ts
 test.describe('close-and-reopen', () => {
   test.describe('Opening and managing new windows', () => {
-    test('Closing the new window leaves the original page usable and able to reopen', async ({
+    test('@regression Closing the new window leaves the original page usable and able to reopen', async ({
       page,
       context,
     }) => {
@@ -121,7 +121,7 @@ test.describe('close-and-reopen', () => {
 // From direct-new-page.spec.ts
 test.describe('direct-new-page', () => {
   test.describe('Opening and managing new windows', () => {
-    test('Direct navigation to /windows/new renders the new window page', async ({
+    test('@regression Direct navigation to /windows/new renders the new window page', async ({
       page,
       context,
     }) => {
@@ -158,7 +158,7 @@ test.describe('direct-new-page', () => {
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Opening and managing new windows', () => {
-    test('Initial page state', async ({ page, context }) => {
+    test('@regression Initial page state', async ({ page, context }) => {
       let link: import('@playwright/test').Locator;
 
       await test.step('Navigate to https://the-internet.herokuapp.com/windows.', async () => {
@@ -198,7 +198,10 @@ test.describe('initial-state', () => {
 // From keyboard-opens-new-window.spec.ts
 test.describe('keyboard-opens-new-window', () => {
   test.describe('Opening and managing new windows', () => {
-    test('Keyboard activation of the link opens a new window', async ({ page, context }) => {
+    test('@regression Keyboard activation of the link opens a new window', async ({
+      page,
+      context,
+    }) => {
       await test.step('Navigate to /windows and focus the "Click Here" link.', async () => {
         await page.goto('/windows');
         const link = page.getByRole('link', { name: 'Click Here' });
@@ -236,7 +239,10 @@ test.describe('keyboard-opens-new-window', () => {
 // From multiple-new-windows.spec.ts
 test.describe('multiple-new-windows', () => {
   test.describe('Opening and managing new windows', () => {
-    test('Multiple clicks open multiple independent windows', async ({ page, context }) => {
+    test('@regression Multiple clicks open multiple independent windows', async ({
+      page,
+      context,
+    }) => {
       let first: import('@playwright/test').Page;
       let second: import('@playwright/test').Page;
 
@@ -310,7 +316,10 @@ test.describe('multiple-new-windows', () => {
 // From new-window-standalone.spec.ts
 test.describe('new-window-standalone', () => {
   test.describe('Opening and managing new windows', () => {
-    test('Opened window is standalone with no history or links', async ({ page, context }) => {
+    test('@regression Opened window is standalone with no history or links', async ({
+      page,
+      context,
+    }) => {
       let newPage: import('@playwright/test').Page;
 
       await test.step('Navigate to /windows, prepare `context.waitForEvent(\'page\')`, click "Click Here", and await the new page.', async () => {

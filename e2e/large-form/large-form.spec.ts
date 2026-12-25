@@ -7,7 +7,7 @@ import { fullUrl } from '../../data/urls';
 // From age-boundaries-valid.spec.ts
 test.describe('age-boundaries-valid', () => {
   test.describe('Validation and boundaries', () => {
-    test('Age boundaries 0 and 120 are accepted', async ({ page }) => {
+    test('@regression Age boundaries 0 and 120 are accepted', async ({ page }) => {
       const age = page.locator('input[name="age"]');
       const submit = page.locator('#submit');
       const ageState = () =>
@@ -87,7 +87,9 @@ test.describe('age-boundaries-valid', () => {
 // From age-invalid-values.spec.ts
 test.describe('age-invalid-values', () => {
   test.describe('Validation and boundaries', () => {
-    test('Out-of-range, decimal and non-numeric ages are rejected', async ({ page }) => {
+    test('@regression Out-of-range, decimal and non-numeric ages are rejected', async ({
+      page,
+    }) => {
       const age = page.locator('input[name="age"]');
       const submit = page.locator('#submit');
       const ageState = () =>
@@ -209,7 +211,9 @@ test.describe('age-invalid-values', () => {
 // From experience-range.spec.ts
 test.describe('experience-range', () => {
   test.describe('Initial state and form controls', () => {
-    test('Range slider preview mirrors the input value and clamps to max', async ({ page }) => {
+    test('@regression Range slider preview mirrors the input value and clamps to max', async ({
+      page,
+    }) => {
       let experience: import('@playwright/test').Locator;
       let preview: import('@playwright/test').Locator;
 
@@ -263,7 +267,7 @@ test.describe('experience-range', () => {
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Initial state and form controls', () => {
-    test('Fresh form defaults and field inventory', async ({ page }) => {
+    test('@regression Fresh form defaults and field inventory', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/large_form.', async () => {
         await page.goto('/large_form');
 
@@ -413,7 +417,7 @@ test.describe('initial-state', () => {
 // From invalid-email-validation.spec.ts
 test.describe('invalid-email-validation', () => {
   test.describe('Validation and boundaries', () => {
-    test('Invalid email blocks submission until corrected', async ({ page }) => {
+    test('@regression Invalid email blocks submission until corrected', async ({ page }) => {
       const email = page.locator('input[name="email"]');
       const submit = page.locator('#submit');
       const emailState = () =>
@@ -520,7 +524,7 @@ test.describe('invalid-email-validation', () => {
 // From multi-select-and-radio-submit.spec.ts
 test.describe('multi-select-and-radio-submit', () => {
   test.describe('Successful submissions', () => {
-    test('Multiple languages and mutually exclusive contact radios serialize correctly', async ({
+    test('@regression Multiple languages and mutually exclusive contact radios serialize correctly', async ({
       page,
     }) => {
       let languages: import('@playwright/test').Locator;
@@ -603,7 +607,7 @@ test.describe('multi-select-and-radio-submit', () => {
 // From password-masking-and-back-link.spec.ts
 test.describe('password-masking-and-back-link', () => {
   test.describe('Successful submissions', () => {
-    test('Password is masked with one asterisk per character and back link returns to form', async ({
+    test('@regression Password is masked with one asterisk per character and back link returns to form', async ({
       page,
     }) => {
       await test.step('Navigate to /large_form and fill `input[name="password"]` with \'abc\' (3 characters).', async () => {
@@ -646,7 +650,7 @@ test.describe('password-masking-and-back-link', () => {
 // From reset-behavior.spec.ts
 test.describe('reset-behavior', () => {
   test.describe('Reset behavior', () => {
-    test('Reset restores defaults and leaves the range preview stale until moved', async ({
+    test('@regression Reset restores defaults and leaves the range preview stale until moved', async ({
       page,
     }) => {
       await test.step("Navigate to /large_form and modify fields: First name 'X', email 'x@y.com', password 'p', nickname 'nick', Birthday '...", async () => {
@@ -759,7 +763,7 @@ test.describe('reset-behavior', () => {
 // From submit-empty-form.spec.ts
 test.describe('submit-empty-form', () => {
   test.describe('Successful submissions', () => {
-    test('Submitting an untouched form succeeds with defaults and blank optional values', async ({
+    test('@regression Submitting an untouched form succeeds with defaults and blank optional values', async ({
       page,
     }) => {
       await test.step('Navigate to /large_form without changing any field.', async () => {
@@ -861,7 +865,9 @@ test.describe('submit-empty-form', () => {
 // From submit-full-form.spec.ts
 test.describe('submit-full-form', () => {
   test.describe('Successful submissions', () => {
-    test('Filling every field and submitting shows all submitted values', async ({ page }) => {
+    test('@regression Filling every field and submitting shows all submitted values', async ({
+      page,
+    }) => {
       let request: import('@playwright/test').Request;
       let response: import('@playwright/test').Response;
 

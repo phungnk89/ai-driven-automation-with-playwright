@@ -7,7 +7,7 @@ import { Page } from '@playwright/test';
 // From code-input-validation.spec.ts
 test.describe('code-input-validation', () => {
   test.describe('One-time code step', () => {
-    test('Code input is masked, capped at six characters, and rejects malformed input', async ({
+    test('@regression Code input is masked, capped at six characters, and rejects malformed input', async ({
       page,
     }) => {
       let otp: import('@playwright/test').Locator;
@@ -85,7 +85,7 @@ test.describe('code-input-validation', () => {
 // From code-session-persistence.spec.ts
 test.describe('code-session-persistence', () => {
   test.describe('One-time code step', () => {
-    test('Code persists across reload and a second tab; verifying completes the shared session', async ({
+    test('@regression Code persists across reload and a second tab; verifying completes the shared session', async ({
       page,
       context,
     }) => {
@@ -154,7 +154,7 @@ test.describe('code-session-persistence', () => {
 // From direct-access-protected.spec.ts
 test.describe('direct-access-protected', () => {
   test.describe('Session and route protection', () => {
-    test('Direct access to protected routes without a session', async ({ page }) => {
+    test('@regression Direct access to protected routes without a session', async ({ page }) => {
       await test.step('In a fresh browser context (no session), navigate to https://the-internet.herokuapp.com/two_factor/secure.', async () => {
         await page.goto('/two_factor/secure');
 
@@ -218,7 +218,7 @@ test.describe('direct-access-protected', () => {
 // From initial-login-page.spec.ts
 test.describe('initial-login-page', () => {
   test.describe('Credential step', () => {
-    test('Initial login page state', async ({ page }) => {
+    test('@regression Initial login page state', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/two_factor in a fresh context.', async () => {
         await page.goto('/two_factor');
 
@@ -279,7 +279,7 @@ test.describe('initial-login-page', () => {
 // From invalid-credentials.spec.ts
 test.describe('invalid-credentials', () => {
   test.describe('Credential step', () => {
-    test('Invalid credentials are rejected on the login page', async ({ page }) => {
+    test('@regression Invalid credentials are rejected on the login page', async ({ page }) => {
       await page.goto('/two_factor');
 
       await test.step('Navigate to https://the-internet.herokuapp.com/two_factor and submit username "tomsmith" with password "wrong".', async () => {
@@ -364,7 +364,7 @@ test.describe('reauth-new-code', () => {
   }
 
   test.describe('Session and route protection', () => {
-    test('Re-authenticating issues a new code and invalidates the previous one', async ({
+    test('@regression Re-authenticating issues a new code and invalidates the previous one', async ({
       page,
     }) => {
       let firstCode: string;
@@ -429,7 +429,9 @@ test.describe('reauth-new-code', () => {
 // From reload-and-logout.spec.ts
 test.describe('reload-and-logout', () => {
   test.describe('Session and route protection', () => {
-    test('Secure area survives reload and logout ends the session', async ({ page }) => {
+    test('@regression Secure area survives reload and logout ends the session', async ({
+      page,
+    }) => {
       await test.step('Log in via /two_factor with "tomsmith" / "SuperSecretPassword!", submit the displayed `#otp-code` in `#code` and clic...', async () => {
         await page.goto('/two_factor');
         await page.locator('#username').fill('tomsmith');
@@ -514,7 +516,7 @@ test.describe('valid-code-secure-area', () => {
   }
 
   test.describe('One-time code step', () => {
-    test('Valid code completes login to the Secure Area', async ({ page }) => {
+    test('@regression Valid code completes login to the Secure Area', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/two_factor and submit "tomsmith" / "SuperSecretPassword!".', async () => {
         await loginToCodeStep(page);
 
@@ -563,7 +565,7 @@ test.describe('valid-code-secure-area', () => {
 // From valid-credentials-to-code-step.spec.ts
 test.describe('valid-credentials-to-code-step', () => {
   test.describe('Credential step', () => {
-    test('Valid credentials advance to the one-time code page', async ({ page }) => {
+    test('@regression Valid credentials advance to the one-time code page', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/two_factor.', async () => {
         await page.goto('/two_factor');
 
@@ -626,7 +628,9 @@ test.describe('valid-credentials-to-code-step', () => {
 // From wrong-code-retry.spec.ts
 test.describe('wrong-code-retry', () => {
   test.describe('One-time code step', () => {
-    test('Wrong code is rejected and the correct code still works', async ({ page }) => {
+    test('@regression Wrong code is rejected and the correct code still works', async ({
+      page,
+    }) => {
       let otp: import('@playwright/test').Locator;
       let correctCode: string;
       let wrongCode: '000000' | '111111';

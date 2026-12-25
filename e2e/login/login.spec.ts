@@ -7,7 +7,7 @@ import { validUser } from '../../data/users';
 // From back-after-logout.spec.ts
 test.describe('back-after-logout', () => {
   test.describe('Secure area and session handling', () => {
-    test('Browser Back after logout does not restore the Secure Area', async ({
+    test('@regression Browser Back after logout does not restore the Secure Area', async ({
       loginPage,
       securePage,
       context,
@@ -56,7 +56,7 @@ test.describe('back-after-logout', () => {
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Login form behavior', () => {
-    test('@smoke Initial login page state', async ({ loginPage }) => {
+    test('@smoke @regression Initial login page state', async ({ loginPage }) => {
       const response = await loginPage.goto();
 
       // expect: Page title is 'The Internet' and URL ends with /login.
@@ -168,7 +168,7 @@ test.describe('invalid-credentials', () => {
 
   test.describe('Login form behavior', () => {
     for (const c of invalidCases) {
-      test(`Invalid login (${c.name}) returns an error and stays on /login`, async ({
+      test(`@regression Invalid login (${c.name}) returns an error and stays on /login`, async ({
         loginPage,
       }) => {
         await loginPage.goto();
@@ -190,7 +190,7 @@ test.describe('invalid-credentials', () => {
       });
     }
 
-    test('@smoke Invalid password error flash is single-use after reload', async ({
+    test('@smoke @regression Invalid password error flash is single-use after reload', async ({
       loginPage,
     }) => {
       await loginPage.goto();
@@ -213,7 +213,7 @@ test.describe('invalid-credentials', () => {
 // From keyboard-submit-flash.spec.ts
 test.describe('keyboard-submit-flash', () => {
   test.describe('Login form behavior', () => {
-    test('Enter key submits the form and flash messages are single-use', async ({
+    test('@regression Enter key submits the form and flash messages are single-use', async ({
       loginPage,
       securePage,
     }) => {
@@ -255,7 +255,7 @@ test.describe('keyboard-submit-flash', () => {
 // From logout.spec.ts
 test.describe('logout', () => {
   test.describe('Secure area and session handling', () => {
-    test('@smoke Logout ends the session and shows a success message', async ({
+    test('@smoke @regression Logout ends the session and shows a success message', async ({
       loginPage,
       securePage,
     }) => {
@@ -298,7 +298,7 @@ test.describe('logout', () => {
 // From secure-while-logged-out.spec.ts
 test.describe('secure-while-logged-out', () => {
   test.describe('Secure area and session handling', () => {
-    test('Direct navigation to /secure while logged out redirects with an error', async ({
+    test('@regression Direct navigation to /secure while logged out redirects with an error', async ({
       loginPage,
       securePage,
     }) => {
@@ -333,7 +333,7 @@ test.describe('secure-while-logged-out', () => {
 // From session-persistence.spec.ts
 test.describe('session-persistence', () => {
   test.describe('Secure area and session handling', () => {
-    test('Logged-in session persists across reloads and visiting /login', async ({
+    test('@regression Logged-in session persists across reloads and visiting /login', async ({
       loginPage,
       securePage,
       context,
@@ -397,7 +397,7 @@ test.describe('session-persistence', () => {
 // From valid-login.spec.ts
 test.describe('valid-login', () => {
   test.describe('Login form behavior', () => {
-    test('@smoke Successful login redirects to the Secure Area', async ({
+    test('@smoke @regression Successful login redirects to the Secure Area', async ({
       loginPage,
       securePage,
     }) => {

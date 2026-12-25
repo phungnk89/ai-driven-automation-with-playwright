@@ -7,7 +7,7 @@ import { fullUrl } from '../../data/urls';
 // From count-maximum.spec.ts
 test.describe('count-maximum', () => {
   test.describe('Default and valid-parameter runs', () => {
-    test('Maximum count boundary streams ten updates in order', async ({ page }) => {
+    test('@regression Maximum count boundary streams ten updates in order', async ({ page }) => {
       let sseRequestPromise: Promise<import('@playwright/test').Request>;
       let start: import('@playwright/test').Locator;
       let connection: import('@playwright/test').Locator;
@@ -144,7 +144,7 @@ test.describe('count-maximum', () => {
 // From count-minimum.spec.ts
 test.describe('count-minimum', () => {
   test.describe('Default and valid-parameter runs', () => {
-    test('Minimum count boundary delivers exactly one update', async ({ page }) => {
+    test('@regression Minimum count boundary delivers exactly one update', async ({ page }) => {
       let sseRequestPromise: Promise<import('@playwright/test').Request>;
       let start: import('@playwright/test').Locator;
       let connection: import('@playwright/test').Locator;
@@ -231,7 +231,7 @@ test.describe('count-minimum', () => {
 // From count-out-of-range.spec.ts
 test.describe('count-out-of-range', () => {
   test.describe('Query edge cases and error handling', () => {
-    test('Out-of-range count values are clamped to 1 and 10', async ({ page }) => {
+    test('@regression Out-of-range count values are clamped to 1 and 10', async ({ page }) => {
       const start = page.locator('#start');
       const connection = page.locator('#connection');
       const updates = page.locator('#updates li.update');
@@ -291,7 +291,7 @@ test.describe('count-out-of-range', () => {
 // From default-run.spec.ts
 test.describe('default-run', () => {
   test.describe('Default and valid-parameter runs', () => {
-    test('Default run streams five updates and finishes', async ({ page }) => {
+    test('@regression Default run streams five updates and finishes', async ({ page }) => {
       let sseRequestUrls: string[];
       let sseRequestPromise: Promise<import('@playwright/test').Request>;
       let start: import('@playwright/test').Locator;
@@ -409,7 +409,7 @@ test.describe('default-run', () => {
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Initial state', () => {
-    test('Fresh page shows disconnected state and no updates', async ({ page }) => {
+    test('@regression Fresh page shows disconnected state and no updates', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/live_updates.', async () => {
         await page.goto('/live_updates');
 
@@ -460,7 +460,9 @@ test.describe('initial-state', () => {
 // From invalid-params-fallback.spec.ts
 test.describe('invalid-params-fallback', () => {
   test.describe('Query edge cases and error handling', () => {
-    test('Non-numeric count and interval fall back to server defaults', async ({ page }) => {
+    test('@regression Non-numeric count and interval fall back to server defaults', async ({
+      page,
+    }) => {
       const start = page.locator('#start');
       const connection = page.locator('#connection');
       const updates = page.locator('#updates li.update');
@@ -573,7 +575,7 @@ test.describe('invalid-params-fallback', () => {
 // From partial-and-duplicate-params.spec.ts
 test.describe('partial-and-duplicate-params', () => {
   test.describe('Query edge cases and error handling', () => {
-    test('Partially valid and repeated query parameters use first valid value', async ({
+    test('@regression Partially valid and repeated query parameters use first valid value', async ({
       page,
     }) => {
       const start = page.locator('#start');
@@ -630,7 +632,7 @@ test.describe('partial-and-duplicate-params', () => {
 // From restart-clears-and-reruns.spec.ts
 test.describe('restart-clears-and-reruns', () => {
   test.describe('Restart behavior', () => {
-    test('Starting again after completion clears the list and reruns the stream', async ({
+    test('@regression Starting again after completion clears the list and reruns the stream', async ({
       page,
     }) => {
       let sseRequestUrls: string[];
@@ -755,7 +757,7 @@ test.describe('restart-clears-and-reruns', () => {
 // From slow-interval-connection-state.spec.ts
 test.describe('slow-interval-connection-state', () => {
   test.describe('Default and valid-parameter runs', () => {
-    test('Slow interval exposes the intermediate connected state', async ({ page }) => {
+    test('@regression Slow interval exposes the intermediate connected state', async ({ page }) => {
       let sseRequestPromise: Promise<import('@playwright/test').Request>;
       let start: import('@playwright/test').Locator;
       let connection: import('@playwright/test').Locator;
@@ -857,7 +859,7 @@ test.describe('slow-interval-connection-state', () => {
 // From valid-query-params.spec.ts
 test.describe('valid-query-params', () => {
   test.describe('Default and valid-parameter runs', () => {
-    test('Valid count and interval query parameters are forwarded and respected', async ({
+    test('@regression Valid count and interval query parameters are forwarded and respected', async ({
       page,
     }) => {
       let sseRequestPromise: Promise<import('@playwright/test').Request>;

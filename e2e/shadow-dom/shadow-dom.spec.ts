@@ -6,7 +6,7 @@ import { expect, test } from '../../fixtures/baseTest';
 // From complex-nested-html.spec.ts
 test.describe('complex-nested-html', () => {
   test.describe('Shadow DOM Component', () => {
-    test('Complex Nested HTML', async ({ page }) => {
+    test('@regression Complex Nested HTML', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/shadowdom.', async () => {
         await page.goto('/shadowdom');
       });
@@ -34,7 +34,7 @@ test.describe('complex-nested-html', () => {
 // From css-encapsulation-inward.spec.ts
 test.describe('css-encapsulation-inward', () => {
   test.describe('Shadow DOM Component', () => {
-    test('CSS Encapsulation (Inward)', async ({ page }) => {
+    test('@regression CSS Encapsulation (Inward)', async ({ page }) => {
       let paragraph: import('@playwright/test').Locator;
 
       await test.step('Navigate to https://the-internet.herokuapp.com/shadowdom.', async () => {
@@ -56,7 +56,7 @@ test.describe('css-encapsulation-inward', () => {
 // From css-leakage-inward.spec.ts
 test.describe('css-leakage-inward', () => {
   test.describe('Shadow DOM Component', () => {
-    test('CSS Leakage (Inward)', async ({ page }) => {
+    test('@regression CSS Leakage (Inward)', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/shadowdom.', async () => {
         await page.goto('/shadowdom');
       });
@@ -86,7 +86,7 @@ test.describe('css-leakage-inward', () => {
 // From css-leakage-outward.spec.ts
 test.describe('css-leakage-outward', () => {
   test.describe('Shadow DOM Component', () => {
-    test('CSS Leakage (Outward)', async ({ page }) => {
+    test('@regression CSS Leakage (Outward)', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/shadowdom.', async () => {
         await page.goto('/shadowdom');
       });
@@ -110,7 +110,7 @@ test.describe('css-leakage-outward', () => {
 // From default-slot-content.spec.ts
 test.describe('default-slot-content', () => {
   test.describe('Shadow DOM Component', () => {
-    test('Default Slot Content', async ({ page }) => {
+    test('@regression Default Slot Content', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/shadowdom.', async () => {
         await page.goto('/shadowdom');
       });
@@ -132,7 +132,7 @@ test.describe('default-slot-content', () => {
 // From empty-slot-content.spec.ts
 test.describe('empty-slot-content', () => {
   test.describe('Shadow DOM Component', () => {
-    test('Empty Slot Content', async ({ page }) => {
+    test('@regression Empty Slot Content', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/shadowdom.', async () => {
         await page.goto('/shadowdom');
       });
@@ -161,7 +161,7 @@ test.describe('empty-slot-content', () => {
 // From heading-verification.spec.ts
 test.describe('heading-verification', () => {
   test.describe('Shadow DOM Component', () => {
-    test('Heading Verification', async ({ page }) => {
+    test('@regression Heading Verification', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/shadowdom.', async () => {
         await page.goto('/shadowdom');
       });
@@ -176,7 +176,7 @@ test.describe('heading-verification', () => {
 // From large-content-volume.spec.ts
 test.describe('large-content-volume', () => {
   test.describe('Shadow DOM Component', () => {
-    test('Large Content Volume', async ({ page }) => {
+    test('@regression Large Content Volume', async ({ page }) => {
       let largeText: string;
 
       await test.step('Navigate to https://the-internet.herokuapp.com/shadowdom.', async () => {
@@ -210,7 +210,7 @@ test.describe('large-content-volume', () => {
 // From malformed-html.spec.ts
 test.describe('malformed-html', () => {
   test.describe('Shadow DOM Component', () => {
-    test('Malformed HTML', async ({ page }) => {
+    test('@regression Malformed HTML', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/shadowdom.', async () => {
         await page.goto('/shadowdom');
       });
@@ -235,7 +235,7 @@ test.describe('malformed-html', () => {
 // From shadow-root-existence.spec.ts
 test.describe('shadow-root-existence', () => {
   test.describe('Shadow DOM Component', () => {
-    test('Shadow Root Existence', async ({ page }) => {
+    test('@regression Shadow Root Existence', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/shadowdom.', async () => {
         await page.goto('/shadowdom');
       });
@@ -255,7 +255,7 @@ test.describe('shadow-root-existence', () => {
 // From shadow-root-mode.spec.ts
 test.describe('shadow-root-mode', () => {
   test.describe('Shadow DOM Component', () => {
-    test('Shadow Root Mode', async ({ page }) => {
+    test('@regression Shadow Root Mode', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/shadowdom.', async () => {
         await page.goto('/shadowdom');
       });
@@ -276,7 +276,7 @@ test.describe('shadow-root-mode', () => {
 // From text-injection-list.spec.ts
 test.describe('text-injection-list', () => {
   test.describe('Shadow DOM Component', () => {
-    test('Text Injection (List)', async ({ page }) => {
+    test('@regression Text Injection (List)', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/shadowdom.', async () => {
         await page.goto('/shadowdom');
       });
@@ -295,7 +295,7 @@ test.describe('text-injection-list', () => {
 // From text-injection-span.spec.ts
 test.describe('text-injection-span', () => {
   test.describe('Shadow DOM Component', () => {
-    test('Text Injection (Span)', async ({ page }) => {
+    test('@regression Text Injection (Span)', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/shadowdom.', async () => {
         await page.goto('/shadowdom');
       });

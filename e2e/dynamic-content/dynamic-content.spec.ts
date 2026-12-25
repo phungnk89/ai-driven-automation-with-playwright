@@ -6,7 +6,7 @@ import { expect, test } from '../../fixtures/baseTest';
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Dynamic content behavior', () => {
-    test('Initial page structure and three content rows', async ({ page }) => {
+    test('@regression Initial page structure and three content rows', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/dynamic_content.', async () => {
         await page.goto('/dynamic_content');
 
@@ -79,7 +79,7 @@ test.describe('initial-state', () => {
 // From page-links.spec.ts
 test.describe('page-links', () => {
   test.describe('Dynamic content behavior', () => {
-    test('Header, skip link and footer navigation', async ({ page }) => {
+    test('@regression Header, skip link and footer navigation', async ({ page }) => {
       let homeLink: import('@playwright/test').Locator;
 
       await test.step('Navigate to /dynamic_content and inspect page links.', async () => {
@@ -130,7 +130,7 @@ test.describe('page-links', () => {
 // From reload-refreshes.spec.ts
 test.describe('reload-refreshes', () => {
   test.describe('Dynamic content behavior', () => {
-    test('Plain reload refreshes images and text', async ({ page }) => {
+    test('@regression Plain reload refreshes images and text', async ({ page }) => {
       const rows = page.locator('.example #content .row');
       const readRows = async () => {
         await expect(rows).toHaveCount(3);
@@ -211,7 +211,7 @@ test.describe('reload-refreshes', () => {
 // From repeated-reloads.spec.ts
 test.describe('repeated-reloads', () => {
   test.describe('Dynamic content behavior', () => {
-    test('Repeated reloads keep structure and images stable', async ({ page }) => {
+    test('@regression Repeated reloads keep structure and images stable', async ({ page }) => {
       const heading = page.getByRole('heading', {
         name: 'Dynamic Content',
         level: 3,
@@ -262,7 +262,7 @@ test.describe('repeated-reloads', () => {
 // From static-extra-params.spec.ts
 test.describe('static-extra-params', () => {
   test.describe('Dynamic content behavior', () => {
-    test('Extra query parameters are tolerated in static mode', async ({ page }) => {
+    test('@regression Extra query parameters are tolerated in static mode', async ({ page }) => {
       const rows = page.locator('.example #content .row');
       const readRow = async (index: number) => ({
         src: await rows.nth(index).locator('img').getAttribute('src'),
@@ -315,7 +315,7 @@ test.describe('static-extra-params', () => {
 // From static-link-navigation.spec.ts
 test.describe('static-link-navigation', () => {
   test.describe('Dynamic content behavior', () => {
-    test("'click here' link opens static mode", async ({ page }) => {
+    test("@regression 'click here' link opens static mode", async ({ page }) => {
       const rows = page.locator('.example #content .row');
       const readRow = async (index: number) => ({
         src: await rows.nth(index).locator('img').getAttribute('src'),
@@ -378,7 +378,9 @@ test.describe('static-link-navigation', () => {
 // From static-mode-rows.spec.ts
 test.describe('static-mode-rows', () => {
   test.describe('Dynamic content behavior', () => {
-    test('Static mode freezes rows 1 and 2 while row 3 remains dynamic', async ({ page }) => {
+    test('@regression Static mode freezes rows 1 and 2 while row 3 remains dynamic', async ({
+      page,
+    }) => {
       const rows = page.locator('.example #content .row');
       const readRows = async () => {
         await expect(rows).toHaveCount(3);
@@ -459,7 +461,7 @@ test.describe('static-mode-rows', () => {
 // From static-param-edge-cases.spec.ts
 test.describe('static-param-edge-cases', () => {
   test.describe('Dynamic content behavior', () => {
-    test('Case-sensitive, empty and repeated parameters fall back to dynamic mode', async ({
+    test('@regression Case-sensitive, empty and repeated parameters fall back to dynamic mode', async ({
       page,
     }) => {
       const rows = page.locator('.example #content .row');

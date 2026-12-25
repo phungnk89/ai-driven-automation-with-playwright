@@ -7,7 +7,7 @@ import { fullUrl } from '../../data/urls';
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('JavaScript error page behavior', () => {
-    test('Initial page render despite the onload error', async ({ page }) => {
+    test('@regression Initial page render despite the onload error', async ({ page }) => {
       await page.setViewportSize({ width: 1280, height: 720 });
       const errors: Error[] = [];
       page.on('pageerror', (error) => errors.push(error));
@@ -73,7 +73,7 @@ test.describe('initial-state', () => {
 // From manual-loaderror.spec.ts
 test.describe('manual-loaderror', () => {
   test.describe('JavaScript error page behavior', () => {
-    test('Manually calling loadError() throws the same TypeError', async ({ page }) => {
+    test('@regression Manually calling loadError() throws the same TypeError', async ({ page }) => {
       let errors: Error[];
 
       await test.step('Navigate to /javascript_error with a `pageerror` listener and wait for the initial pageerror (count 1).', async () => {
@@ -122,7 +122,7 @@ test.describe('manual-loaderror', () => {
 // From navigation-from-home.spec.ts
 test.describe('navigation-from-home', () => {
   test.describe('JavaScript error page behavior', () => {
-    test('Navigating from the home page still triggers the error and renders the page', async ({
+    test('@regression Navigating from the home page still triggers the error and renders the page', async ({
       page,
     }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/ (home page) on a fresh page, before attaching the JavaScript-error tr...', async () => {
@@ -177,7 +177,7 @@ test.describe('navigation-from-home', () => {
 // From page-remains-functional.spec.ts
 test.describe('page-remains-functional', () => {
   test.describe('JavaScript error page behavior', () => {
-    test('Page remains functional after the uncaught error', async ({ page }) => {
+    test('@regression Page remains functional after the uncaught error', async ({ page }) => {
       const errors: Error[] = [];
       page.on('pageerror', (error) => errors.push(error));
 
@@ -227,7 +227,9 @@ test.describe('page-remains-functional', () => {
 // From pageerror-details.spec.ts
 test.describe('pageerror-details', () => {
   test.describe('JavaScript error page behavior', () => {
-    test('Uncaught TypeError is raised on load with the expected details', async ({ page }) => {
+    test('@regression Uncaught TypeError is raised on load with the expected details', async ({
+      page,
+    }) => {
       let errors: Error[];
       let consoleErrors: string[];
 
@@ -281,7 +283,9 @@ test.describe('pageerror-details', () => {
 // From reload-repeats-error.spec.ts
 test.describe('reload-repeats-error', () => {
   test.describe('JavaScript error page behavior', () => {
-    test('Reload raises the error again and still renders the paragraph', async ({ page }) => {
+    test('@regression Reload raises the error again and still renders the paragraph', async ({
+      page,
+    }) => {
       let errors: Error[];
 
       await test.step('Attach a `pageerror` listener to a fresh page and navigate to /javascript_error.', async () => {
@@ -328,7 +332,7 @@ test.describe('reload-repeats-error', () => {
 // From response-and-structure.spec.ts
 test.describe('response-and-structure', () => {
   test.describe('JavaScript error page behavior', () => {
-    test('HTTP response and minimal document structure', async ({ page }) => {
+    test('@regression HTTP response and minimal document structure', async ({ page }) => {
       let body: string;
 
       await test.step('Navigate to /javascript_error, capturing the main response and network responses/requests.', async () => {

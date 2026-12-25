@@ -21,11 +21,15 @@ export default defineConfig({
   /* Use a few workers on CI (sharding handles the rest). */
   workers: isCI ? 4 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters
-   * CI emits blob reports so the shards can be merged into one HTML report. */
+   * CI emits blob reports so shards/smoke runs can be merged into one HTML report,
+   * plus JUnit/JSON artifacts, flaky-report input, and GitHub annotations. */
   reporter: isCI
     ? [
         ['blob', { outputDir: 'blob-report' }],
         ['list', { printSteps: true }],
+        ['github'],
+        ['junit', { outputFile: 'test-results/junit.xml' }],
+        ['json', { outputFile: 'test-results/results.json' }],
       ]
     : [
         ['list', { printSteps: true }],

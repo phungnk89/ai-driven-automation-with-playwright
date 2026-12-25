@@ -6,7 +6,7 @@ import { expect, test } from '../../fixtures/baseTest';
 // From click-already-selected-color.spec.ts
 test.describe('click-already-selected-color', () => {
   test.describe('Initial state and pointer selection', () => {
-    test('Clicking an already-selected color leaves it selected', async ({ page }) => {
+    test('@regression Clicking an already-selected color leaves it selected', async ({ page }) => {
       let result: import('@playwright/test').Locator;
       let form: import('@playwright/test').Locator;
 
@@ -51,7 +51,9 @@ test.describe('click-already-selected-color', () => {
 // From combined-selection-and-reload.spec.ts
 test.describe('combined-selection-and-reload', () => {
   test.describe('Combined state, keyboard navigation and reset', () => {
-    test('Selections in both groups combine and reload restores defaults', async ({ page }) => {
+    test('@regression Selections in both groups combine and reload restores defaults', async ({
+      page,
+    }) => {
       let result: import('@playwright/test').Locator;
       let form: import('@playwright/test').Locator;
       let green: import('@playwright/test').Locator;
@@ -119,7 +121,7 @@ test.describe('combined-selection-and-reload', () => {
 // From disabled-hockey.spec.ts
 test.describe('disabled-hockey', () => {
   test.describe('Initial state and pointer selection', () => {
-    test('Disabled Hockey cannot be selected and clicking its text does nothing', async ({
+    test('@regression Disabled Hockey cannot be selected and clicking its text does nothing', async ({
       page,
     }) => {
       let result: import('@playwright/test').Locator;
@@ -196,7 +198,7 @@ test.describe('disabled-hockey', () => {
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Initial state and pointer selection', () => {
-    test('Initial state, groups, labels and disabled option', async ({ page }) => {
+    test('@regression Initial state, groups, labels and disabled option', async ({ page }) => {
       let form: import('@playwright/test').Locator;
 
       await test.step('Navigate to https://the-internet.herokuapp.com/radio_buttons.', async () => {
@@ -318,7 +320,7 @@ test.describe('initial-state', () => {
 // From keyboard-color-arrows.spec.ts
 test.describe('keyboard-color-arrows', () => {
   test.describe('Combined state, keyboard navigation and reset', () => {
-    test('Arrow keys cycle and wrap within the color group while updating the result', async ({
+    test('@regression Arrow keys cycle and wrap within the color group while updating the result', async ({
       page,
     }) => {
       let result: import('@playwright/test').Locator;
@@ -390,7 +392,9 @@ test.describe('keyboard-color-arrows', () => {
 // From keyboard-space-and-enter.spec.ts
 test.describe('keyboard-space-and-enter', () => {
   test.describe('Combined state, keyboard navigation and reset', () => {
-    test('Space selects a focused unchecked radio; Enter does not submit', async ({ page }) => {
+    test('@regression Space selects a focused unchecked radio; Enter does not submit', async ({
+      page,
+    }) => {
       let result: import('@playwright/test').Locator;
 
       await test.step('Navigate to /radio_buttons and programmatically focus the unchecked #red radio.', async () => {
@@ -442,7 +446,7 @@ test.describe('keyboard-space-and-enter', () => {
 // From keyboard-sport-and-tab-order.spec.ts
 test.describe('keyboard-sport-and-tab-order', () => {
   test.describe('Combined state, keyboard navigation and reset', () => {
-    test('Keyboard sport navigation skips disabled Hockey; Tab moves between groups at the checked color', async ({
+    test('@regression Keyboard sport navigation skips disabled Hockey; Tab moves between groups at the checked color', async ({
       page,
     }) => {
       let result: import('@playwright/test').Locator;
@@ -533,7 +537,7 @@ test.describe('keyboard-sport-and-tab-order', () => {
 // From select-color-input.spec.ts
 test.describe('select-color-input', () => {
   test.describe('Initial state and pointer selection', () => {
-    test('Selecting a color by clicking its input updates the result and exclusivity', async ({
+    test('@regression Selecting a color by clicking its input updates the result and exclusivity', async ({
       page,
     }) => {
       let result: import('@playwright/test').Locator;
@@ -593,7 +597,7 @@ test.describe('select-color-input', () => {
 // From select-color-label.spec.ts
 test.describe('select-color-label', () => {
   test.describe('Initial state and pointer selection', () => {
-    test('Selecting a color through its associated label', async ({ page }) => {
+    test('@regression Selecting a color through its associated label', async ({ page }) => {
       let result: import('@playwright/test').Locator;
 
       await test.step('Navigate to /radio_buttons.', async () => {
@@ -633,7 +637,7 @@ test.describe('select-color-label', () => {
 // From select-sport-input-vs-text.spec.ts
 test.describe('select-sport-input-vs-text', () => {
   test.describe('Initial state and pointer selection', () => {
-    test('Sport selection requires the radio input; adjacent text is not a label', async ({
+    test('@regression Sport selection requires the radio input; adjacent text is not a label', async ({
       page,
     }) => {
       let result: import('@playwright/test').Locator;

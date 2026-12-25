@@ -6,7 +6,7 @@ import { expect, test } from '../../fixtures/baseTest';
 // From backspace-and-ignored-keys.spec.ts
 test.describe('backspace-and-ignored-keys', () => {
   test.describe('Keyboard Text Entry on the Canvas', () => {
-    test('Backspace edits the typed buffer and non-character keys are ignored', async ({
+    test('@regression Backspace edits the typed buffer and non-character keys are ignored', async ({
       page,
     }) => {
       let log: import('@playwright/test').Locator;
@@ -59,7 +59,7 @@ test.describe('backspace-and-ignored-keys', () => {
 // From canvas-dimensions-and-cursor.spec.ts
 test.describe('canvas-dimensions-and-cursor', () => {
   test.describe('Initial State and Keyboard Focus', () => {
-    test('Canvas dimensions, attributes, and initial drawing', async ({ page }) => {
+    test('@regression Canvas dimensions, attributes, and initial drawing', async ({ page }) => {
       let canvas: import('@playwright/test').Locator;
 
       await test.step('Navigate to https://the-internet.herokuapp.com/canvas and inspect canvas#canvas.', async () => {
@@ -126,7 +126,7 @@ test.describe('canvas-dimensions-and-cursor', () => {
 // From click-coordinate-offset.spec.ts
 test.describe('click-coordinate-offset', () => {
   test.describe('Click Drawing Behavior', () => {
-    test('Clicked coordinates include the 1px border offset at the padding-box corners', async ({
+    test('@regression Clicked coordinates include the 1px border offset at the padding-box corners', async ({
       page,
     }) => {
       let canvas: import('@playwright/test').Locator;
@@ -168,7 +168,9 @@ test.describe('click-coordinate-offset', () => {
 // From click-draws-dot.spec.ts
 test.describe('click-draws-dot', () => {
   test.describe('Click Drawing Behavior', () => {
-    test('Clicking inside the canvas draws a red dot and logs coordinates', async ({ page }) => {
+    test('@regression Clicking inside the canvas draws a red dot and logs coordinates', async ({
+      page,
+    }) => {
       let canvas: import('@playwright/test').Locator;
 
       await test.step('Navigate to https://the-internet.herokuapp.com/canvas, record canvas.toDataURL(), and click canvas#canvas at its cent...', async () => {
@@ -214,7 +216,9 @@ test.describe('click-draws-dot', () => {
 // From enter-submits-text.spec.ts
 test.describe('enter-submits-text', () => {
   test.describe('Keyboard Text Entry on the Canvas', () => {
-    test('Enter submits typed text and resets the buffer for the next entry', async ({ page }) => {
+    test('@regression Enter submits typed text and resets the buffer for the next entry', async ({
+      page,
+    }) => {
       let log: import('@playwright/test').Locator;
 
       await test.step("Navigate to https://the-internet.herokuapp.com/canvas, click the canvas, record canvas.toDataURL(), press 'H', 'i', t...", async () => {
@@ -263,7 +267,7 @@ test.describe('initial-state', () => {
     'Click inside the canvas to draw a dot. Click it, then type to write text; press Enter to submit it. Everything is drawn on the canvas, so it is not in the DOM.';
 
   test.describe('Initial State and Keyboard Focus', () => {
-    test('Initial page state and instruction text', async ({ page }) => {
+    test('@regression Initial page state and instruction text', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/canvas.', async () => {
         await page.goto('/canvas');
 
@@ -304,7 +308,9 @@ test.describe('initial-state', () => {
 // From keyboard-focus.spec.ts
 test.describe('keyboard-focus', () => {
   test.describe('Initial State and Keyboard Focus', () => {
-    test('Keyboard input is ignored until the canvas is focused by a click', async ({ page }) => {
+    test('@regression Keyboard input is ignored until the canvas is focused by a click', async ({
+      page,
+    }) => {
       let canvas: import('@playwright/test').Locator;
       let initialDataUrl: string;
 
@@ -355,7 +361,9 @@ test.describe('keyboard-focus', () => {
 // From multiple-clicks.spec.ts
 test.describe('multiple-clicks', () => {
   test.describe('Click Drawing Behavior', () => {
-    test('Multiple clicks draw multiple dots and update the log each time', async ({ page }) => {
+    test('@regression Multiple clicks draw multiple dots and update the log each time', async ({
+      page,
+    }) => {
       let canvas: import('@playwright/test').Locator;
 
       await test.step('Navigate to https://the-internet.herokuapp.com/canvas and click the canvas at three different positions: default cent...', async () => {
@@ -408,7 +416,7 @@ test.describe('multiple-clicks', () => {
 // From reload-reset.spec.ts
 test.describe('reload-reset', () => {
   test.describe('Persistence and Reset', () => {
-    test('Reload clears canvas pixels and resets the log to its initial state', async ({
+    test('@regression Reload clears canvas pixels and resets the log to its initial state', async ({
       page,
     }) => {
       let canvas: import('@playwright/test').Locator;
@@ -468,7 +476,7 @@ test.describe('reload-reset', () => {
 // From typing-draws-text.spec.ts
 test.describe('typing-draws-text', () => {
   test.describe('Keyboard Text Entry on the Canvas', () => {
-    test('Typing after a click draws text on the canvas without changing the log', async ({
+    test('@regression Typing after a click draws text on the canvas without changing the log', async ({
       page,
     }) => {
       let canvas: import('@playwright/test').Locator;

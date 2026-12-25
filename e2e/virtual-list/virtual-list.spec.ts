@@ -6,7 +6,9 @@ import { expect, test } from '../../fixtures/baseTest';
 // From bottom-window-clamp.spec.ts
 test.describe('bottom-window-clamp', () => {
   test.describe('Bottom boundary and scrolling methods', () => {
-    test('Scrolling to the bottom renders and clamps the final window', async ({ page }) => {
+    test('@regression Scrolling to the bottom renders and clamps the final window', async ({
+      page,
+    }) => {
       let viewport: import('@playwright/test').Locator;
       let range: import('@playwright/test').Locator;
       let rows: import('@playwright/test').Locator;
@@ -80,7 +82,7 @@ test.describe('bottom-window-clamp', () => {
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Initial render and windowing', () => {
-    test('Initial page state and first rendered window', async ({ page }) => {
+    test('@regression Initial page state and first rendered window', async ({ page }) => {
       let viewport: import('@playwright/test').Locator;
 
       await test.step('Navigate to https://the-internet.herokuapp.com/virtual_list.', async () => {
@@ -184,7 +186,7 @@ test.describe('initial-state', () => {
 // From keyboard-scroll.spec.ts
 test.describe('keyboard-scroll', () => {
   test.describe('Bottom boundary and scrolling methods', () => {
-    test('Keyboard scrolling with PageDown and End', async ({ page }) => {
+    test('@regression Keyboard scrolling with PageDown and End', async ({ page }) => {
       let viewport: import('@playwright/test').Locator;
       let range: import('@playwright/test').Locator;
       let rows: import('@playwright/test').Locator;
@@ -243,7 +245,7 @@ test.describe('keyboard-scroll', () => {
 // From middle-window.spec.ts
 test.describe('middle-window', () => {
   test.describe('Initial render and windowing', () => {
-    test('Scrolling to the middle renders the matching window', async ({ page }) => {
+    test('@regression Scrolling to the middle renders the matching window', async ({ page }) => {
       let viewport: import('@playwright/test').Locator;
       let range: import('@playwright/test').Locator;
       let rows: import('@playwright/test').Locator;
@@ -299,7 +301,9 @@ test.describe('middle-window', () => {
 // From mouse-wheel-scroll.spec.ts
 test.describe('mouse-wheel-scroll', () => {
   test.describe('Bottom boundary and scrolling methods', () => {
-    test('Mouse wheel scrolling over the viewport updates the window', async ({ page }) => {
+    test('@regression Mouse wheel scrolling over the viewport updates the window', async ({
+      page,
+    }) => {
       let viewport: import('@playwright/test').Locator;
       let range: import('@playwright/test').Locator;
       let rows: import('@playwright/test').Locator;
@@ -344,7 +348,7 @@ test.describe('mouse-wheel-scroll', () => {
 // From reload-reset.spec.ts
 test.describe('reload-reset', () => {
   test.describe('Consistency and reset behavior', () => {
-    test('Reload resets scroll position and rendered window', async ({ page }) => {
+    test('@regression Reload resets scroll position and rendered window', async ({ page }) => {
       let viewport: import('@playwright/test').Locator;
       let range: import('@playwright/test').Locator;
       let rows: import('@playwright/test').Locator;
@@ -398,7 +402,7 @@ test.describe('reload-reset', () => {
 // From row-consistency.spec.ts
 test.describe('row-consistency', () => {
   test.describe('Consistency and reset behavior', () => {
-    test('Row accessibility attributes and geometry stay consistent in a middle window', async ({
+    test('@regression Row accessibility attributes and geometry stay consistent in a middle window', async ({
       page,
     }) => {
       let viewport: import('@playwright/test').Locator;
@@ -474,7 +478,9 @@ test.describe('row-consistency', () => {
 // From rows-created-on-demand.spec.ts
 test.describe('rows-created-on-demand', () => {
   test.describe('Bottom boundary and scrolling methods', () => {
-    test('Far-away rows are created on demand and removed when scrolled away', async ({ page }) => {
+    test('@regression Far-away rows are created on demand and removed when scrolled away', async ({
+      page,
+    }) => {
       let viewport: import('@playwright/test').Locator;
       let range: import('@playwright/test').Locator;
       let rows: import('@playwright/test').Locator;
@@ -549,7 +555,9 @@ test.describe('rows-created-on-demand', () => {
 // From top-buffer-windows.spec.ts
 test.describe('top-buffer-windows', () => {
   test.describe('Initial render and windowing', () => {
-    test('Small scroll offsets keep the buffer window anchored at item 1', async ({ page }) => {
+    test('@regression Small scroll offsets keep the buffer window anchored at item 1', async ({
+      page,
+    }) => {
       let viewport: import('@playwright/test').Locator;
       let range: import('@playwright/test').Locator;
       let rows: import('@playwright/test').Locator;
@@ -628,7 +636,7 @@ test.describe('top-buffer-windows', () => {
 // From window-boundary-math.spec.ts
 test.describe('window-boundary-math', () => {
   test.describe('Initial render and windowing', () => {
-    test('Window boundaries at arbitrary scroll offsets follow the 30px row math', async ({
+    test('@regression Window boundaries at arbitrary scroll offsets follow the 30px row math', async ({
       page,
     }) => {
       let viewport: import('@playwright/test').Locator;

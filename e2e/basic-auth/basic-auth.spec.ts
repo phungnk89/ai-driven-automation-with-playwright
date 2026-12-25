@@ -12,7 +12,7 @@ test.describe('authenticated-success', () => {
   test.describe('Authenticated Access and Page Content', () => {
     test.use({ httpCredentials: httpAuth });
 
-    test('Valid Basic credentials open the success page', async ({ page }) => {
+    test('@regression Valid Basic credentials open the success page', async ({ page }) => {
       await test.step('Navigate to /basic_auth with valid credentials and capture the response', async () => {
         const response = await page.goto('/basic_auth');
         expect(response).not.toBeNull();
@@ -42,7 +42,9 @@ test.describe('authorization-header-variants', () => {
   const CONGRATULATIONS = 'Congratulations! You must have the proper credentials.';
 
   test.describe('Unauthenticated Access and Challenge Handling', () => {
-    test('Non-Basic and malformed Authorization headers are rejected', async ({ request }) => {
+    test('@regression Non-Basic and malformed Authorization headers are rejected', async ({
+      request,
+    }) => {
       await test.step('Using a Playwright API request context, send a GET request to https://the-internet.herokuapp.com/basic_auth with head...', async () => {
         const bearerResponse = await request.get('/basic_auth', {
           headers: { Authorization: 'Bearer YWRtaW46YWRtaW4=' },
@@ -95,7 +97,7 @@ test.describe('authorization-header-variants', () => {
 // From challenge-header.spec.ts
 test.describe('challenge-header', () => {
   test.describe('Unauthenticated Access and Challenge Handling', () => {
-    test('Unauthenticated request receives a Basic authentication challenge', async ({
+    test('@regression Unauthenticated request receives a Basic authentication challenge', async ({
       request,
     }) => {
       await test.step('Using a Playwright API request context with no credentials, send a GET request to https://the-internet.herokuapp.com/...', async () => {
@@ -133,7 +135,7 @@ test.describe('credential-caching-and-isolation', () => {
   const CONGRATULATIONS = 'Congratulations! You must have the proper credentials.';
 
   test.describe('Credential Lifecycle, Caching, and Context Isolation', () => {
-    test('Successful credentials are cached per origin and isolated per context', async ({
+    test('@regression Successful credentials are cached per origin and isolated per context', async ({
       openPage,
     }) => {
       let context: import('@playwright/test').BrowserContext;
@@ -202,7 +204,7 @@ test.describe('credentials-after-failure', () => {
   const CONGRATULATIONS = 'Congratulations! You must have the proper credentials.';
 
   test.describe('Credential Lifecycle, Caching, and Context Isolation', () => {
-    test('Supplying or correcting credentials after a failed attempt unlocks the page', async ({
+    test('@regression Supplying or correcting credentials after a failed attempt unlocks the page', async ({
       openPage,
     }) => {
       let context: import('@playwright/test').BrowserContext;
@@ -273,7 +275,9 @@ test.describe('invalid-credentials', () => {
   const CONGRATULATIONS = 'Congratulations! You must have the proper credentials.';
 
   test.describe('Unauthenticated Access and Challenge Handling', () => {
-    test('Wrong, empty, and case-mismatched credentials are rejected', async ({ openPage }) => {
+    test('@regression Wrong, empty, and case-mismatched credentials are rejected', async ({
+      openPage,
+    }) => {
       await test.step("In a fresh browser context with httpCredentials username 'admin' and password 'wrong', navigate to https://the-intern...", async () => {
         const { page: wrongPage } = await openPage({ httpCredentials: httpAuthWrong });
         const wrongResponse = await wrongPage.goto('/basic_auth');
@@ -338,7 +342,7 @@ test.describe('reload-and-navigation', () => {
   test.describe('Authenticated Access and Page Content', () => {
     test.use({ httpCredentials: httpAuth });
 
-    test('Reload and navigation preserve authenticated access', async ({ page }) => {
+    test('@regression Reload and navigation preserve authenticated access', async ({ page }) => {
       await test.step('In a fresh browser context with valid httpCredentials (admin/admin), navigate to https://the-internet.herokuapp.com/b...', async () => {
         const initialResponse = await page.goto('/basic_auth');
         expect(initialResponse).not.toBeNull();
@@ -417,7 +421,7 @@ test.describe('success-page-content', () => {
   test.describe('Authenticated Access and Page Content', () => {
     test.use({ httpCredentials: httpAuth });
 
-    test('Success page content and links', async ({ page }) => {
+    test('@regression Success page content and links', async ({ page }) => {
       await test.step('In a fresh browser context with valid httpCredentials (admin/admin), navigate to https://the-internet.herokuapp.com/b...', async () => {
         const response = await page.goto('/basic_auth');
 
@@ -474,7 +478,7 @@ test.describe('unauthenticated-401', () => {
   const CONGRATULATIONS = 'Congratulations! You must have the proper credentials.';
 
   test.describe('Unauthenticated Access and Challenge Handling', () => {
-    test('Direct navigation without credentials returns 401 and shows no protected content', async ({
+    test('@regression Direct navigation without credentials returns 401 and shows no protected content', async ({
       openPage,
     }) => {
       let page: import('@playwright/test').Page;
@@ -520,7 +524,7 @@ test.describe('url-variants', () => {
   const CONGRATULATIONS = 'Congratulations! You must have the proper credentials.';
 
   test.describe('Authenticated Access and Page Content', () => {
-    test('Path variants and URL-embedded credentials render the protected page', async ({
+    test('@regression Path variants and URL-embedded credentials render the protected page', async ({
       openPage,
     }) => {
       let page: import('@playwright/test').Page;

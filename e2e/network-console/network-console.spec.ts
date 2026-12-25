@@ -7,7 +7,7 @@ import { fullUrl } from '../../data/urls';
 // From csp-violation.spec.ts
 test.describe('csp-violation', () => {
   test.describe('Console messages, JavaScript errors, CSP and reset', () => {
-    test('CSP violation appends the image and logs the violation', async ({ page }) => {
+    test('@regression CSP violation appends the image and logs the violation', async ({ page }) => {
       let consoleMessages: { type: string; text: string }[];
       let pageErrors: Error[];
 
@@ -68,7 +68,9 @@ test.describe('csp-violation', () => {
 // From event-log-order.spec.ts
 test.describe('event-log-order', () => {
   test.describe('Network events and event log', () => {
-    test('Different buttons accumulate event log entries in click order', async ({ page }) => {
+    test('@regression Different buttons accumulate event log entries in click order', async ({
+      page,
+    }) => {
       let items: import('@playwright/test').Locator;
 
       await test.step('Navigate to /network_console.', async () => {
@@ -124,7 +126,9 @@ test.describe('event-log-order', () => {
 // From fetch-error-500.spec.ts
 test.describe('fetch-error-500', () => {
   test.describe('Network events and event log', () => {
-    test('Failing request (HTTP 500) is logged without a page error', async ({ page }) => {
+    test('@regression Failing request (HTTP 500) is logged without a page error', async ({
+      page,
+    }) => {
       let pageErrors: Error[];
       let consoleMessages: { type: string; text: string }[];
 
@@ -192,7 +196,7 @@ test.describe('fetch-error-500', () => {
 // From fetch-json-repeated.spec.ts
 test.describe('fetch-json-repeated', () => {
   test.describe('Network events and event log', () => {
-    test('Repeated fetches append one log entry per click', async ({ page }) => {
+    test('@regression Repeated fetches append one log entry per click', async ({ page }) => {
       let items: import('@playwright/test').Locator;
 
       await test.step('Navigate to /network_console.', async () => {
@@ -239,7 +243,9 @@ test.describe('fetch-json-repeated', () => {
 // From fetch-json.spec.ts
 test.describe('fetch-json', () => {
   test.describe('Network events and event log', () => {
-    test('Fetch JSON sends a request and logs the parsed response', async ({ page }) => {
+    test('@regression Fetch JSON sends a request and logs the parsed response', async ({
+      page,
+    }) => {
       await test.step('Navigate to /network_console.', async () => {
         await page.goto('/network_console');
 
@@ -293,7 +299,7 @@ test.describe('fetch-json', () => {
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Network events and event log', () => {
-    test('Initial page state', async ({ page }) => {
+    test('@regression Initial page state', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/network_console and keep the main response.', async () => {
         const response = await page.goto('/network_console');
 
@@ -369,7 +375,9 @@ test.describe('initial-state', () => {
 // From log-to-console.spec.ts
 test.describe('log-to-console', () => {
   test.describe('Console messages, JavaScript errors, CSP and reset', () => {
-    test('Log to the console emits log, warning and error messages', async ({ page }) => {
+    test('@regression Log to the console emits log, warning and error messages', async ({
+      page,
+    }) => {
       let consoleMessages: { type: string; text: string }[];
       let button: import('@playwright/test').Locator;
 
@@ -419,7 +427,9 @@ test.describe('log-to-console', () => {
 // From reload-clears-log.spec.ts
 test.describe('reload-clears-log', () => {
   test.describe('Console messages, JavaScript errors, CSP and reset', () => {
-    test('Reloading clears the event log and restores the initial page', async ({ page }) => {
+    test('@regression Reloading clears the event log and restores the initial page', async ({
+      page,
+    }) => {
       let items: import('@playwright/test').Locator;
 
       await test.step('Navigate to /network_console, wait for `/network_console/data` while clicking `#fetch-json`, then click `#log-console...', async () => {
@@ -480,7 +490,7 @@ test.describe('reload-clears-log', () => {
 // From throw-error.spec.ts
 test.describe('throw-error', () => {
   test.describe('Console messages, JavaScript errors, CSP and reset', () => {
-    test('Throwing a JavaScript error raises pageerror and logs an uncaught error', async ({
+    test('@regression Throwing a JavaScript error raises pageerror and logs an uncaught error', async ({
       page,
     }) => {
       let pageErrors: Error[];

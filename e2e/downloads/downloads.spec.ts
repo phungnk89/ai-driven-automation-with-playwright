@@ -8,7 +8,7 @@ import path from 'node:path';
 // From download-1mb-file.spec.ts
 test.describe('download-1mb-file', () => {
   test.describe('File Downloader', () => {
-    test('Download a 1 MB binary file (size boundary)', async ({
+    test('@regression Download a 1 MB binary file (size boundary)', async ({
       page,
       tempDownloadDir: downloadDir,
     }) => {
@@ -57,7 +57,7 @@ test.describe('download-1mb-file', () => {
 // From download-audio-file.spec.ts
 test.describe('download-audio-file', () => {
   test.describe('File Downloader', () => {
-    test('Download an audio file', async ({ page, tempDownloadDir: downloadDir }) => {
+    test('@regression Download an audio file', async ({ page, tempDownloadDir: downloadDir }) => {
       // Self-contained setup: the shared /download list only shows recently uploaded files,
       // so upload the audio file first via /upload.
       await page.goto('/upload');
@@ -103,7 +103,7 @@ test.describe('download-audio-file', () => {
 // From download-hostile-html.spec.ts
 test.describe('download-hostile-html', () => {
   test.describe('File Downloader', () => {
-    test('Hostile HTML file is downloaded, not rendered', async ({ page }) => {
+    test('@regression Hostile HTML file is downloaded, not rendered', async ({ page }) => {
       // Self-contained setup: the shared /download list only shows recently uploaded files,
       // so upload an HTML file containing active markup first via /upload.
       await page.goto('/upload');
@@ -149,7 +149,7 @@ test.describe('download-hostile-html', () => {
 // From download-image-file.spec.ts
 test.describe('download-image-file', () => {
   test.describe('File Downloader', () => {
-    test('Download an image file', async ({ page, tempDownloadDir: downloadDir }) => {
+    test('@regression Download an image file', async ({ page, tempDownloadDir: downloadDir }) => {
       // Self-contained setup: the shared /download list only shows recently uploaded files,
       // so upload a small PNG first via /upload.
       const onePixelPng = Buffer.from(
@@ -199,7 +199,7 @@ test.describe('download-image-file', () => {
 // From download-initial-state.spec.ts
 test.describe('download-initial-state', () => {
   test.describe('File Downloader', () => {
-    test('Initial page state', async ({ page }) => {
+    test('@regression Initial page state', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/download and verify the page heading "File Downloader" is visible.', async () => {
         await page.goto('/download');
         await expect(page.getByRole('heading', { name: 'File Downloader' })).toBeVisible();
@@ -225,7 +225,7 @@ test.describe('download-json-file', () => {
   const SAMPLE_JSON = JSON.stringify({ name: 'sample', ok: true, items: [1, 2, 3] });
 
   test.describe('File Downloader', () => {
-    test('Download a structured data file (JSON)', async ({
+    test('@regression Download a structured data file (JSON)', async ({
       page,
       tempDownloadDir: downloadDir,
     }) => {
@@ -276,7 +276,7 @@ test.describe('download-json-file', () => {
 // From download-links-well-formed.spec.ts
 test.describe('download-links-well-formed', () => {
   test.describe('File Downloader', () => {
-    test('All file links are well-formed and unique', async ({ page }) => {
+    test('@regression All file links are well-formed and unique', async ({ page }) => {
       let hrefs: { href: string; text: string }[];
 
       await test.step('Navigate to https://the-internet.herokuapp.com/download and verify the "File Downloader" heading is visible.', async () => {
@@ -315,7 +315,7 @@ test.describe('download-long-filename', () => {
     'dummy_test_file_genl_PMOLGeneralNelson_TestFile_new_txt_45031009_GENNEL04_20250617015141173_39873245_20250617015423052.xml';
 
   test.describe('File Downloader', () => {
-    test('Download a file with a very long file name (name boundary)', async ({
+    test('@regression Download a file with a very long file name (name boundary)', async ({
       page,
       tempDownloadDir: downloadDir,
     }) => {
@@ -364,7 +364,10 @@ test.describe('download-long-filename', () => {
 // From download-missing-file-404.spec.ts
 test.describe('download-missing-file-404', () => {
   test.describe('File Downloader', () => {
-    test('Nonexistent download URL returns 404 (negative)', async ({ page, request }) => {
+    test('@regression Nonexistent download URL returns 404 (negative)', async ({
+      page,
+      request,
+    }) => {
       const url = '/download/this-file-does-not-exist.txt';
 
       await test.step('Request the nonexistent download URL via the API and verify the response status is 404.', async () => {
@@ -390,7 +393,7 @@ test.describe('download-multiple-files', () => {
   ];
 
   test.describe('File Downloader', () => {
-    test('Multiple sequential downloads of different files', async ({ page }) => {
+    test('@regression Multiple sequential downloads of different files', async ({ page }) => {
       // Self-contained setup: the shared /download list only shows recently uploaded files,
       // so upload the three files first via /upload.
       for (const file of FILES) {
@@ -464,7 +467,7 @@ test.describe('download-pdf-file', () => {
     '%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n';
 
   test.describe('File Downloader', () => {
-    test('Download a PDF file', async ({ page, tempDownloadDir: downloadDir }) => {
+    test('@regression Download a PDF file', async ({ page, tempDownloadDir: downloadDir }) => {
       // Self-contained setup: the shared /download list only shows recently uploaded files,
       // so upload a PDF first via /upload.
       await page.goto('/upload');
@@ -516,7 +519,7 @@ test.describe('download-pdf-file', () => {
 // From download-reload-list.spec.ts
 test.describe('download-reload-list', () => {
   test.describe('File Downloader', () => {
-    test('Reload preserves the file list', async ({ page }) => {
+    test('@regression Reload preserves the file list', async ({ page }) => {
       let fileLinks: import('@playwright/test').Locator;
       let countBefore: number;
       let labelsBefore: string[];
@@ -550,7 +553,7 @@ test.describe('download-repeat-same-file', () => {
   const HELLO_TXT = 'Hello from the File Downloader test.\n';
 
   test.describe('File Downloader', () => {
-    test('Repeated downloads of the same file are consistent', async ({
+    test('@regression Repeated downloads of the same file are consistent', async ({
       page,
       tempDownloadDir: downloadDir,
     }) => {
@@ -613,7 +616,10 @@ test.describe('download-text-file', () => {
   const HELLO_TXT = 'Hello from the File Downloader test.\n';
 
   test.describe('File Downloader', () => {
-    test('Download a plain text file', async ({ page, tempDownloadDir: downloadDir }) => {
+    test('@regression Download a plain text file', async ({
+      page,
+      tempDownloadDir: downloadDir,
+    }) => {
       // Self-contained setup: the shared /download list only shows recently uploaded files,
       // so upload hello.txt first via /upload.
       await page.goto('/upload');

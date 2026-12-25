@@ -6,7 +6,7 @@ import { expect, test } from '../../fixtures/baseTest';
 // From bold-italic-align-undo-redo.spec.ts
 test.describe('bold-italic-align-undo-redo', () => {
   test.describe('Editing and formatting', () => {
-    test('Bold, italic, and center alignment with undo and redo', async ({ page }) => {
+    test('@regression Bold, italic, and center alignment with undo and redo', async ({ page }) => {
       const body = page.frameLocator('iframe.tox-edit-area__iframe').locator('body#tinymce');
       const toolbar = page.locator('.tox-toolbar__primary');
       const bold = toolbar.locator('button[aria-label="Bold"]');
@@ -96,7 +96,9 @@ test.describe('bold-italic-align-undo-redo', () => {
 // From clear-hr-new-document.spec.ts
 test.describe('clear-hr-new-document', () => {
   test.describe('Editing and formatting', () => {
-    test('Clear content, insert a horizontal line, and start a new document', async ({ page }) => {
+    test('@regression Clear content, insert a horizontal line, and start a new document', async ({
+      page,
+    }) => {
       const body = page.frameLocator('iframe.tox-edit-area__iframe').locator('body#tinymce');
       const clickMenuItem = async (menu: string, item: string) => {
         await page.locator('.tox-menubar button', { hasText: menu }).click();
@@ -156,7 +158,7 @@ test.describe('clear-hr-new-document', () => {
 // From heading-block-format.spec.ts
 test.describe('heading-block-format', () => {
   test.describe('Editing and formatting', () => {
-    test('Switch block format to Heading 1 and back to Paragraph', async ({ page }) => {
+    test('@regression Switch block format to Heading 1 and back to Paragraph', async ({ page }) => {
       const body = page.frameLocator('iframe.tox-edit-area__iframe').locator('body#tinymce');
       const formatButton = page.locator('.tox-toolbar__primary button.tox-tbtn--select');
 
@@ -221,7 +223,7 @@ test.describe('heading-block-format', () => {
 // From indent-outdent-paragraphs.spec.ts
 test.describe('indent-outdent-paragraphs', () => {
   test.describe('Editing and formatting', () => {
-    test('Indent and outdent multiple paragraphs', async ({ page }) => {
+    test('@regression Indent and outdent multiple paragraphs', async ({ page }) => {
       const body = page.frameLocator('iframe.tox-edit-area__iframe').locator('body#tinymce');
       const toolbar = page.locator('.tox-toolbar__primary');
       const increaseIndent = toolbar.locator('button[aria-label="Increase indent"]');
@@ -268,7 +270,7 @@ test.describe('indent-outdent-paragraphs', () => {
 // From initial-editor-state.spec.ts
 test.describe('initial-editor-state', () => {
   test.describe('Initialization and editor structure', () => {
-    test('Initial editor state and hidden textarea', async ({ page }) => {
+    test('@regression Initial editor state and hidden textarea', async ({ page }) => {
       let body: import('@playwright/test').Locator;
 
       await test.step('Navigate to https://the-internet.herokuapp.com/tinymce and wait for `.tox-tinymce` to be visible.', async () => {
@@ -366,7 +368,9 @@ test.describe('initial-editor-state', () => {
 // From keyboard-shortcuts.spec.ts
 test.describe('keyboard-shortcuts', () => {
   test.describe('Editing and formatting', () => {
-    test('Keyboard shortcuts toggle bold and control undo and redo', async ({ page }) => {
+    test('@regression Keyboard shortcuts toggle bold and control undo and redo', async ({
+      page,
+    }) => {
       const body = page.frameLocator('iframe.tox-edit-area__iframe').locator('body#tinymce');
       const bold = page.locator('.tox-toolbar__primary button[aria-label="Bold"]');
 
@@ -447,7 +451,7 @@ test.describe('keyboard-shortcuts', () => {
 // From reload-discards-edits.spec.ts
 test.describe('reload-discards-edits', () => {
   test.describe('Persistence and boundaries', () => {
-    test('Reload discards edits and resets the editor', async ({ page }) => {
+    test('@regression Reload discards edits and resets the editor', async ({ page }) => {
       const body = page.frameLocator('iframe.tox-edit-area__iframe').locator('body#tinymce');
 
       await test.step('Navigate to /tinymce, wait for the editor, click into the iframe body, select all with ControlOrMeta+A and type "Pers...', async () => {
@@ -489,7 +493,7 @@ test.describe('reload-discards-edits', () => {
 // From replace-content.spec.ts
 test.describe('replace-content', () => {
   test.describe('Editing and formatting', () => {
-    test('Replace content by typing and sync the hidden textarea (API guidance)', async ({
+    test('@regression Replace content by typing and sync the hidden textarea (API guidance)', async ({
       page,
     }) => {
       const body = page.frameLocator('iframe.tox-edit-area__iframe').locator('body#tinymce');
@@ -559,7 +563,7 @@ test.describe('replace-content', () => {
 // From toolbar-and-menus.spec.ts
 test.describe('toolbar-and-menus', () => {
   test.describe('Initialization and editor structure', () => {
-    test('Toolbar buttons and menu structure', async ({ page }) => {
+    test('@regression Toolbar buttons and menu structure', async ({ page }) => {
       await test.step('Navigate to /tinymce and wait for the editor to be visible.', async () => {
         await page.goto('/tinymce');
         await expect(page.locator('.tox-tinymce')).toBeVisible();
@@ -708,7 +712,7 @@ test.describe('toolbar-and-menus', () => {
 // From underline-clear-formatting.spec.ts
 test.describe('underline-clear-formatting', () => {
   test.describe('Editing and formatting', () => {
-    test('Underline and clear formatting via the Format menu', async ({ page }) => {
+    test('@regression Underline and clear formatting via the Format menu', async ({ page }) => {
       const body = page.frameLocator('iframe.tox-edit-area__iframe').locator('body#tinymce');
       const clickFormatItem = async (item: string) => {
         await page.locator('.tox-menubar button', { hasText: 'Format' }).click();

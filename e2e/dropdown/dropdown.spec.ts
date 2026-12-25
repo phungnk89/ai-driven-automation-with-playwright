@@ -7,7 +7,7 @@ import { fullUrl } from '../../data/urls';
 // From cannot-select-placeholder.spec.ts
 test.describe('cannot-select-placeholder', () => {
   test.describe('Keyboard and edge cases', () => {
-    test('Disabled placeholder cannot be re-selected (negative)', async ({ page }) => {
+    test('@regression Disabled placeholder cannot be re-selected (negative)', async ({ page }) => {
       let dropdown: import('@playwright/test').Locator;
 
       await test.step("Navigate to /dropdown and select Option 1 so the current value is '1'.", async () => {
@@ -47,7 +47,7 @@ test.describe('cannot-select-placeholder', () => {
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Dropdown selection', () => {
-    test('Initial page state', async ({ page }) => {
+    test('@regression Initial page state', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/dropdown (baseURL + /dropdown).', async () => {
         await page.goto('/dropdown');
 
@@ -126,7 +126,9 @@ test.describe('initial-state', () => {
 // From keyboard-focus-typeahead.spec.ts
 test.describe('keyboard-focus-typeahead', () => {
   test.describe('Keyboard and edge cases', () => {
-    test('Dropdown is keyboard focusable and type-ahead selects an option', async ({ page }) => {
+    test('@regression Dropdown is keyboard focusable and type-ahead selects an option', async ({
+      page,
+    }) => {
       let dropdown: import('@playwright/test').Locator;
 
       await test.step('Navigate to /dropdown and press Tab repeatedly, checking document.activeElement after each press.', async () => {
@@ -203,7 +205,9 @@ test.describe('keyboard-focus-typeahead', () => {
 // From nonexistent-option.spec.ts
 test.describe('nonexistent-option', () => {
   test.describe('Keyboard and edge cases', () => {
-    test('Nonexistent option value or label is rejected (negative)', async ({ page }) => {
+    test('@regression Nonexistent option value or label is rejected (negative)', async ({
+      page,
+    }) => {
       let dropdown: import('@playwright/test').Locator;
 
       await test.step("Navigate to /dropdown and select Option 2 (value '2').", async () => {
@@ -234,7 +238,7 @@ test.describe('nonexistent-option', () => {
 // From options-list-static.spec.ts
 test.describe('options-list-static', () => {
   test.describe('Page structure and state', () => {
-    test('Option list stays static and unchanged by selection', async ({ page }) => {
+    test('@regression Option list stays static and unchanged by selection', async ({ page }) => {
       let readOptions: () => Promise<{ value: string; text: string; disabled: boolean }[]>;
       let options: { value: string; text: string; disabled: boolean }[];
 
@@ -298,7 +302,7 @@ test.describe('options-list-static', () => {
 // From programmatic-change.spec.ts
 test.describe('programmatic-change', () => {
   test.describe('Keyboard and edge cases', () => {
-    test('Programmatic value change with a change event updates the selected attribute', async ({
+    test('@regression Programmatic value change with a change event updates the selected attribute', async ({
       page,
     }) => {
       // 1. Navigate to /dropdown and, in page.evaluate, set dropdown.value = '2' and dispatch new Event('change', { bubbles: true }) on #dropdown.
@@ -336,7 +340,7 @@ test.describe('programmatic-change', () => {
 // From reload-resets-selection.spec.ts
 test.describe('reload-resets-selection', () => {
   test.describe('Dropdown selection', () => {
-    test('Reload resets the selection to the placeholder', async ({ page }) => {
+    test('@regression Reload resets the selection to the placeholder', async ({ page }) => {
       let dropdown: import('@playwright/test').Locator;
 
       await test.step("Navigate to /dropdown, select Option 2, and verify #dropdown value is '2'.", async () => {
@@ -399,7 +403,7 @@ test.describe('reload-resets-selection', () => {
 // From select-option-1.spec.ts
 test.describe('select-option-1', () => {
   test.describe('Dropdown selection', () => {
-    test('Select Option 1 by value', async ({ page }) => {
+    test('@regression Select Option 1 by value', async ({ page }) => {
       let dropdown: import('@playwright/test').Locator;
 
       await test.step("Navigate to /dropdown and select the value '1' with page.selectOption('#dropdown', '1').", async () => {
@@ -456,7 +460,7 @@ test.describe('select-option-1', () => {
 // From selection-side-effects-free.spec.ts
 test.describe('selection-side-effects-free', () => {
   test.describe('Page structure and state', () => {
-    test('Selecting an option does not submit or navigate', async ({ page }) => {
+    test('@regression Selecting an option does not submit or navigate', async ({ page }) => {
       let dropdown: import('@playwright/test').Locator;
 
       await test.step("Navigate to /dropdown, start recording document requests (page.on('request')) after load, then select Option 2.", async () => {
@@ -507,7 +511,9 @@ test.describe('selection-side-effects-free', () => {
 // From switch-options-selected-attribute.spec.ts
 test.describe('switch-options-selected-attribute', () => {
   test.describe('Dropdown selection', () => {
-    test('Changing selection moves the selected attribute between options', async ({ page }) => {
+    test('@regression Changing selection moves the selected attribute between options', async ({
+      page,
+    }) => {
       let requests: string[];
       let navigations: 0;
       let dropdown: import('@playwright/test').Locator;

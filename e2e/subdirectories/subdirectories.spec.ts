@@ -7,7 +7,9 @@ import { fullUrl } from '../../data/urls';
 // From child-one-content.spec.ts
 test.describe('child-one-content', () => {
   test.describe('Child subdirectory pages', () => {
-    test('/subdirectories/one shows its path and links to parent and sibling', async ({ page }) => {
+    test('@regression /subdirectories/one shows its path and links to parent and sibling', async ({
+      page,
+    }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/subdirectories/one and keep the main response.', async () => {
         const response = await page.goto('/subdirectories/one');
 
@@ -72,7 +74,9 @@ test.describe('child-one-content', () => {
 // From child-two-content.spec.ts
 test.describe('child-two-content', () => {
   test.describe('Child subdirectory pages', () => {
-    test('/subdirectories/two shows its path and links to parent and sibling', async ({ page }) => {
+    test('@regression /subdirectories/two shows its path and links to parent and sibling', async ({
+      page,
+    }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/subdirectories/two and keep the main response.', async () => {
         const response = await page.goto('/subdirectories/two');
 
@@ -137,7 +141,9 @@ test.describe('child-two-content', () => {
 // From home-and-history-navigation.spec.ts
 test.describe('home-and-history-navigation', () => {
   test.describe('Boundary and error handling', () => {
-    test('Header home link and browser history navigation within the section', async ({ page }) => {
+    test('@regression Header home link and browser history navigation within the section', async ({
+      page,
+    }) => {
       let subdirectoriesLink: import('@playwright/test').Locator;
 
       await test.step('Navigate to https://the-internet.herokuapp.com/subdirectories/one.', async () => {
@@ -205,7 +211,7 @@ test.describe('home-and-history-navigation', () => {
 // From navigation-via-links.spec.ts
 test.describe('navigation-via-links', () => {
   test.describe('Child subdirectory pages', () => {
-    test('Navigating the full section via links', async ({ page }) => {
+    test('@regression Navigating the full section via links', async ({ page }) => {
       await test.step('Navigate to /subdirectories.', async () => {
         await page.goto('/subdirectories');
 
@@ -298,7 +304,7 @@ test.describe('navigation-via-links', () => {
 // From root-initial-state.spec.ts
 test.describe('root-initial-state', () => {
   test.describe('Root subdirectory page', () => {
-    test('Initial state of /subdirectories', async ({ page }) => {
+    test('@regression Initial state of /subdirectories', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/subdirectories (baseURL + /subdirectories) and keep the main response.', async () => {
         const response = await page.goto('/subdirectories');
 
@@ -370,7 +376,9 @@ test.describe('root-initial-state', () => {
 // From root-links.spec.ts
 test.describe('root-links', () => {
   test.describe('Root subdirectory page', () => {
-    test('Root page links to both child directories with exact labels', async ({ page }) => {
+    test('@regression Root page links to both child directories with exact labels', async ({
+      page,
+    }) => {
       await test.step('Navigate to /subdirectories.', async () => {
         await page.goto('/subdirectories');
 
@@ -427,7 +435,7 @@ test.describe('root-links', () => {
 // From trailing-slash-404.spec.ts
 test.describe('trailing-slash-404', () => {
   test.describe('Boundary and error handling', () => {
-    test('Trailing slash paths return 404 Not Found', async ({ page }) => {
+    test('@regression Trailing slash paths return 404 Not Found', async ({ page }) => {
       let response: import('@playwright/test').Response | null;
 
       await test.step('Navigate to https://the-internet.herokuapp.com/subdirectories/one/ (trailing slash) and keep the response.', async () => {
@@ -497,7 +505,9 @@ test.describe('trailing-slash-404', () => {
 // From unknown-paths-404.spec.ts
 test.describe('unknown-paths-404', () => {
   test.describe('Boundary and error handling', () => {
-    test('Unknown child and deeper nested paths return 404 Not Found', async ({ page }) => {
+    test('@regression Unknown child and deeper nested paths return 404 Not Found', async ({
+      page,
+    }) => {
       let response: import('@playwright/test').Response | null;
 
       await test.step('Navigate to https://the-internet.herokuapp.com/subdirectories/three and keep the response.', async () => {

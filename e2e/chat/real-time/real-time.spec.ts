@@ -6,7 +6,7 @@ import { expect, test } from '../../../fixtures/baseTest';
 // From broadcast-message-to-same-room.spec.ts
 test.describe('broadcast-message-to-same-room', () => {
   test.describe('Real-Time, Rooms, and Persistence', () => {
-    test('Broadcast a message to all users in the same room', async ({ openPage }) => {
+    test('@regression Broadcast a message to all users in the same room', async ({ openPage }) => {
       let page: import('@playwright/test').Page;
       let bobPage: import('@playwright/test').Page;
 
@@ -56,7 +56,7 @@ test.describe('broadcast-message-to-same-room', () => {
 // From chat-messages-are-ephemeral.spec.ts
 test.describe('chat-messages-are-ephemeral', () => {
   test.describe('Real-Time, Rooms, and Persistence', () => {
-    test('Messages are ephemeral and not restored on reload', async ({ page }) => {
+    test('@regression Messages are ephemeral and not restored on reload', async ({ page }) => {
       await test.step('Join a fresh isolated room as "EphemeralUser" and send "Temporary message".', async () => {
         await page.goto('/chat?room=ephemeral-room');
         await expect(page.getByRole('status')).toHaveText('Connected');
@@ -85,7 +85,7 @@ test.describe('chat-messages-are-ephemeral', () => {
 // From keep-different-rooms-isolated.spec.ts
 test.describe('keep-different-rooms-isolated', () => {
   test.describe('Real-Time, Rooms, and Persistence', () => {
-    test('Keep different rooms isolated', async ({ openPage }) => {
+    test('@regression Keep different rooms isolated', async ({ openPage }) => {
       let alphaPage: import('@playwright/test').Page;
       let betaPage: import('@playwright/test').Page;
 
@@ -133,7 +133,7 @@ test.describe('keep-different-rooms-isolated', () => {
 // From prevent-chat-html-and-script-execution.spec.ts
 test.describe('prevent-chat-html-and-script-execution', () => {
   test.describe('Real-Time, Rooms, and Persistence', () => {
-    test('Prevent HTML and script content from executing', async ({ page }) => {
+    test('@regression Prevent HTML and script content from executing', async ({ page }) => {
       // 1. Join a fresh isolated room and send text such as <script>alert('chat')</script> and <b>bold</b>.
       await page.goto('/chat?room=xss-safety');
       await expect(page.getByRole('status')).toHaveText('Connected');
@@ -156,7 +156,7 @@ test.describe('prevent-chat-html-and-script-execution', () => {
 // From show-chat-join-and-leave-notices.spec.ts
 test.describe('show-chat-join-and-leave-notices', () => {
   test.describe('Real-Time, Rooms, and Persistence', () => {
-    test('Show join and leave notices', async ({ openPage }) => {
+    test('@regression Show join and leave notices', async ({ openPage }) => {
       let joinPage: import('@playwright/test').Page;
       let leaveContext: import('@playwright/test').BrowserContext;
       let leavePage: import('@playwright/test').Page;
@@ -191,7 +191,7 @@ test.describe('show-chat-join-and-leave-notices', () => {
 // From support-unicode-and-punctuation.spec.ts
 test.describe('support-unicode-and-punctuation', () => {
   test.describe('Real-Time, Rooms, and Persistence', () => {
-    test('Support Unicode and punctuation in names and messages', async ({ page }) => {
+    test('@regression Support Unicode and punctuation in names and messages', async ({ page }) => {
       await test.step('Join in a fresh isolated room using a 30-character-compatible name containing Unicode or punctuation, such as "Nguyen...', async () => {
         await page.goto('/chat?room=unicode-room');
         await expect(page.getByRole('status')).toHaveText('Connected');
@@ -217,7 +217,9 @@ test.describe('support-unicode-and-punctuation', () => {
 // From verify-invalid-custom-room-name.spec.ts
 test.describe('verify-invalid-custom-room-name', () => {
   test.describe('Real-Time, Rooms, and Persistence', () => {
-    test('Verify invalid custom room characters are handled safely', async ({ page }) => {
+    test('@regression Verify invalid custom room characters are handled safely', async ({
+      page,
+    }) => {
       await test.step('Navigate to /chat?room=room with an invalid character such as a space or slash, if the URL permits it.', async () => {
         await page.goto('/chat?room=room%20with%20space');
         await expect(
@@ -237,7 +239,7 @@ test.describe('verify-invalid-custom-room-name', () => {
 // From verify-supported-custom-room-name.spec.ts
 test.describe('verify-supported-custom-room-name', () => {
   test.describe('Real-Time, Rooms, and Persistence', () => {
-    test('Verify supported custom room names', async ({ page }) => {
+    test('@regression Verify supported custom room names', async ({ page }) => {
       await test.step('Open /chat?room=room-1_Test and wait for Connected.', async () => {
         await page.goto('/chat?room=room-1_Test');
         await expect(page.getByRole('status')).toHaveText('Connected');

@@ -8,7 +8,7 @@ import path from 'node:path';
 // From blob-csv-download.spec.ts
 test.describe('blob-csv-download', () => {
   test.describe('Made in the browser', () => {
-    test('Download a CSV made with a Blob', async ({ page }) => {
+    test('@regression Download a CSV made with a Blob', async ({ page }) => {
       let status: import('@playwright/test').Locator;
       let download: import('@playwright/test').Download;
 
@@ -56,7 +56,7 @@ test.describe('blob-csv-download', () => {
 // From data-url-download.spec.ts
 test.describe('data-url-download', () => {
   test.describe('Made in the browser', () => {
-    test('Download from a data URL', async ({ page }) => {
+    test('@regression Download from a data URL', async ({ page }) => {
       let link: import('@playwright/test').Locator;
       let status: import('@playwright/test').Locator;
       let download: import('@playwright/test').Download;
@@ -111,7 +111,7 @@ test.describe('data-url-download', () => {
 // From disposition-response-headers.spec.ts
 test.describe('disposition-response-headers', () => {
   test.describe('Content-Disposition from the server', () => {
-    test('Server responses advertise the documented Content-Disposition headers', async ({
+    test('@regression Server responses advertise the documented Content-Disposition headers', async ({
       request,
     }) => {
       await test.step('Using the Playwright request fixture, GET https://the-internet.herokuapp.com/download_modern/file/inline.', async () => {
@@ -174,7 +174,7 @@ test.describe('disposition-response-headers', () => {
 // From fetch-json-download.spec.ts
 test.describe('fetch-json-download', () => {
   test.describe('Made in the browser', () => {
-    test('Fetch JSON then save it', async ({ page }) => {
+    test('@regression Fetch JSON then save it', async ({ page }) => {
       let status: import('@playwright/test').Locator;
       let download: import('@playwright/test').Download;
       let request: import('@playwright/test').Request;
@@ -228,7 +228,7 @@ test.describe('fetch-json-download', () => {
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Made in the browser', () => {
-    test('Initial page state', async ({ page }) => {
+    test('@regression Initial page state', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/download_modern (baseURL + /download_modern).', async () => {
         await page.goto('/download_modern');
 
@@ -317,7 +317,7 @@ test.describe('initial-state', () => {
 // From inline-opens-in-browser.spec.ts
 test.describe('inline-opens-in-browser', () => {
   test.describe('Content-Disposition from the server', () => {
-    test('inline.txt opens in the browser and does not download', async ({ page }) => {
+    test('@regression inline.txt opens in the browser and does not download', async ({ page }) => {
       let response: import('@playwright/test').Response;
 
       await test.step("Navigate to /download_modern, attach a download listener that records any download event, then click the 'inline.txt'...", async () => {
@@ -364,7 +364,9 @@ test.describe('inline-opens-in-browser', () => {
 // From no-name-attachment-download.spec.ts
 test.describe('no-name-attachment-download', () => {
   test.describe('Content-Disposition from the server', () => {
-    test('attachment without a filename derives a name from the URL', async ({ page }) => {
+    test('@regression attachment without a filename derives a name from the URL', async ({
+      page,
+    }) => {
       let link: import('@playwright/test').Locator;
       let download: import('@playwright/test').Download;
 
@@ -412,7 +414,7 @@ test.describe('no-name-attachment-download', () => {
 // From reload-resets-status.spec.ts
 test.describe('reload-resets-status', () => {
   test.describe('State, repeated downloads and errors', () => {
-    test('Reload resets the status text and downloads still work', async ({ page }) => {
+    test('@regression Reload resets the status text and downloads still work', async ({ page }) => {
       let status: import('@playwright/test').Locator;
 
       await test.step('Navigate to /download_modern, download the Blob CSV and verify the status is no longer the initial message.', async () => {
@@ -464,7 +466,7 @@ test.describe('reload-resets-status', () => {
 // From repeat-blob-download.spec.ts
 test.describe('repeat-blob-download', () => {
   test.describe('State, repeated downloads and errors', () => {
-    test('Repeated downloads of the same Blob produce identical files', async ({
+    test('@regression Repeated downloads of the same Blob produce identical files', async ({
       page,
       tempDownloadDir: downloadDir,
     }) => {
@@ -509,7 +511,9 @@ test.describe('repeat-blob-download', () => {
 // From sequential-downloads.spec.ts
 test.describe('sequential-downloads', () => {
   test.describe('State, repeated downloads and errors', () => {
-    test('Sequential browser-made downloads each fire and update the status', async ({ page }) => {
+    test('@regression Sequential browser-made downloads each fire and update the status', async ({
+      page,
+    }) => {
       let status: import('@playwright/test').Locator;
 
       await test.step('Navigate to /download_modern and click #blob-download while awaiting the download event.', async () => {
@@ -565,7 +569,7 @@ test.describe('sequential-downloads', () => {
 // From spaces-filename-download.spec.ts
 test.describe('spaces-filename-download', () => {
   test.describe('Content-Disposition from the server', () => {
-    test('Filename containing spaces is preserved', async ({ page }) => {
+    test('@regression Filename containing spaces is preserved', async ({ page }) => {
       let link: import('@playwright/test').Locator;
       let download: import('@playwright/test').Download;
 
@@ -611,7 +615,7 @@ test.describe('spaces-filename-download', () => {
 // From unknown-endpoint-404.spec.ts
 test.describe('unknown-endpoint-404', () => {
   test.describe('State, repeated downloads and errors', () => {
-    test('Unknown file endpoint returns 404 (negative)', async ({ page, request }) => {
+    test('@regression Unknown file endpoint returns 404 (negative)', async ({ page, request }) => {
       await test.step('Using the request fixture (or page.goto), request https://the-internet.herokuapp.com/download_modern/file/does-not-ex...', async () => {
         const response = await request.get('/download_modern/file/does-not-exist');
 
@@ -640,7 +644,9 @@ test.describe('unknown-endpoint-404', () => {
 // From utf8-filename-download.spec.ts
 test.describe('utf8-filename-download', () => {
   test.describe('Content-Disposition from the server', () => {
-    test('UTF-8 filename from filename* is used for the saved file', async ({ page }) => {
+    test('@regression UTF-8 filename from filename* is used for the saved file', async ({
+      page,
+    }) => {
       let link: import('@playwright/test').Locator;
       let download: import('@playwright/test').Download;
 

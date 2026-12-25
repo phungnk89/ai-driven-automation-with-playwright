@@ -6,7 +6,9 @@ import { expect, test } from '../../fixtures/baseTest';
 // From close-dismisses.spec.ts
 test.describe('close-dismisses', () => {
   test.describe('Entry ad modal behavior', () => {
-    test('Close control dismisses the modal and restores the footer', async ({ page }) => {
+    test('@regression Close control dismisses the modal and restores the footer', async ({
+      page,
+    }) => {
       const modal = page.locator('#modal');
       const pageFooter = page.locator('#page-footer');
 
@@ -47,7 +49,7 @@ test.describe('close-dismisses', () => {
 // From dismissal-persists.spec.ts
 test.describe('dismissal-persists', () => {
   test.describe('Entry ad modal behavior', () => {
-    test('Dismissal persists across page reloads', async ({ page }) => {
+    test('@regression Dismissal persists across page reloads', async ({ page }) => {
       const modal = page.locator('#modal');
       const pageFooter = page.locator('#page-footer');
       const inlineScripts = async () => (await page.locator('script').allTextContents()).join('\n');
@@ -103,7 +105,7 @@ test.describe('dismissal-persists', () => {
 // From escape-and-semantics.spec.ts
 test.describe('escape-and-semantics', () => {
   test.describe('Entry ad modal behavior', () => {
-    test('Escape key does not close the modal and Close has no button semantics', async ({
+    test('@regression Escape key does not close the modal and Close has no button semantics', async ({
       page,
     }) => {
       const modal = page.locator('#modal');
@@ -161,7 +163,7 @@ test.describe('escape-and-semantics', () => {
 // From initial-modal.spec.ts
 test.describe('initial-modal', () => {
   test.describe('Entry ad modal behavior', () => {
-    test('Fresh page auto-shows the modal after a short delay', async ({ page }) => {
+    test('@regression Fresh page auto-shows the modal after a short delay', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/entry_ad.', async () => {
         await page.goto('/entry_ad');
 
@@ -218,7 +220,7 @@ test.describe('initial-modal', () => {
 // From inside-click-keeps-open.spec.ts
 test.describe('inside-click-keeps-open', () => {
   test.describe('Entry ad modal behavior', () => {
-    test('Clicking inside the modal does not dismiss it', async ({ page }) => {
+    test('@regression Clicking inside the modal does not dismiss it', async ({ page }) => {
       const modal = page.locator('#modal');
       const pageFooter = page.locator('#page-footer');
       const dismissalRequests: string[] = [];
@@ -265,7 +267,7 @@ test.describe('inside-click-keeps-open', () => {
 // From manual-post-restores-ad.spec.ts
 test.describe('manual-post-restores-ad', () => {
   test.describe('Entry ad modal behavior', () => {
-    test('Awaited POST /entry_ad toggles the dismissed state and restores the ad on reload', async ({
+    test('@regression Awaited POST /entry_ad toggles the dismissed state and restores the ad on reload', async ({
       page,
     }) => {
       const modal = page.locator('#modal');
@@ -322,7 +324,7 @@ test.describe('manual-post-restores-ad', () => {
 // From outside-click-dismisses.spec.ts
 test.describe('outside-click-dismisses', () => {
   test.describe('Entry ad modal behavior', () => {
-    test('Clicking the backdrop outside the modal dismisses it', async ({ page }) => {
+    test('@regression Clicking the backdrop outside the modal dismisses it', async ({ page }) => {
       const modal = page.locator('#modal');
       const modalDialog = modal.locator('.modal');
       const underlay = modal.locator('.underlay');
@@ -386,7 +388,7 @@ test.describe('outside-click-dismisses', () => {
 // From restart-link-observed.spec.ts
 test.describe('restart-link-observed', () => {
   test.describe('Entry ad modal behavior', () => {
-    test('Restart link reloads the page but leaves the ad suppressed (observed behavior)', async ({
+    test('@regression Restart link reloads the page but leaves the ad suppressed (observed behavior)', async ({
       page,
     }) => {
       const modal = page.locator('#modal');

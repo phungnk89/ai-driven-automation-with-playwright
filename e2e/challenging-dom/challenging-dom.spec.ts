@@ -9,7 +9,9 @@ test.describe('alert-success-buttons-reload', () => {
   const LABELS = ['foo', 'bar', 'baz', 'qux'];
 
   test.describe('Action Button Behavior', () => {
-    test('The alert and success action buttons also reload the page', async ({ page }) => {
+    test('@regression The alert and success action buttons also reload the page', async ({
+      page,
+    }) => {
       let buttons: import('@playwright/test').Locator;
       let idsAfterAlert: string[];
 
@@ -60,7 +62,7 @@ test.describe('alert-success-buttons-reload', () => {
 // From button-click-clears-hash.spec.ts
 test.describe('button-click-clears-hash', () => {
   test.describe('Action Button Behavior', () => {
-    test('Clicking an action button while a hash is present reloads the clean URL', async ({
+    test('@regression Clicking an action button while a hash is present reloads the clean URL', async ({
       page,
     }) => {
       let buttons: import('@playwright/test').Locator;
@@ -128,7 +130,7 @@ test.describe('canvas-answer', () => {
   }
 
   test.describe('Page Structure and Dynamically Generated Values', () => {
-    test('Canvas renders a randomly generated Answer value', async ({ page }) => {
+    test('@regression Canvas renders a randomly generated Answer value', async ({ page }) => {
       let canvas: import('@playwright/test').Locator;
 
       await test.step('Navigate to https://the-internet.herokuapp.com/challenging_dom and inspect canvas#canvas and the inline script that d...', async () => {
@@ -178,7 +180,7 @@ test.describe('canvas-answer', () => {
 // From delete-link-hash.spec.ts
 test.describe('delete-link-hash', () => {
   test.describe('Table Action Links', () => {
-    test('Delete links update the URL hash to #delete and leave all rows intact', async ({
+    test('@regression Delete links update the URL hash to #delete and leave all rows intact', async ({
       page,
     }) => {
       let dialogMessages: string[];
@@ -248,7 +250,7 @@ test.describe('edit-link-hash', () => {
   const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
   test.describe('Table Action Links', () => {
-    test('Edit links update the URL hash to #edit without reloading or changing generated values', async ({
+    test('@regression Edit links update the URL hash to #edit without reloading or changing generated values', async ({
       page,
     }) => {
       let dialogMessages: string[];
@@ -327,7 +329,7 @@ test.describe('initial-state', () => {
     "The hardest part in automated web testing is finding the best locators (e.g., ones that well named, unique, and unlikely to change). It's more often than not that the application you're testing was not built with this concept in mind. This example demonstrates that with unique IDs, a table with no helpful locators, and a canvas element.";
 
   test.describe('Page Structure and Dynamically Generated Values', () => {
-    test('Initial page structure and static content', async ({ page }) => {
+    test('@regression Initial page structure and static content', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/challenging_dom.', async () => {
         await page.goto('/challenging_dom');
 
@@ -378,7 +380,7 @@ test.describe('plain-button-reloads', () => {
   const LABELS = ['foo', 'bar', 'baz', 'qux'];
 
   test.describe('Action Button Behavior', () => {
-    test('Clicking the plain action button reloads the page and regenerates ids and labels', async ({
+    test('@regression Clicking the plain action button reloads the page and regenerates ids and labels', async ({
       page,
     }) => {
       let buttons: import('@playwright/test').Locator;
@@ -451,7 +453,7 @@ test.describe('random-button-identifiers', () => {
   const EXPECTED_CLASSES = ['button', 'button alert', 'button success'];
 
   test.describe('Page Structure and Dynamically Generated Values', () => {
-    test('Action buttons use random UUID ids and labels from foo/bar/baz/qux that change on reload', async ({
+    test('@regression Action buttons use random UUID ids and labels from foo/bar/baz/qux that change on reload', async ({
       page,
     }) => {
       let buttons: import('@playwright/test').Locator;
@@ -531,7 +533,7 @@ test.describe('table-structure', () => {
   ];
 
   test.describe('Page Structure and Dynamically Generated Values', () => {
-    test('Table has seven fixed headers and ten deterministic rows with edit/delete links', async ({
+    test('@regression Table has seven fixed headers and ten deterministic rows with edit/delete links', async ({
       page,
     }) => {
       await test.step("Navigate to https://the-internet.herokuapp.com/challenging_dom and read the table's header cells.", async () => {

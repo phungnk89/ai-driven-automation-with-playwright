@@ -7,7 +7,7 @@ import { fullUrl } from '../../data/urls';
 // From colour-variants.spec.ts
 test.describe('colour-variants', () => {
   test.describe('Variant controls and single-change variants', () => {
-    test('Colour variants including green baseline edge case', async ({ page }) => {
+    test('@regression Colour variants including green baseline edge case', async ({ page }) => {
       const activeChanges = page.locator('#active-changes');
       const button = page.locator('#card-button');
 
@@ -80,7 +80,9 @@ test.describe('colour-variants', () => {
 // From combined-parameters.spec.ts
 test.describe('combined-parameters', () => {
   test.describe('Combinations, navigation, and determinism', () => {
-    test('Multiple parameters combine and are reported in fixed order', async ({ page }) => {
+    test('@regression Multiple parameters combine and are reported in fixed order', async ({
+      page,
+    }) => {
       const activeChanges = page.locator('#active-changes');
       const card = page.locator('#card');
       const title = page.locator('#card-title');
@@ -172,7 +174,7 @@ test.describe('combined-parameters', () => {
 // From determinism-and-inert-controls.spec.ts
 test.describe('determinism-and-inert-controls', () => {
   test.describe('Combinations, navigation, and determinism', () => {
-    test('Same URL renders identically; duplicate parameters use the last value; card controls are inert', async ({
+    test('@regression Same URL renders identically; duplicate parameters use the last value; card controls are inert', async ({
       page,
     }) => {
       const activeChanges = page.locator('#active-changes');
@@ -253,7 +255,7 @@ test.describe('determinism-and-inert-controls', () => {
 // From font-large.spec.ts
 test.describe('font-large', () => {
   test.describe('Variant controls and single-change variants', () => {
-    test('Larger text variant and invalid font values', async ({ page }) => {
+    test('@regression Larger text variant and invalid font values', async ({ page }) => {
       const activeChanges = page.locator('#active-changes');
       const card = page.locator('#card');
       const title = page.locator('#card-title');
@@ -339,7 +341,7 @@ test.describe('font-large', () => {
 // From initial-baseline.spec.ts
 test.describe('initial-baseline', () => {
   test.describe('Variant controls and single-change variants', () => {
-    test('Baseline page state and controls', async ({ page }) => {
+    test('@regression Baseline page state and controls', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/visual_diff (no query parameters).', async () => {
         await page.goto('/visual_diff');
 
@@ -484,7 +486,7 @@ test.describe('initial-baseline', () => {
 // From logo-hidden.spec.ts
 test.describe('logo-hidden', () => {
   test.describe('Variant controls and single-change variants', () => {
-    test('Logo hidden variant and invalid values', async ({ page }) => {
+    test('@regression Logo hidden variant and invalid values', async ({ page }) => {
       const activeChanges = page.locator('#active-changes');
       const logo = page.locator('#card-logo');
       const title = page.locator('#card-title');
@@ -541,7 +543,7 @@ test.describe('logo-hidden', () => {
 // From shift-boundaries.spec.ts
 test.describe('shift-boundaries', () => {
   test.describe('Variant controls and single-change variants', () => {
-    test('Shift boundaries, clamping, and invalid values', async ({ page }) => {
+    test('@regression Shift boundaries, clamping, and invalid values', async ({ page }) => {
       const activeChanges = page.locator('#active-changes');
       const card = page.locator('#card');
       const button = page.locator('#card-button');
@@ -611,7 +613,7 @@ test.describe('shift-boundaries', () => {
 // From shift-variant.spec.ts
 test.describe('shift-variant', () => {
   test.describe('Variant controls and single-change variants', () => {
-    test('Shift variant moves the button horizontally by the requested pixels', async ({
+    test('@regression Shift variant moves the button horizontally by the requested pixels', async ({
       page,
     }) => {
       let card: import('@playwright/test').Locator;
@@ -673,7 +675,7 @@ test.describe('shift-variant', () => {
 // From typo-heading.spec.ts
 test.describe('typo-heading', () => {
   test.describe('Variant controls and single-change variants', () => {
-    test('Typo in heading variant and invalid values', async ({ page }) => {
+    test('@regression Typo in heading variant and invalid values', async ({ page }) => {
       const activeChanges = page.locator('#active-changes');
       const title = page.locator('#card-title');
       const text = page.locator('#card-text');
@@ -720,7 +722,7 @@ test.describe('typo-heading', () => {
 // From variant-link-navigation.spec.ts
 test.describe('variant-link-navigation', () => {
   test.describe('Combinations, navigation, and determinism', () => {
-    test('Variant links navigate and re-render the card', async ({ page }) => {
+    test('@regression Variant links navigate and re-render the card', async ({ page }) => {
       const activeChanges = page.locator('#active-changes');
       const variants = page.locator('#variants');
       const button = page.locator('#card-button');

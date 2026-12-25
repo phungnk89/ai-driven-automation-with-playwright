@@ -1,7 +1,9 @@
 import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Autocomplete Functionality', () => {
-  test('@smoke should show suggestions when typing fruit name', async ({ autocompletePage }) => {
+  test('@smoke @regression should show suggestions when typing fruit name', async ({
+    autocompletePage,
+  }) => {
     await test.step('Open the autocomplete page and type a letter', async () => {
       await autocompletePage.goto();
       await autocompletePage.typeFruit('a');
@@ -13,7 +15,9 @@ test.describe('Autocomplete Functionality', () => {
     });
   });
 
-  test('should select a suggestion and update the selected text', async ({ autocompletePage }) => {
+  test('@regression should select a suggestion and update the selected text', async ({
+    autocompletePage,
+  }) => {
     await test.step('Open the page and type a fruit name', async () => {
       await autocompletePage.goto();
       await autocompletePage.typeFruit('apple');

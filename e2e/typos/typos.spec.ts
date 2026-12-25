@@ -6,7 +6,9 @@ import { expect, test } from '../../fixtures/baseTest';
 // From fixed-content-stable.spec.ts
 test.describe('fixed-content-stable', () => {
   test.describe('Page content and typo variants', () => {
-    test('Heading and first paragraph remain stable across reloads', async ({ page }) => {
+    test('@regression Heading and first paragraph remain stable across reloads', async ({
+      page,
+    }) => {
       const FIRST_PARAGRAPH =
         'This example demonstrates a typo being introduced. It does it randomly on each page load.';
       const CLEAN = "Sometimes you'll see a typo, other times you won't.";
@@ -58,7 +60,7 @@ test.describe('fixed-content-stable', () => {
 // From initial-page-structure.spec.ts
 test.describe('initial-page-structure', () => {
   test.describe('Page content and typo variants', () => {
-    test('Initial page structure and fixed text', async ({ page }) => {
+    test('@regression Initial page structure and fixed text', async ({ page }) => {
       const FIRST_PARAGRAPH =
         'This example demonstrates a typo being introduced. It does it randomly on each page load.';
 
@@ -115,7 +117,7 @@ test.describe('initial-page-structure', () => {
 // From page-navigation-links.spec.ts
 test.describe('page-navigation-links', () => {
   test.describe('Page content and typo variants', () => {
-    test('Page navigation and footer links', async ({ page }) => {
+    test('@regression Page navigation and footer links', async ({ page }) => {
       let homeLink: import('@playwright/test').Locator;
 
       await test.step('Navigate to https://the-internet.herokuapp.com/typos.', async () => {
@@ -168,7 +170,7 @@ test.describe('page-navigation-links', () => {
 // From reloads-produce-both-variants.spec.ts
 test.describe('reloads-produce-both-variants', () => {
   test.describe('Page content and typo variants', () => {
-    test('Repeated reloads produce both typo and clean variants', async ({ page }) => {
+    test('@regression Repeated reloads produce both typo and clean variants', async ({ page }) => {
       const CLEAN = "Sometimes you'll see a typo, other times you won't.";
       const TYPO = "Sometimes you'll see a typo, other times you won,t.";
       const MAX_LOADS = 40;
@@ -226,7 +228,7 @@ test.describe('reloads-produce-both-variants', () => {
 // From second-paragraph-variants.spec.ts
 test.describe('second-paragraph-variants', () => {
   test.describe('Page content and typo variants', () => {
-    test('Second paragraph displays one of two known variants', async ({ page }) => {
+    test('@regression Second paragraph displays one of two known variants', async ({ page }) => {
       const CLEAN = "Sometimes you'll see a typo, other times you won't.";
       const TYPO = "Sometimes you'll see a typo, other times you won,t.";
 
@@ -272,7 +274,9 @@ test.describe('second-paragraph-variants', () => {
 // From server-rendered-no-js.spec.ts
 test.describe('server-rendered-no-js', () => {
   test.describe('Page content and typo variants', () => {
-    test('Page is server-rendered and works with JavaScript disabled', async ({ openPage }) => {
+    test('@regression Page is server-rendered and works with JavaScript disabled', async ({
+      openPage,
+    }) => {
       const FIRST_PARAGRAPH =
         'This example demonstrates a typo being introduced. It does it randomly on each page load.';
       const CLEAN = "Sometimes you'll see a typo, other times you won't.";
@@ -315,7 +319,7 @@ test.describe('server-rendered-no-js', () => {
 // From variants-diff-only-apostrophe.spec.ts
 test.describe('variants-diff-only-apostrophe', () => {
   test.describe('Page content and typo variants', () => {
-    test('Variants differ only at the apostrophe character', async ({ page }) => {
+    test('@regression Variants differ only at the apostrophe character', async ({ page }) => {
       const CLEAN = "Sometimes you'll see a typo, other times you won't.";
       const TYPO = "Sometimes you'll see a typo, other times you won,t.";
       const PREFIX = "Sometimes you'll see a typo, other times you won";

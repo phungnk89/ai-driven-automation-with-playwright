@@ -7,7 +7,7 @@ import { fullUrl } from '../../data/urls';
 // From arrow-keys-wheel.spec.ts
 test.describe('arrow-keys-wheel', () => {
   test.describe('Validation and edge cases', () => {
-    test('Arrow key stepping and mouse wheel changes', async ({ page }) => {
+    test('@regression Arrow key stepping and mouse wheel changes', async ({ page }) => {
       let input: import('@playwright/test').Locator;
 
       await test.step('Navigate to /inputs, focus the empty input and press ArrowUp, ArrowUp, ArrowDown.', async () => {
@@ -80,7 +80,7 @@ test.describe('arrow-keys-wheel', () => {
 // From blur-enter-reload.spec.ts
 test.describe('blur-enter-reload', () => {
   test.describe('Blur, Enter and reload behavior', () => {
-    test('Blur keeps value, Enter does not submit and reload resets the field', async ({
+    test('@regression Blur keeps value, Enter does not submit and reload resets the field', async ({
       page,
     }) => {
       let input: import('@playwright/test').Locator;
@@ -181,7 +181,9 @@ test.describe('blur-enter-reload', () => {
 // From decimal-step-validation.spec.ts
 test.describe('decimal-step-validation', () => {
   test.describe('Validation and edge cases', () => {
-    test('Decimal values are retained but fail default step validation', async ({ page }) => {
+    test('@regression Decimal values are retained but fail default step validation', async ({
+      page,
+    }) => {
       let input: import('@playwright/test').Locator;
       let readInput: () => Promise<{
         value: string;
@@ -342,7 +344,7 @@ test.describe('decimal-step-validation', () => {
 // From fill-rejects-nonnumeric.spec.ts
 test.describe('fill-rejects-nonnumeric', () => {
   test.describe('Validation and edge cases', () => {
-    test('Playwright fill rejects non-numeric text and keeps the previous value', async ({
+    test('@regression Playwright fill rejects non-numeric text and keeps the previous value', async ({
       page,
     }) => {
       let input: import('@playwright/test').Locator;
@@ -457,7 +459,7 @@ test.describe('fill-rejects-nonnumeric', () => {
 // From incomplete-entry-badinput.spec.ts
 test.describe('incomplete-entry-badinput', () => {
   test.describe('Validation and edge cases', () => {
-    test('Incomplete numeric entry shows the badInput state', async ({ page }) => {
+    test('@regression Incomplete numeric entry shows the badInput state', async ({ page }) => {
       let input: import('@playwright/test').Locator;
       let readInput: () => Promise<{
         value: string;
@@ -578,7 +580,7 @@ test.describe('incomplete-entry-badinput', () => {
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Initial state and accepted numeric formats', () => {
-    test('Initial page state and input attributes', async ({ page }) => {
+    test('@regression Initial page state and input attributes', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/inputs (baseURL + /inputs).', async () => {
         await page.goto('/inputs');
 
@@ -669,7 +671,7 @@ test.describe('initial-state', () => {
 // From letters-filtered.spec.ts
 test.describe('letters-filtered', () => {
   test.describe('Validation and edge cases', () => {
-    test('Letters and mixed alphanumeric input are filtered out', async ({ page }) => {
+    test('@regression Letters and mixed alphanumeric input are filtered out', async ({ page }) => {
       let input: import('@playwright/test').Locator;
       let readInput: () => Promise<{
         value: string;
@@ -769,7 +771,7 @@ test.describe('letters-filtered', () => {
 // From overflow-precision-boundaries.spec.ts
 test.describe('overflow-precision-boundaries', () => {
   test.describe('Validation and edge cases', () => {
-    test('Overflow, non-finite and precision boundary values', async ({ page }) => {
+    test('@regression Overflow, non-finite and precision boundary values', async ({ page }) => {
       let input: import('@playwright/test').Locator;
       let readInput: () => Promise<{
         value: string;
@@ -877,7 +879,7 @@ test.describe('overflow-precision-boundaries', () => {
 // From scientific-notation.spec.ts
 test.describe('scientific-notation', () => {
   test.describe('Initial state and accepted numeric formats', () => {
-    test('Scientific notation is accepted, including intermediate typing state', async ({
+    test('@regression Scientific notation is accepted, including intermediate typing state', async ({
       page,
     }) => {
       let input: import('@playwright/test').Locator;
@@ -990,7 +992,7 @@ test.describe('scientific-notation', () => {
 // From valid-integers.spec.ts
 test.describe('valid-integers', () => {
   test.describe('Initial state and accepted numeric formats', () => {
-    test('Valid integers and sign normalization are accepted', async ({ page }) => {
+    test('@regression Valid integers and sign normalization are accepted', async ({ page }) => {
       let input: import('@playwright/test').Locator;
       let readInput: () => Promise<{
         value: string;

@@ -5,7 +5,7 @@ test.describe('Permissions Functionality', () => {
     permissions: ['notifications', 'geolocation', 'camera', 'microphone', 'clipboard-read'],
   });
 
-  test('should check permission states in the table', async ({ permissionsPage }) => {
+  test('@regression should check permission states in the table', async ({ permissionsPage }) => {
     await permissionsPage.goto();
 
     // We verify the table shows the state.
@@ -18,20 +18,20 @@ test.describe('Permissions Functionality', () => {
     await expect(permissionsPage.clipboardReadRow).toBeVisible();
   });
 
-  test('should interact with notification prompt', async ({ permissionsPage }) => {
+  test('@regression should interact with notification prompt', async ({ permissionsPage }) => {
     await permissionsPage.goto();
     await permissionsPage.askNotifications();
     // Since notifications are handled by browser, we check if the UI reflects something or just ensure it doesn't crash
     await expect(permissionsPage.askNotificationsButton).toBeVisible();
   });
 
-  test('should interact with clipboard', async ({ permissionsPage }) => {
+  test('@regression should interact with clipboard', async ({ permissionsPage }) => {
     await permissionsPage.goto();
     await permissionsPage.copy();
     await expect(permissionsPage.pasteButton).toBeVisible();
   });
 
-  test('should interact with camera controls', async ({ permissionsPage }) => {
+  test('@regression should interact with camera controls', async ({ permissionsPage }) => {
     await permissionsPage.goto();
     await permissionsPage.turnOnCamera();
     await expect(permissionsPage.turnOffCameraButton).toBeVisible();

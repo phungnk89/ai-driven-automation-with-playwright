@@ -7,7 +7,7 @@ import { fullUrl } from '../../data/urls';
 // From accessibility-names.spec.ts
 test.describe('accessibility-names', () => {
   test.describe('Broken and Loaded Image Behavior', () => {
-    test('Content images are exposed with role img and empty accessible names', async ({
+    test('@regression Content images are exposed with role img and empty accessible names', async ({
       page,
     }) => {
       // 1. Navigate to https://the-internet.herokuapp.com/broken_images and query `page.getByRole('img')`.
@@ -37,7 +37,9 @@ test.describe('accessibility-names', () => {
 // From content-image-markup.spec.ts
 test.describe('content-image-markup', () => {
   test.describe('Page Structure and Image Markup', () => {
-    test('Three content images use the expected sources and have no alt text', async ({ page }) => {
+    test('@regression Three content images use the expected sources and have no alt text', async ({
+      page,
+    }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/broken_images and inspect the images inside .example.', async () => {
         await page.goto('/broken_images');
         const exampleImages = page.locator('.example img');
@@ -92,7 +94,7 @@ test.describe('content-image-markup', () => {
 // From css-layout-boxes.spec.ts
 test.describe('css-layout-boxes', () => {
   test.describe('Broken and Loaded Image Behavior', () => {
-    test('Broken images keep their 120x90 CSS layout boxes', async ({ page }) => {
+    test('@regression Broken images keep their 120x90 CSS layout boxes', async ({ page }) => {
       let firstBox: { x: number; y: number; width: number; height: number } | null;
       let secondBox: { x: number; y: number; width: number; height: number } | null;
       let avatarBox: { x: number; y: number; width: number; height: number } | null;
@@ -142,7 +144,7 @@ test.describe('css-layout-boxes', () => {
 // From hidden-fork-me-image.spec.ts
 test.describe('hidden-fork-me-image', () => {
   test.describe('Page Structure and Image Markup', () => {
-    test('Fork-me GitHub image is present in the DOM but hidden', async ({ page }) => {
+    test('@regression Fork-me GitHub image is present in the DOM but hidden', async ({ page }) => {
       // 1. Navigate to https://the-internet.herokuapp.com/broken_images and locate `img[alt="Fork me on GitHub"]`.
       await page.goto('/broken_images');
       const forkMeImage = page.locator('img[alt="Fork me on GitHub"]');
@@ -172,7 +174,7 @@ test.describe('hidden-fork-me-image', () => {
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Page Structure and Image Markup', () => {
-    test('Initial page structure and headings', async ({ page }) => {
+    test('@regression Initial page structure and headings', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/broken_images.', async () => {
         await page.goto('/broken_images');
 
@@ -234,7 +236,9 @@ test.describe('initial-state', () => {
 // From load-state.spec.ts
 test.describe('load-state', () => {
   test.describe('Broken and Loaded Image Behavior', () => {
-    test('Two broken images fail to load while the avatar image loads', async ({ page }) => {
+    test('@regression Two broken images fail to load while the avatar image loads', async ({
+      page,
+    }) => {
       await test.step("Navigate to https://the-internet.herokuapp.com/broken_images and wait for the page 'load' event.", async () => {
         await page.goto('/broken_images', { waitUntil: 'load' });
         const contentImages = page.locator('.example img');
@@ -290,7 +294,9 @@ test.describe('network-statuses', () => {
   }
 
   test.describe('Broken and Loaded Image Behavior', () => {
-    test('Broken image requests return 404 and the valid images return 200', async ({ page }) => {
+    test('@regression Broken image requests return 404 and the valid images return 200', async ({
+      page,
+    }) => {
       const imageResponses = new Map<string, ImageResponse>();
       page.on('response', (response) => {
         const url = response.url();
@@ -331,7 +337,9 @@ test.describe('network-statuses', () => {
 // From non-interactive-images.spec.ts
 test.describe('non-interactive-images', () => {
   test.describe('Broken and Loaded Image Behavior', () => {
-    test('Broken images are non-interactive while page links still work', async ({ page }) => {
+    test('@regression Broken images are non-interactive while page links still work', async ({
+      page,
+    }) => {
       const navigations: string[] = [];
       const dialogs: string[] = [];
       page.on('framenavigated', (frame) => {
@@ -399,7 +407,7 @@ test.describe('reload-state', () => {
   const AVATAR_URL = fullUrl('/img/avatar-blank.jpg');
 
   test.describe('Broken and Loaded Image Behavior', () => {
-    test('Broken images remain broken across reload while the avatar stays loaded', async ({
+    test('@regression Broken images remain broken across reload while the avatar stays loaded', async ({
       page,
     }) => {
       const responses = new Map<string, number[]>();

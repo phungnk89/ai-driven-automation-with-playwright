@@ -6,7 +6,9 @@ import { expect, test } from '../../fixtures/baseTest';
 // From native-all-types.spec.ts
 test.describe('native-all-types', () => {
   test.describe('Native date and time inputs', () => {
-    test('All five native picker types populate the summary in DOM order', async ({ page }) => {
+    test('@regression All five native picker types populate the summary in DOM order', async ({
+      page,
+    }) => {
       await test.step('Navigate to /date_pickers.', async () => {
         await page.goto('/date_pickers');
         for (const id of ['#date', '#time', '#datetime', '#month', '#week']) {
@@ -56,7 +58,9 @@ test.describe('native-all-types', () => {
 // From native-clear-fields.spec.ts
 test.describe('native-clear-fields', () => {
   test.describe('Native date and time inputs', () => {
-    test('Clearing fields removes entries and restores the empty message', async ({ page }) => {
+    test('@regression Clearing fields removes entries and restores the empty message', async ({
+      page,
+    }) => {
       await test.step("Navigate to /date_pickers and fill Date with '2026-04-15' and Time with '14:30'.", async () => {
         await page.goto('/date_pickers');
         await page.locator('#date').fill('2026-04-15');
@@ -82,7 +86,9 @@ test.describe('native-clear-fields', () => {
 // From native-date-boundaries.spec.ts
 test.describe('native-date-boundaries', () => {
   test.describe('Native date and time inputs', () => {
-    test('Date boundary values at min and max are accepted as valid', async ({ page }) => {
+    test('@regression Date boundary values at min and max are accepted as valid', async ({
+      page,
+    }) => {
       let date: import('@playwright/test').Locator;
 
       await test.step("Navigate to /date_pickers and fill Date with '2000-01-01' (the min attribute).", async () => {
@@ -117,7 +123,7 @@ test.describe('native-date-boundaries', () => {
 // From native-date-out-of-range.spec.ts
 test.describe('native-date-out-of-range', () => {
   test.describe('Native date and time inputs', () => {
-    test('Out-of-range dates fail constraint validation', async ({ page }) => {
+    test('@regression Out-of-range dates fail constraint validation', async ({ page }) => {
       let date: import('@playwright/test').Locator;
 
       await test.step("Navigate to /date_pickers and fill Date with '1999-12-31' (one day below min).", async () => {
@@ -164,7 +170,7 @@ test.describe('native-date-out-of-range', () => {
 // From native-initial-state.spec.ts
 test.describe('native-initial-state', () => {
   test.describe('Native date and time inputs', () => {
-    test('Initial state of native pickers', async ({ page }) => {
+    test('@regression Initial state of native pickers', async ({ page }) => {
       await test.step('Navigate to /date_pickers.', async () => {
         await page.goto('/date_pickers');
         await expect(page).toHaveTitle('The Internet');
@@ -222,7 +228,9 @@ test.describe('native-initial-state', () => {
 // From native-invalid-format.spec.ts
 test.describe('native-invalid-format', () => {
   test.describe('Native date and time inputs', () => {
-    test('Malformed and impossible values are rejected by native inputs', async ({ page }) => {
+    test('@regression Malformed and impossible values are rejected by native inputs', async ({
+      page,
+    }) => {
       await test.step('Navigate to /date_pickers.', async () => {
         await page.goto('/date_pickers');
         await expect(page.locator('#native-result')).toHaveText('No values yet');
@@ -254,7 +262,7 @@ test.describe('native-invalid-format', () => {
 // From native-update-value.spec.ts
 test.describe('native-update-value', () => {
   test.describe('Native date and time inputs', () => {
-    test('Updating a value replaces its summary entry', async ({ page }) => {
+    test('@regression Updating a value replaces its summary entry', async ({ page }) => {
       await test.step("Navigate to /date_pickers and fill Date with '2026-04-15'.", async () => {
         await page.goto('/date_pickers');
         await page.locator('#date').fill('2026-04-15');
@@ -280,7 +288,7 @@ test.describe('native-update-value', () => {
 // From native-valid-date.spec.ts
 test.describe('native-valid-date', () => {
   test.describe('Native date and time inputs', () => {
-    test('Entering a valid date updates the summary', async ({ page }) => {
+    test('@regression Entering a valid date updates the summary', async ({ page }) => {
       await test.step('Navigate to /date_pickers.', async () => {
         await page.goto('/date_pickers');
         await expect(page.locator('#native-result')).toHaveText('No values yet');
@@ -304,7 +312,7 @@ test.describe('native-valid-date', () => {
 // From page-navigation-links.spec.ts
 test.describe('page-navigation-links', () => {
   test.describe('Page behavior and navigation', () => {
-    test('Header and footer links navigate correctly', async ({ page }) => {
+    test('@regression Header and footer links navigate correctly', async ({ page }) => {
       await test.step('Navigate to /date_pickers.', async () => {
         await page.goto('/date_pickers');
         await expect(page.getByRole('link', { name: 'Skip to content' })).toHaveAttribute(
@@ -345,7 +353,7 @@ test.describe('page-navigation-links', () => {
 // From page-reload-reset.spec.ts
 test.describe('page-reload-reset', () => {
   test.describe('Page behavior and navigation', () => {
-    test('Reloading the page resets all picker state', async ({ page }) => {
+    test('@regression Reloading the page resets all picker state', async ({ page }) => {
       await test.step('Navigate to /date_pickers.', async () => {
         await page.goto('/date_pickers');
         for (const id of ['#date', '#time', '#datetime', '#month', '#week']) {
@@ -389,7 +397,9 @@ test.describe('page-reload-reset', () => {
 // From widget-keyboard.spec.ts
 test.describe('widget-keyboard', () => {
   test.describe('Calendar widget', () => {
-    test('Calendar widget supports keyboard activation of day buttons', async ({ page }) => {
+    test('@regression Calendar widget supports keyboard activation of day buttons', async ({
+      page,
+    }) => {
       let openCalendar: import('@playwright/test').Locator;
 
       await test.step("Navigate to /date_pickers?month=2026-04, focus the 'Open calendar' button and press Enter.", async () => {
@@ -417,7 +427,7 @@ test.describe('widget-keyboard', () => {
 // From widget-leap-year.spec.ts
 test.describe('widget-leap-year', () => {
   test.describe('Calendar widget', () => {
-    test('February grid handles leap years correctly', async ({ page }) => {
+    test('@regression February grid handles leap years correctly', async ({ page }) => {
       let dayButtons: import('@playwright/test').Locator;
 
       await test.step('Navigate to /date_pickers?month=2024-02 and open the calendar.', async () => {
@@ -451,7 +461,7 @@ test.describe('widget-leap-year', () => {
 // From widget-month-navigation-year.spec.ts
 test.describe('widget-month-navigation-year', () => {
   test.describe('Calendar widget', () => {
-    test('Month navigation crosses year boundaries', async ({ page }) => {
+    test('@regression Month navigation crosses year boundaries', async ({ page }) => {
       let dayButtons: import('@playwright/test').Locator;
 
       await test.step('Navigate to /date_pickers?month=2026-12 and open the calendar.', async () => {
@@ -488,7 +498,9 @@ test.describe('widget-month-navigation-year', () => {
 // From widget-month-query-invalid.spec.ts
 test.describe('widget-month-query-invalid', () => {
   test.describe('Calendar widget', () => {
-    test('Invalid ?month query parameters fall back to the current month', async ({ page }) => {
+    test('@regression Invalid ?month query parameters fall back to the current month', async ({
+      page,
+    }) => {
       let current: { label: string; daysInMonth: number };
 
       await test.step('Compute the current month label dynamically using new Date() and Intl.DateTimeFormat.', async () => {
@@ -520,7 +532,7 @@ test.describe('widget-month-query-invalid', () => {
 // From widget-month-query-valid.spec.ts
 test.describe('widget-month-query-valid', () => {
   test.describe('Calendar widget', () => {
-    test('Valid ?month query parameter renders the requested month with correct weekday alignment', async ({
+    test('@regression Valid ?month query parameter renders the requested month with correct weekday alignment', async ({
       page,
     }) => {
       let calendar: import('@playwright/test').Locator;
@@ -573,7 +585,7 @@ test.describe('widget-month-query-valid', () => {
 // From widget-open-current-month.spec.ts
 test.describe('widget-open-current-month', () => {
   test.describe('Calendar widget', () => {
-    test('Opening the calendar shows the current month', async ({ page }) => {
+    test('@regression Opening the calendar shows the current month', async ({ page }) => {
       let openCalendar: import('@playwright/test').Locator;
       let calendar: import('@playwright/test').Locator;
 
@@ -633,7 +645,9 @@ test.describe('widget-open-current-month', () => {
 // From widget-readonly.spec.ts
 test.describe('widget-readonly', () => {
   test.describe('Calendar widget', () => {
-    test('Appointment field is read-only and rejects direct typing', async ({ page }) => {
+    test('@regression Appointment field is read-only and rejects direct typing', async ({
+      page,
+    }) => {
       let widgetDate: import('@playwright/test').Locator;
 
       await test.step('Navigate to /date_pickers.', async () => {
@@ -672,7 +686,7 @@ test.describe('widget-readonly', () => {
 // From widget-select-after-navigation.spec.ts
 test.describe('widget-select-after-navigation', () => {
   test.describe('Calendar widget', () => {
-    test('Selecting a date after navigating to another month', async ({ page }) => {
+    test('@regression Selecting a date after navigating to another month', async ({ page }) => {
       await test.step('Navigate to /date_pickers?month=2026-04 and open the calendar.', async () => {
         await page.goto('/date_pickers?month=2026-04');
         await page.locator('#open-calendar').click();
@@ -705,7 +719,7 @@ test.describe('widget-select-after-navigation', () => {
 // From widget-select-day.spec.ts
 test.describe('widget-select-day', () => {
   test.describe('Calendar widget', () => {
-    test('Selecting a day fills the appointment field and closes the calendar', async ({
+    test('@regression Selecting a day fills the appointment field and closes the calendar', async ({
       page,
     }) => {
       await test.step('Navigate to /date_pickers?month=2026-02 and open the calendar.', async () => {
@@ -742,7 +756,9 @@ test.describe('widget-select-day', () => {
 // From widget-toggle-close.spec.ts
 test.describe('widget-toggle-close', () => {
   test.describe('Calendar widget', () => {
-    test('Toggle button closes the calendar without changing the value', async ({ page }) => {
+    test('@regression Toggle button closes the calendar without changing the value', async ({
+      page,
+    }) => {
       let openCalendar: import('@playwright/test').Locator;
 
       await test.step("Navigate to /date_pickers and click 'Open calendar'.", async () => {

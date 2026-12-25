@@ -6,7 +6,7 @@ import { expect, test } from '../../fixtures/baseTest';
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Initial state', () => {
-    test('Fresh page shows four unselected options and no form', async ({ page }) => {
+    test('@regression Fresh page shows four unselected options and no form', async ({ page }) => {
       let select: import('@playwright/test').Locator;
 
       await test.step('Navigate to https://the-internet.herokuapp.com/multiple_dropdown.', async () => {
@@ -88,7 +88,7 @@ test.describe('initial-state', () => {
 // From invalid-select-option.spec.ts
 test.describe('invalid-select-option', () => {
   test.describe('Edge cases and negative handling', () => {
-    test('Selecting a nonexistent option fails and leaves the current selection unchanged', async ({
+    test('@regression Selecting a nonexistent option fails and leaves the current selection unchanged', async ({
       page,
     }) => {
       let select: import('@playwright/test').Locator;
@@ -150,7 +150,7 @@ test.describe('invalid-select-option', () => {
 // From keyboard-selection.spec.ts
 test.describe('keyboard-selection', () => {
   test.describe('Programmatic and keyboard selection', () => {
-    test('Keyboard navigation selects and extends options', async ({ page }) => {
+    test('@regression Keyboard navigation selects and extends options', async ({ page }) => {
       let select: import('@playwright/test').Locator;
       let selectedValues: () => Promise<string[]>;
       let attrValues: () => Promise<string[]>;
@@ -221,7 +221,9 @@ test.describe('keyboard-selection', () => {
 // From meta-click-multi-select.spec.ts
 test.describe('meta-click-multi-select', () => {
   test.describe('Mouse selection', () => {
-    test('Meta (Cmd) clicks add to and toggle the multi-selection', async ({ page }) => {
+    test('@regression Meta (Cmd) clicks add to and toggle the multi-selection', async ({
+      page,
+    }) => {
       let select: import('@playwright/test').Locator;
       let selectedValues: () => Promise<string[]>;
       let attrValues: () => Promise<string[]>;
@@ -291,7 +293,7 @@ test.describe('meta-click-multi-select', () => {
 // From reload-clears-selection.spec.ts
 test.describe('reload-clears-selection', () => {
   test.describe('Edge cases and negative handling', () => {
-    test('Reload clears selection and selections never navigate', async ({ page }) => {
+    test('@regression Reload clears selection and selections never navigate', async ({ page }) => {
       let select: import('@playwright/test').Locator;
       let selectedValues: () => Promise<string[]>;
       let attrValues: () => Promise<string[]>;
@@ -352,7 +354,9 @@ test.describe('reload-clears-selection', () => {
 // From select-option-api.spec.ts
 test.describe('select-option-api', () => {
   test.describe('Programmatic and keyboard selection', () => {
-    test('selectOption by value and label supports multi-select and clearing', async ({ page }) => {
+    test('@regression selectOption by value and label supports multi-select and clearing', async ({
+      page,
+    }) => {
       let select: import('@playwright/test').Locator;
       let selectedValues: () => Promise<string[]>;
       let attrValues: () => Promise<string[]>;
@@ -425,7 +429,7 @@ test.describe('select-option-api', () => {
 // From selected-attribute-sync.spec.ts
 test.describe('selected-attribute-sync', () => {
   test.describe('Edge cases and negative handling', () => {
-    test('Stale selected attributes from direct DOM mutation resync on next change', async ({
+    test('@regression Stale selected attributes from direct DOM mutation resync on next change', async ({
       page,
     }) => {
       let select: import('@playwright/test').Locator;
@@ -498,7 +502,9 @@ test.describe('selected-attribute-sync', () => {
 // From shift-click-range.spec.ts
 test.describe('shift-click-range', () => {
   test.describe('Mouse selection', () => {
-    test('Shift-click selects a contiguous range from the active option', async ({ page }) => {
+    test('@regression Shift-click selects a contiguous range from the active option', async ({
+      page,
+    }) => {
       let select: import('@playwright/test').Locator;
       let selectedValues: () => Promise<string[]>;
       let attrValues: () => Promise<string[]>;
@@ -559,7 +565,9 @@ test.describe('shift-click-range', () => {
 // From single-click-selection.spec.ts
 test.describe('single-click-selection', () => {
   test.describe('Mouse selection', () => {
-    test('Plain clicks select a single option and sync selected attributes', async ({ page }) => {
+    test('@regression Plain clicks select a single option and sync selected attributes', async ({
+      page,
+    }) => {
       let select: import('@playwright/test').Locator;
       let selectedValues: () => Promise<string[]>;
       let attrValues: () => Promise<string[]>;

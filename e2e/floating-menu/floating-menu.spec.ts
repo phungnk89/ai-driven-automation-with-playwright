@@ -6,7 +6,7 @@ import { expect, test } from '../../fixtures/baseTest';
 // From hash-and-keyboard.spec.ts
 test.describe('hash-and-keyboard', () => {
   test.describe('Floating menu behavior', () => {
-    test('Direct hash URL and keyboard activation', async ({ page }) => {
+    test('@regression Direct hash URL and keyboard activation', async ({ page }) => {
       const menu = page.locator('#menu');
       const aboutLink = page.locator("#menu a[href='#about']");
       const heading = page.getByRole('heading', { name: 'Floating Menu', level: 3 });
@@ -77,7 +77,7 @@ test.describe('hash-and-keyboard', () => {
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Floating menu behavior', () => {
-    test('Initial page layout and menu structure', async ({ page }) => {
+    test('@regression Initial page layout and menu structure', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/floating_menu.', async () => {
         await page.goto('/floating_menu');
 
@@ -194,7 +194,9 @@ test.describe('initial-state', () => {
 // From link-clicks-hash.spec.ts
 test.describe('link-clicks-hash', () => {
   test.describe('Floating menu behavior', () => {
-    test('Menu link clicks update the hash without scrolling the page', async ({ page }) => {
+    test('@regression Menu link clicks update the hash without scrolling the page', async ({
+      page,
+    }) => {
       const menu = page.locator('#menu');
       const links = menu.locator('a');
       const heading = page.getByRole('heading', { name: 'Floating Menu', level: 3 });
@@ -290,7 +292,7 @@ test.describe('link-clicks-hash', () => {
 // From mouse-wheel-scroll.spec.ts
 test.describe('mouse-wheel-scroll', () => {
   test.describe('Floating menu behavior', () => {
-    test('Real mouse wheel scrolling keeps the menu floating', async ({ page }) => {
+    test('@regression Real mouse wheel scrolling keeps the menu floating', async ({ page }) => {
       const menu = page.locator('#menu');
       const links = menu.locator('a');
       const expectMenuTop = async (expected: number, tolerance = 4) => {
@@ -356,7 +358,9 @@ test.describe('mouse-wheel-scroll', () => {
 // From narrow-viewport.spec.ts
 test.describe('narrow-viewport', () => {
   test.describe('Floating menu behavior', () => {
-    test('Narrow 375x667 viewport wraps the menu without horizontal overflow', async ({ page }) => {
+    test('@regression Narrow 375x667 viewport wraps the menu without horizontal overflow', async ({
+      page,
+    }) => {
       const menu = page.locator('#menu');
       const links = menu.locator('a');
       const expectLinksInsideViewport = async () => {
@@ -454,7 +458,7 @@ test.describe('narrow-viewport', () => {
 // From resize-reposition.spec.ts
 test.describe('resize-reposition', () => {
   test.describe('Floating menu behavior', () => {
-    test('Resizing the desktop viewport keeps the menu usable', async ({ page }) => {
+    test('@regression Resizing the desktop viewport keeps the menu usable', async ({ page }) => {
       const menu = page.locator('#menu');
       const links = menu.locator('a');
 
@@ -545,7 +549,9 @@ test.describe('resize-reposition', () => {
 // From scroll-boundaries.spec.ts
 test.describe('scroll-boundaries', () => {
   test.describe('Floating menu behavior', () => {
-    test('Menu stays visible at maximum scroll and restores at top', async ({ page }) => {
+    test('@regression Menu stays visible at maximum scroll and restores at top', async ({
+      page,
+    }) => {
       const menu = page.locator('#menu');
       const links = menu.locator('a');
       const heading = page.getByRole('heading', { name: 'Floating Menu', level: 3 });
@@ -646,7 +652,9 @@ test.describe('scroll-boundaries', () => {
 // From sticky-on-scroll.spec.ts
 test.describe('sticky-on-scroll', () => {
   test.describe('Floating menu behavior', () => {
-    test('Menu stays pinned near viewport top while scrolling down', async ({ page }) => {
+    test('@regression Menu stays pinned near viewport top while scrolling down', async ({
+      page,
+    }) => {
       const menu = page.locator('#menu');
       const links = menu.locator('a');
       const heading = page.getByRole('heading', { name: 'Floating Menu', level: 3 });

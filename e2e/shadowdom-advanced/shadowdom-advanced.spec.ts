@@ -7,7 +7,7 @@ import type { StarRatingElement } from '../../utils/shadowdom';
 // From closed-shadow-root.spec.ts
 test.describe('closed-shadow-root', () => {
   test.describe('Closed shadow root', () => {
-    test('Closed shadow root is inaccessible', async ({ page }) => {
+    test('@regression Closed shadow root is inaccessible', async ({ page }) => {
       await test.step('Navigate to /shadowdom_advanced and inspect closed-card#closed-card.', async () => {
         await page.goto('/shadowdom_advanced');
         const host = await page.evaluate(() => {
@@ -57,7 +57,9 @@ test.describe('closed-shadow-root', () => {
 // From nested-shadow-button.spec.ts
 test.describe('nested-shadow-button', () => {
   test.describe('Nested open shadow roots', () => {
-    test('Clicking the nested inner shadow button updates the result', async ({ page }) => {
+    test('@regression Clicking the nested inner shadow button updates the result', async ({
+      page,
+    }) => {
       await test.step("Navigate to /shadowdom_advanced and click the 'Click me' button in the inner shadow root.", async () => {
         await page.goto('/shadowdom_advanced');
         const button = page.getByRole('button', { name: 'Click me' });
@@ -110,7 +112,7 @@ test.describe('nested-shadow-button', () => {
 // From page-structure.spec.ts
 test.describe('page-structure', () => {
   test.describe('Nested open shadow roots', () => {
-    test('Initial page structure and shadow host inventory', async ({ page }) => {
+    test('@regression Initial page structure and shadow host inventory', async ({ page }) => {
       await test.step('Navigate to /shadowdom_advanced.', async () => {
         await page.goto('/shadowdom_advanced');
 
@@ -194,7 +196,7 @@ test.describe('rating-initial-state', () => {
   const HOLLOW = '☆';
 
   test.describe('Form-associated star rating', () => {
-    test('Initial rating state and empty submit error', async ({ page }) => {
+    test('@regression Initial rating state and empty submit error', async ({ page }) => {
       await test.step('Navigate to /shadowdom_advanced and inspect star-rating#rating.', async () => {
         await page.goto('/shadowdom_advanced');
         const initial = await page.locator('#rating').evaluate((el: StarRatingElement) => {
@@ -271,7 +273,7 @@ test.describe('rating-keyboard', () => {
   const HOLLOW = '☆';
 
   test.describe('Form-associated star rating', () => {
-    test('Keyboard activation selects a rating', async ({ page }) => {
+    test('@regression Keyboard activation selects a rating', async ({ page }) => {
       let ratingState: () => Promise<{
         value: string;
         glyphs: string[];
@@ -354,7 +356,7 @@ test.describe('rating-reset', () => {
   const HOLLOW = '☆';
 
   test.describe('Form-associated star rating', () => {
-    test('Form reset clears rating and name', async ({ page }) => {
+    test('@regression Form reset clears rating and name', async ({ page }) => {
       await test.step("Navigate to /shadowdom_advanced, type 'Ada', select '4 stars', click Submit and then call form.reset().", async () => {
         await page.goto('/shadowdom_advanced');
         await page.locator('#name').fill('Ada');
@@ -407,7 +409,9 @@ test.describe('rating-selection', () => {
   const HOLLOW = '☆';
 
   test.describe('Form-associated star rating', () => {
-    test('Selecting and changing a rating updates value, stars, and FormData', async ({ page }) => {
+    test('@regression Selecting and changing a rating updates value, stars, and FormData', async ({
+      page,
+    }) => {
       let ratingState: () => Promise<{
         value: string;
         valid: boolean;
@@ -493,7 +497,9 @@ test.describe('rating-valid-submit', () => {
   const HOLLOW = '☆';
 
   test.describe('Form-associated star rating', () => {
-    test('Valid submit reports name and rating, including an empty name', async ({ page }) => {
+    test('@regression Valid submit reports name and rating, including an empty name', async ({
+      page,
+    }) => {
       await test.step("Navigate to /shadowdom_advanced, type 'Ada' into the Name field, click '3 stars' and click Submit.", async () => {
         await page.goto('/shadowdom_advanced');
         await page.locator('#name').fill('Ada');
@@ -547,7 +553,7 @@ test.describe('reload-reset', () => {
   const HOLLOW = '☆';
 
   test.describe('Form-associated star rating', () => {
-    test('Reload resets shadow DOM and form state', async ({ page }) => {
+    test('@regression Reload resets shadow DOM and form state', async ({ page }) => {
       await test.step("Navigate to /shadowdom_advanced, click the inner shadow button, select '3 stars', type 'Ada' and submit.", async () => {
         await page.goto('/shadowdom_advanced');
         await page.getByRole('button', { name: 'Click me' }).click();
@@ -595,7 +601,7 @@ test.describe('reload-reset', () => {
 // From slot-content.spec.ts
 test.describe('slot-content', () => {
   test.describe('Slots', () => {
-    test('Slots render light DOM content and fallback content', async ({ page }) => {
+    test('@regression Slots render light DOM content and fallback content', async ({ page }) => {
       await test.step('Navigate to /shadowdom_advanced and inspect the slot-card shadow root.', async () => {
         await page.goto('/shadowdom_advanced');
         const slots = await page.locator('#slot-card').evaluate((el) => {

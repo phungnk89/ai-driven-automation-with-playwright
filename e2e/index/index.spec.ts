@@ -6,7 +6,7 @@ import { expect, test } from '../../fixtures/baseTest';
 // From filter-by-name.spec.ts
 test.describe('filter-by-name', () => {
   test.describe('Client-side example filter', () => {
-    test('Filter by example name is case-insensitive', async ({ page }) => {
+    test('@regression Filter by example name is case-insensitive', async ({ page }) => {
       let items: import('@playwright/test').Locator;
       let visibleItems: import('@playwright/test').Locator;
       let empty: import('@playwright/test').Locator;
@@ -67,7 +67,7 @@ test.describe('filter-by-name', () => {
 // From filter-clear.spec.ts
 test.describe('filter-clear', () => {
   test.describe('Client-side example filter', () => {
-    test('Clearing the filter restores all examples', async ({ page }) => {
+    test('@regression Clearing the filter restores all examples', async ({ page }) => {
       await page.goto('/');
       const visibleItems = page.locator('#content ul li:visible');
       const empty = page.locator('#example-filter-empty');
@@ -119,7 +119,9 @@ test.describe('filter-clear', () => {
 // From filter-description-substring.spec.ts
 test.describe('filter-description-substring', () => {
   test.describe('Client-side example filter', () => {
-    test('Filter matches descriptions and literal substrings, not URLs', async ({ page }) => {
+    test('@regression Filter matches descriptions and literal substrings, not URLs', async ({
+      page,
+    }) => {
       let visibleItems: import('@playwright/test').Locator;
       let empty: import('@playwright/test').Locator;
       let filterInput: import('@playwright/test').Locator;
@@ -189,7 +191,7 @@ test.describe('filter-description-substring', () => {
 // From filter-empty-state.spec.ts
 test.describe('filter-empty-state', () => {
   test.describe('Client-side example filter', () => {
-    test('No matches shows the empty-state message', async ({ page }) => {
+    test('@regression No matches shows the empty-state message', async ({ page }) => {
       await page.goto('/');
       const items = page.locator('#content ul li');
       const visibleItems = page.locator('#content ul li:visible');
@@ -241,7 +243,7 @@ test.describe('filter-empty-state', () => {
 // From filter-multi-word.spec.ts
 test.describe('filter-multi-word', () => {
   test.describe('Client-side example filter', () => {
-    test('Multi-word filter requires every word', async ({ page }) => {
+    test('@regression Multi-word filter requires every word', async ({ page }) => {
       let visibleItems: import('@playwright/test').Locator;
       let empty: import('@playwright/test').Locator;
       let filterInput: import('@playwright/test').Locator;
@@ -305,7 +307,7 @@ test.describe('filter-multi-word', () => {
 // From filter-reload-enter.spec.ts
 test.describe('filter-reload-enter', () => {
   test.describe('Client-side example filter', () => {
-    test('Filter does not submit and resets on reload', async ({ page }) => {
+    test('@regression Filter does not submit and resets on reload', async ({ page }) => {
       await page.goto('/');
       const visibleItems = page.locator('#content ul li:visible');
       const empty = page.locator('#example-filter-empty');
@@ -362,7 +364,7 @@ test.describe('filter-reload-enter', () => {
 // From filtered-navigation.spec.ts
 test.describe('filtered-navigation', () => {
   test.describe('Filtered navigation', () => {
-    test('Open an example from the filtered list', async ({ page }) => {
+    test('@regression Open an example from the filtered list', async ({ page }) => {
       await test.step("Navigate to '/' and type 'A/B' into the filter.", async () => {
         await page.goto('/');
         const visibleItems = page.locator('#content ul li:visible');
@@ -408,7 +410,7 @@ test.describe('filtered-navigation', () => {
 // From header-footer-links.spec.ts
 test.describe('header-footer-links', () => {
   test.describe('Page structure and shared navigation', () => {
-    test('Home link and footer links', async ({ page }) => {
+    test('@regression Home link and footer links', async ({ page }) => {
       let homeLink: import('@playwright/test').Locator;
       let elementalLink: import('@playwright/test').Locator;
       let sauceLink: import('@playwright/test').Locator;
@@ -459,7 +461,7 @@ test.describe('header-footer-links', () => {
 // From page-structure.spec.ts
 test.describe('page-structure', () => {
   test.describe('Page structure and shared navigation', () => {
-    test('Initial page structure and example list', async ({ page }) => {
+    test('@regression Initial page structure and example list', async ({ page }) => {
       let list: import('@playwright/test').Locator;
 
       await test.step("Navigate to https://the-internet.herokuapp.com/ (baseURL + '/').", async () => {
@@ -605,7 +607,7 @@ test.describe('page-structure', () => {
 // From skip-link.spec.ts
 test.describe('skip-link', () => {
   test.describe('Page structure and shared navigation', () => {
-    test('Skip link appears on focus and jumps to content', async ({ page }) => {
+    test('@regression Skip link appears on focus and jumps to content', async ({ page }) => {
       let skipLink: import('@playwright/test').Locator;
 
       await test.step("Navigate to '/'.", async () => {

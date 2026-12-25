@@ -11,7 +11,7 @@ test.describe('authenticated-success', () => {
   test.describe('Authenticated Access and Page Content', () => {
     test.use({ httpCredentials: httpAuth });
 
-    test('Valid digest credentials open the success page', async ({ page }) => {
+    test('@regression Valid digest credentials open the success page', async ({ page }) => {
       // 1. In a fresh browser context with httpCredentials username 'admin' and password 'admin', navigate to https://the-internet.herokuapp.com/digest_auth and capture the navigation response.
       const response = await page.goto('/digest_auth');
 
@@ -41,7 +41,7 @@ test.describe('authenticated-success', () => {
 // From challenge-header.spec.ts
 test.describe('challenge-header', () => {
   test.describe('Unauthenticated Access and Challenge Handling', () => {
-    test('Unauthenticated request receives a Digest authentication challenge', async ({
+    test('@regression Unauthenticated request receives a Digest authentication challenge', async ({
       request,
     }) => {
       await test.step('Send an unauthenticated GET request to https://the-internet.herokuapp.com/digest_auth using a Playwright API request...', async () => {
@@ -86,7 +86,9 @@ test.describe('concurrent-contexts', () => {
   const CONGRATULATIONS = 'Congratulations! You must have the proper credentials.';
 
   test.describe('Credential Lifecycle, Caching, and Isolation', () => {
-    test('Two authenticated contexts load the page concurrently', async ({ openPage }) => {
+    test('@regression Two authenticated contexts load the page concurrently', async ({
+      openPage,
+    }) => {
       let firstContext: import('@playwright/test').BrowserContext;
       let firstPage: import('@playwright/test').Page;
       let secondContext: import('@playwright/test').BrowserContext;
@@ -166,7 +168,9 @@ test.describe('context-isolation', () => {
   const CONGRATULATIONS = 'Congratulations! You must have the proper credentials.';
 
   test.describe('Credential Lifecycle, Caching, and Isolation', () => {
-    test('Authentication does not leak to a new browser context', async ({ openPage }) => {
+    test('@regression Authentication does not leak to a new browser context', async ({
+      openPage,
+    }) => {
       let contextB: import('@playwright/test').BrowserContext;
       let pageB: import('@playwright/test').Page;
 
@@ -223,7 +227,7 @@ test.describe('credential-caching', () => {
   test.describe('Credential Lifecycle, Caching, and Isolation', () => {
     test.use({ httpCredentials: httpAuth });
 
-    test('Successful digest credentials are cached per origin in the browser context', async ({
+    test('@regression Successful digest credentials are cached per origin in the browser context', async ({
       context,
       page,
       openPage,
@@ -290,7 +294,7 @@ test.describe('credential-exact-match', () => {
   const CONGRATULATIONS = 'Congratulations! You must have the proper credentials.';
 
   test.describe('Unauthenticated Access and Challenge Handling', () => {
-    test('Credentials must match exactly (case-sensitive and whitespace-sensitive)', async ({
+    test('@regression Credentials must match exactly (case-sensitive and whitespace-sensitive)', async ({
       openPage,
     }) => {
       await test.step("In a fresh browser context with httpCredentials username 'Admin' and password 'admin', navigate to https://the-intern...", async () => {
@@ -373,7 +377,7 @@ test.describe('credentials-after-unauth', () => {
   const CONGRATULATIONS = 'Congratulations! You must have the proper credentials.';
 
   test.describe('Credential Lifecycle, Caching, and Isolation', () => {
-    test('Supplying valid credentials after an unauthenticated attempt unlocks the page', async ({
+    test('@regression Supplying valid credentials after an unauthenticated attempt unlocks the page', async ({
       openPage,
     }) => {
       let context: import('@playwright/test').BrowserContext;
@@ -418,7 +422,7 @@ test.describe('credentials-after-wrong', () => {
   test.describe('Credential Lifecycle, Caching, and Isolation', () => {
     test.use({ httpCredentials: httpAuthWrong });
 
-    test('Correcting wrong credentials in the same context unlocks the page', async ({
+    test('@regression Correcting wrong credentials in the same context unlocks the page', async ({
       context,
       page,
     }) => {
@@ -464,7 +468,7 @@ test.describe('credentials-after-wrong', () => {
 // From empty-credentials.spec.ts
 test.describe('empty-credentials', () => {
   test.describe('Unauthenticated Access and Challenge Handling', () => {
-    test('Empty credentials are rejected', async ({ openPage }) => {
+    test('@regression Empty credentials are rejected', async ({ openPage }) => {
       await test.step("In a fresh browser context with httpCredentials username '' and password '', navigate to https://the-internet.herokua...", async () => {
         const { page: emptyCredentialsPage } = await openPage({
           httpCredentials: { username: '', password: '' },
@@ -515,7 +519,9 @@ test.describe('history-navigation', () => {
   test.describe('Authenticated Access and Page Content', () => {
     test.use({ httpCredentials: httpAuth });
 
-    test('Browser history back and forward preserve authentication', async ({ page }) => {
+    test('@regression Browser history back and forward preserve authentication', async ({
+      page,
+    }) => {
       await test.step('In a fresh browser context with valid httpCredentials (admin/admin), navigate to https://the-internet.herokuapp.com/d...', async () => {
         const response = await page.goto('/digest_auth');
 
@@ -576,7 +582,9 @@ test.describe('navigate-away-and-return', () => {
   test.describe('Authenticated Access and Page Content', () => {
     test.use({ httpCredentials: httpAuth });
 
-    test('Navigate away to the home page and return with credentials', async ({ page }) => {
+    test('@regression Navigate away to the home page and return with credentials', async ({
+      page,
+    }) => {
       await test.step('In a fresh browser context with valid httpCredentials (admin/admin), navigate to https://the-internet.herokuapp.com/d...', async () => {
         const response = await page.goto('/digest_auth');
 
@@ -624,7 +632,9 @@ test.describe('navigate-away-and-return', () => {
 // From non-digest-authorization-header.spec.ts
 test.describe('non-digest-authorization-header', () => {
   test.describe('Unauthenticated Access and Challenge Handling', () => {
-    test('Non-Digest and malformed Authorization headers are rejected', async ({ request }) => {
+    test('@regression Non-Digest and malformed Authorization headers are rejected', async ({
+      request,
+    }) => {
       await test.step('Using a Playwright API request context, send a GET request to https://the-internet.herokuapp.com/digest_auth with hea...', async () => {
         const basicResponse = await request.get('/digest_auth', {
           headers: { Authorization: 'Basic YWRtaW46YWRtaW4=' },
@@ -678,7 +688,7 @@ test.describe('origin-scoped-credentials', () => {
   const CONGRATULATIONS = 'Congratulations! You must have the proper credentials.';
 
   test.describe('Unauthenticated Access and Challenge Handling', () => {
-    test('Credentials scoped to another origin are not sent', async ({ openPage }) => {
+    test('@regression Credentials scoped to another origin are not sent', async ({ openPage }) => {
       await test.step("In a fresh browser context with httpCredentials array [{ username: 'admin', password: 'admin', origin: 'https://examp...", async () => {
         const { page: otherOriginPage } = await openPage({
           httpCredentials: [
@@ -733,7 +743,7 @@ test.describe('reload-authenticated', () => {
   test.describe('Authenticated Access and Page Content', () => {
     test.use({ httpCredentials: httpAuth });
 
-    test('Reload keeps authenticated access', async ({ page }) => {
+    test('@regression Reload keeps authenticated access', async ({ page }) => {
       await test.step('In a fresh browser context with valid httpCredentials (admin/admin), navigate to https://the-internet.herokuapp.com/d...', async () => {
         const response = await page.goto('/digest_auth');
 
@@ -772,7 +782,7 @@ test.describe('repeated-reloads', () => {
   test.describe('Credential Lifecycle, Caching, and Isolation', () => {
     test.use({ httpCredentials: httpAuth });
 
-    test('Repeated reloads remain authenticated', async ({ page }) => {
+    test('@regression Repeated reloads remain authenticated', async ({ page }) => {
       let recordedBodyText: string;
 
       await test.step('In a fresh browser context with valid httpCredentials (admin/admin), navigate to https://the-internet.herokuapp.com/d...', async () => {
@@ -820,7 +830,7 @@ test.describe('second-page-same-context', () => {
   test.describe('Authenticated Access and Page Content', () => {
     test.use({ httpCredentials: httpAuth });
 
-    test('Second page in the same authenticated context is authenticated', async ({
+    test('@regression Second page in the same authenticated context is authenticated', async ({
       page: firstPage,
       context,
     }) => {
@@ -882,7 +892,7 @@ test.describe('success-page-content', () => {
   test.describe('Authenticated Access and Page Content', () => {
     test.use({ httpCredentials: httpAuth });
 
-    test('Success page content and links', async ({ page }) => {
+    test('@regression Success page content and links', async ({ page }) => {
       await test.step('In a fresh browser context with valid httpCredentials (admin/admin), navigate to https://the-internet.herokuapp.com/d...', async () => {
         const response = await page.goto('/digest_auth');
 
@@ -935,7 +945,7 @@ test.describe('success-page-content', () => {
 // From unauthenticated-401.spec.ts
 test.describe('unauthenticated-401', () => {
   test.describe('Unauthenticated Access and Challenge Handling', () => {
-    test('Direct navigation without credentials returns 401 and shows no protected content', async ({
+    test('@regression Direct navigation without credentials returns 401 and shows no protected content', async ({
       page,
     }) => {
       // 1. In a fresh browser context with no httpCredentials configured, navigate to https://the-internet.herokuapp.com/digest_auth and capture the navigation response.
@@ -968,7 +978,7 @@ test.describe('url-variants', () => {
   test.describe('Authenticated Access and Page Content', () => {
     test.use({ httpCredentials: httpAuth });
 
-    test('Query string and trailing slash variants render the same protected page', async ({
+    test('@regression Query string and trailing slash variants render the same protected page', async ({
       page,
     }) => {
       await test.step('In a fresh browser context with valid httpCredentials (admin/admin), navigate to https://the-internet.herokuapp.com/d...', async () => {
@@ -1024,7 +1034,7 @@ test.describe('wrong-password', () => {
   test.describe('Unauthenticated Access and Challenge Handling', () => {
     test.use({ httpCredentials: httpAuthWrong });
 
-    test('Wrong password is rejected', async ({ page }) => {
+    test('@regression Wrong password is rejected', async ({ page }) => {
       // 1. In a fresh browser context with httpCredentials username 'admin' and password 'wrong', navigate to https://the-internet.herokuapp.com/digest_auth and capture the navigation response.
       const response = await page.goto('/digest_auth');
 
@@ -1053,7 +1063,7 @@ test.describe('wrong-username', () => {
   test.describe('Unauthenticated Access and Challenge Handling', () => {
     test.use({ httpCredentials: httpAuthWrongUsername });
 
-    test('Wrong username is rejected', async ({ page }) => {
+    test('@regression Wrong username is rejected', async ({ page }) => {
       // 1. In a fresh browser context with httpCredentials username 'wrong' and password 'admin', navigate to https://the-internet.herokuapp.com/digest_auth and capture the navigation response.
       const response = await page.goto('/digest_auth');
 

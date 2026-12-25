@@ -7,7 +7,7 @@ import { fullUrl } from '../../data/urls';
 // From hover-boundary-leave.spec.ts
 test.describe('hover-boundary-leave', () => {
   test.describe('Figure hover interactions', () => {
-    test('Pointer inside the figure keeps the caption open and leaving hides it', async ({
+    test('@regression Pointer inside the figure keeps the caption open and leaving hides it', async ({
       page,
     }) => {
       let firstFigure: import('@playwright/test').Locator;
@@ -73,7 +73,7 @@ test.describe('hover-boundary-leave', () => {
 // From hover-each-figure.spec.ts
 test.describe('hover-each-figure', () => {
   test.describe('Figure hover interactions', () => {
-    test('Hovering each figure reveals only the matching caption', async ({ page }) => {
+    test('@regression Hovering each figure reveals only the matching caption', async ({ page }) => {
       let figures: import('@playwright/test').Locator;
       let captions: import('@playwright/test').Locator;
 
@@ -124,7 +124,7 @@ test.describe('hover-each-figure', () => {
 // From hover-keyboard-not-revealed.spec.ts
 test.describe('hover-keyboard-not-revealed', () => {
   test.describe('Figure hover interactions', () => {
-    test('Captions are not revealed by keyboard focus and hidden links are not in the accessibility tree', async ({
+    test('@regression Captions are not revealed by keyboard focus and hidden links are not in the accessibility tree', async ({
       page,
     }) => {
       let captions: import('@playwright/test').Locator;
@@ -183,7 +183,7 @@ test.describe('hover-keyboard-not-revealed', () => {
 // From hover-reveals-caption.spec.ts
 test.describe('hover-reveals-caption', () => {
   test.describe('Figure hover interactions', () => {
-    test('Hovering a figure reveals its caption and profile link', async ({ page }) => {
+    test('@regression Hovering a figure reveals its caption and profile link', async ({ page }) => {
       let figures: import('@playwright/test').Locator;
       let captions: import('@playwright/test').Locator;
 
@@ -232,7 +232,7 @@ test.describe('hover-reveals-caption', () => {
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Figure hover interactions', () => {
-    test('Initial page state and figure structure', async ({ page }) => {
+    test('@regression Initial page state and figure structure', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/hovers (baseURL + /hovers).', async () => {
         await page.goto('/hovers');
 
@@ -308,7 +308,7 @@ test.describe('initial-state', () => {
 // From profile-urls-404.spec.ts
 test.describe('profile-urls-404', () => {
   test.describe('Profile links and state reset', () => {
-    test('Direct navigation to profile URLs returns 404', async ({ page }) => {
+    test('@regression Direct navigation to profile URLs returns 404', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/users/1.', async () => {
         const response1 = await page.goto('/users/1');
 
@@ -349,7 +349,7 @@ test.describe('profile-urls-404', () => {
 // From reload-resets-hover.spec.ts
 test.describe('reload-resets-hover', () => {
   test.describe('Profile links and state reset', () => {
-    test('Reload clears hover state', async ({ page }) => {
+    test('@regression Reload clears hover state', async ({ page }) => {
       await test.step('Navigate to /hovers and hover the second figure.', async () => {
         await page.goto('/hovers');
         await page.locator('.figure').nth(1).hover();
@@ -385,7 +385,9 @@ test.describe('reload-resets-hover', () => {
 // From view-profile-navigates-404.spec.ts
 test.describe('view-profile-navigates-404', () => {
   test.describe('Profile links and state reset', () => {
-    test('Clicking View profile navigates to the 404 Not Found page', async ({ page }) => {
+    test('@regression Clicking View profile navigates to the 404 Not Found page', async ({
+      page,
+    }) => {
       let profileLink: import('@playwright/test').Locator;
 
       await test.step('Navigate to /hovers.', async () => {

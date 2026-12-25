@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Checkbox Functionality', () => {
-  test('@smoke should check and uncheck checkboxes', async ({ checkboxPage }) => {
+  test('@smoke @regression should check and uncheck checkboxes', async ({ checkboxPage }) => {
     await test.step('Open the page and verify initial checkbox state', async () => {
       await checkboxPage.goto();
       await expect(checkboxPage.checkbox(0)).not.toBeChecked();
@@ -19,7 +19,7 @@ test.describe('Checkbox Functionality', () => {
     });
   });
 
-  test('should handle multiple checkboxes independently', async ({ checkboxPage }) => {
+  test('@regression should handle multiple checkboxes independently', async ({ checkboxPage }) => {
     await test.step('Open the page and check both checkboxes', async () => {
       await checkboxPage.goto();
       await checkboxPage.setChecked(0, true);

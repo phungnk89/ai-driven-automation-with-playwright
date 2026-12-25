@@ -6,7 +6,9 @@ import { expect, test } from '../../fixtures/baseTest';
 // From click-without-moving.spec.ts
 test.describe('click-without-moving', () => {
   test.describe('Sortable list', () => {
-    test('Clicking an item without moving leaves the order unchanged', async ({ page }) => {
+    test('@regression Clicking an item without moving leaves the order unchanged', async ({
+      page,
+    }) => {
       await test.step('Navigate to /pointer_events and scroll #sortable into view.', async () => {
         await page.goto('/pointer_events');
         await page.locator('#sortable').scrollIntoViewIfNeeded();
@@ -43,7 +45,7 @@ test.describe('click-without-moving', () => {
 // From drag-first-to-bottom.spec.ts
 test.describe('drag-first-to-bottom', () => {
   test.describe('Sortable list', () => {
-    test('Dragging First below the list moves it to the end and reports only on drop', async ({
+    test('@regression Dragging First below the list moves it to the end and reports only on drop', async ({
       page,
     }) => {
       let first: import('@playwright/test').Locator;
@@ -130,7 +132,7 @@ test.describe('drag-first-to-bottom', () => {
 // From drag-fourth-to-top.spec.ts
 test.describe('drag-fourth-to-top', () => {
   test.describe('Sortable list', () => {
-    test('Dragging Fourth to the top places it before First', async ({ page }) => {
+    test('@regression Dragging Fourth to the top places it before First', async ({ page }) => {
       let fourth: import('@playwright/test').Locator;
       let fourthBox: { x: number; y: number; width: number; height: number };
       let firstBox: { x: number; y: number; width: number; height: number };
@@ -185,7 +187,7 @@ test.describe('drag-fourth-to-top', () => {
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Sortable list', () => {
-    test('Initial state of all pointer widgets', async ({ page }) => {
+    test('@regression Initial state of all pointer widgets', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/pointer_events.', async () => {
         const response = await page.goto('/pointer_events');
 
@@ -269,7 +271,7 @@ test.describe('initial-state', () => {
 // From long-press-cancel-and-keyboard.spec.ts
 test.describe('long-press-cancel-and-keyboard', () => {
   test.describe('Long press', () => {
-    test('Leaving the button early cancels long press; keyboard does not trigger it', async ({
+    test('@regression Leaving the button early cancels long press; keyboard does not trigger it', async ({
       page,
     }) => {
       let button: import('@playwright/test').Locator;
@@ -345,7 +347,7 @@ test.describe('long-press-cancel-and-keyboard', () => {
 // From long-press-timing.spec.ts
 test.describe('long-press-timing', () => {
   test.describe('Long press', () => {
-    test('Short press and long hold produce distinct results', async ({ page }) => {
+    test('@regression Short press and long hold produce distinct results', async ({ page }) => {
       let cx: number;
       let cy: number;
       let result: import('@playwright/test').Locator;
@@ -411,7 +413,7 @@ test.describe('long-press-timing', () => {
 // From swipe-edge-cases.spec.ts
 test.describe('swipe-edge-cases', () => {
   test.describe('Swipe', () => {
-    test('Swipe edge cases: start location, vertical movement and release outside', async ({
+    test('@regression Swipe edge cases: start location, vertical movement and release outside', async ({
       page,
     }) => {
       let box: { x: number; y: number; width: number; height: number };
@@ -480,7 +482,9 @@ test.describe('swipe-edge-cases', () => {
 // From swipe-mouse-directions.spec.ts
 test.describe('swipe-mouse-directions', () => {
   test.describe('Swipe', () => {
-    test('Mouse swipes right and left report direction and pointer type', async ({ page }) => {
+    test('@regression Mouse swipes right and left report direction and pointer type', async ({
+      page,
+    }) => {
       let centerY: number;
       let centerX: number;
 
@@ -524,7 +528,7 @@ test.describe('swipe-mouse-directions', () => {
 // From swipe-threshold.spec.ts
 test.describe('swipe-threshold', () => {
   test.describe('Swipe', () => {
-    test('Swipe threshold boundary at 49 versus 50 pixels', async ({ page }) => {
+    test('@regression Swipe threshold boundary at 49 versus 50 pixels', async ({ page }) => {
       let centerX: number;
       let y: number;
       let result: import('@playwright/test').Locator;
@@ -591,7 +595,7 @@ test.describe('touch-gestures-cdp', () => {
   test.describe('Touch support', () => {
     test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
 
-    test('Touch gestures via CDP drive swipe and long-press with pointerType touch', async ({
+    test('@regression Touch gestures via CDP drive swipe and long-press with pointerType touch', async ({
       page,
       context,
     }) => {

@@ -6,7 +6,7 @@ import { expect, test } from '../../fixtures/baseTest';
 // From add-after-delete.spec.ts
 test.describe('add-after-delete', () => {
   test.describe('Add/Remove Elements', () => {
-    test('Add again after deleting all elements', async ({ page }) => {
+    test('@regression Add again after deleting all elements', async ({ page }) => {
       let addButton: import('@playwright/test').Locator;
       let deleteButtons: import('@playwright/test').Locator;
 
@@ -37,7 +37,7 @@ test.describe('add-after-delete', () => {
 // From add-remove-initial-state.spec.ts
 test.describe('add-remove-initial-state', () => {
   test.describe('Add/Remove Elements', () => {
-    test('Initial page state', async ({ page }) => {
+    test('@regression Initial page state', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/add_remove_elements/.', async () => {
         await page.goto('/add_remove_elements/');
       });
@@ -60,7 +60,7 @@ test.describe('add-remove-initial-state', () => {
 // From add-remove-multiple-elements.spec.ts
 test.describe('add-remove-multiple-elements', () => {
   test.describe('Add/Remove Elements', () => {
-    test('Add multiple elements', async ({ page }) => {
+    test('@regression Add multiple elements', async ({ page }) => {
       let addButton: import('@playwright/test').Locator;
       let deleteButtons: import('@playwright/test').Locator;
 
@@ -89,7 +89,7 @@ test.describe('add-remove-multiple-elements', () => {
 // From add-remove-reload.spec.ts
 test.describe('add-remove-reload', () => {
   test.describe('Add/Remove Elements', () => {
-    test('Reload clears generated elements', async ({ page }) => {
+    test('@regression Reload clears generated elements', async ({ page }) => {
       let addButton: import('@playwright/test').Locator;
       let deleteButtons: import('@playwright/test').Locator;
 
@@ -119,7 +119,7 @@ test.describe('add-remove-reload', () => {
 // From add-remove-repeated-operations.spec.ts
 test.describe('add-remove-repeated-operations', () => {
   test.describe('Add/Remove Elements', () => {
-    test('Repeated add and delete operations', async ({ page }) => {
+    test('@regression Repeated add and delete operations', async ({ page }) => {
       let addButton: import('@playwright/test').Locator;
       let deleteButtons: import('@playwright/test').Locator;
 
@@ -153,7 +153,7 @@ test.describe('add-remove-repeated-operations', () => {
 // From add-remove-single-element.spec.ts
 test.describe('add-remove-single-element', () => {
   test.describe('Add/Remove Elements', () => {
-    test('Add one element', async ({ page }) => {
+    test('@regression Add one element', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/add_remove_elements/ and verify the "Add Element" button is visible.', async () => {
         await page.goto('/add_remove_elements/');
         await expect(page.getByRole('button', { name: 'Add Element' })).toBeVisible();
@@ -174,7 +174,7 @@ test.describe('add-remove-single-element', () => {
 // From delete-all-elements.spec.ts
 test.describe('delete-all-elements', () => {
   test.describe('Add/Remove Elements', () => {
-    test('Delete all added elements', async ({ page }) => {
+    test('@regression Delete all added elements', async ({ page }) => {
       let addButton: import('@playwright/test').Locator;
       let deleteButtons: import('@playwright/test').Locator;
 
@@ -206,7 +206,7 @@ test.describe('delete-all-elements', () => {
 // From delete-one-element.spec.ts
 test.describe('delete-one-element', () => {
   test.describe('Add/Remove Elements', () => {
-    test('Delete one of several elements', async ({ page }) => {
+    test('@regression Delete one of several elements', async ({ page }) => {
       let addButton: import('@playwright/test').Locator;
       let deleteButtons: import('@playwright/test').Locator;
 

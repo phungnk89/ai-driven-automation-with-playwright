@@ -7,7 +7,9 @@ import { fullUrl } from '../../data/urls';
 // From bottom-frame-sibling.spec.ts
 test.describe('bottom-frame-sibling', () => {
   test.describe('Frameset structure and frame content', () => {
-    test('The bottom frame is a sibling of frame-top, not its child', async ({ page }) => {
+    test('@regression The bottom frame is a sibling of frame-top, not its child', async ({
+      page,
+    }) => {
       await test.step('Navigate to /nested_frames.', async () => {
         await page.goto('/nested_frames');
 
@@ -51,7 +53,7 @@ test.describe('bottom-frame-sibling', () => {
 // From chained-frame-locator.spec.ts
 test.describe('chained-frame-locator', () => {
   test.describe('Frameset structure and frame content', () => {
-    test('Chained frameLocator reaches each nested frame', async ({ page }) => {
+    test('@regression Chained frameLocator reaches each nested frame', async ({ page }) => {
       await test.step('Navigate to /nested_frames.', async () => {
         await page.goto('/nested_frames');
 
@@ -100,7 +102,9 @@ test.describe('chained-frame-locator', () => {
 // From direct-frame-top.spec.ts
 test.describe('direct-frame-top', () => {
   test.describe('Frameset structure and frame content', () => {
-    test('Direct navigation to /frame_top renders its three child frames', async ({ page }) => {
+    test('@regression Direct navigation to /frame_top renders its three child frames', async ({
+      page,
+    }) => {
       await test.step('Navigate directly to https://the-internet.herokuapp.com/frame_top.', async () => {
         const response = await page.goto('/frame_top');
 
@@ -147,7 +151,7 @@ test.describe('direct-frame-top', () => {
 // From initial-frameset.spec.ts
 test.describe('initial-frameset', () => {
   test.describe('Frameset structure and frame content', () => {
-    test('Initial frameset structure and frame inventory', async ({ page }) => {
+    test('@regression Initial frameset structure and frame inventory', async ({ page }) => {
       let frameTop: import('@playwright/test').Frame | null;
 
       await test.step('Navigate to https://the-internet.herokuapp.com/nested_frames.', async () => {
@@ -223,7 +227,7 @@ test.describe('initial-frameset', () => {
 // From left-right-frames.spec.ts
 test.describe('left-right-frames', () => {
   test.describe('Frameset structure and frame content', () => {
-    test('Read the left and right frames', async ({ page }) => {
+    test('@regression Read the left and right frames', async ({ page }) => {
       await test.step("Navigate to /nested_frames and resolve `page.frame({ name: 'frame-left' })`.", async () => {
         await page.goto('/nested_frames');
         const frameLeft = page.frame({ name: 'frame-left' });
@@ -259,7 +263,9 @@ test.describe('left-right-frames', () => {
 // From main-page-does-not-pierce-frames.spec.ts
 test.describe('main-page-does-not-pierce-frames', () => {
   test.describe('Frameset structure and frame content', () => {
-    test('Locators on the main page do not cross frame boundaries', async ({ page }) => {
+    test('@regression Locators on the main page do not cross frame boundaries', async ({
+      page,
+    }) => {
       await test.step('Navigate to /nested_frames.', async () => {
         await page.goto('/nested_frames');
 
@@ -306,7 +312,7 @@ test.describe('main-page-does-not-pierce-frames', () => {
 // From middle-frame.spec.ts
 test.describe('middle-frame', () => {
   test.describe('Frameset structure and frame content', () => {
-    test('Read the middle frame through its content element', async ({ page }) => {
+    test('@regression Read the middle frame through its content element', async ({ page }) => {
       let frameMiddle: import('@playwright/test').Frame | null;
       let frameLeft: import('@playwright/test').Frame | null;
       let frameRight: import('@playwright/test').Frame | null;
@@ -348,7 +354,7 @@ test.describe('middle-frame', () => {
 // From top-level-frames.spec.ts
 test.describe('top-level-frames', () => {
   test.describe('Frameset structure and frame content', () => {
-    test('Top-level frames expose the expected child structure', async ({ page }) => {
+    test('@regression Top-level frames expose the expected child structure', async ({ page }) => {
       let frameTop: import('@playwright/test').Frame | null;
       let frameBottom: import('@playwright/test').Frame | null;
 

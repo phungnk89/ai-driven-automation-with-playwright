@@ -6,7 +6,7 @@ import { expect, test } from '../../fixtures/baseTest';
 // From spa-active-link-noop.spec.ts
 test.describe('spa-active-link-noop', () => {
   test.describe('SPA Routing', () => {
-    test('Clicking the already-active link is a no-op', async ({ page }) => {
+    test('@regression Clicking the already-active link is a no-op', async ({ page }) => {
       const nav = page.locator('#spa-nav');
 
       let H: number;
@@ -75,7 +75,7 @@ test.describe('spa-active-link-noop', () => {
 // From spa-back-forward.spec.ts
 test.describe('spa-back-forward', () => {
   test.describe('SPA Routing', () => {
-    test('Browser Back and Forward traverse SPA views and increment the counter', async ({
+    test('@regression Browser Back and Forward traverse SPA views and increment the counter', async ({
       page,
     }) => {
       const nav = page.locator('#spa-nav');
@@ -168,7 +168,9 @@ test.describe('spa-back-forward', () => {
 // From spa-click-about-client-side.spec.ts
 test.describe('spa-click-about-client-side', () => {
   test.describe('SPA Routing', () => {
-    test('Clicking About swaps the view without a full page reload', async ({ page }) => {
+    test('@regression Clicking About swaps the view without a full page reload', async ({
+      page,
+    }) => {
       await test.step("Navigate to https://the-internet.herokuapp.com/spa and set a window marker (window.__marker = 'alive').", async () => {
         await page.goto('/spa');
         await page.evaluate(() => {
@@ -215,7 +217,7 @@ test.describe('spa-click-about-client-side', () => {
 // From spa-contact-then-home.spec.ts
 test.describe('spa-contact-then-home', () => {
   test.describe('SPA Routing', () => {
-    test('Navigating Contact then Home updates view and counter', async ({ page }) => {
+    test('@regression Navigating Contact then Home updates view and counter', async ({ page }) => {
       const nav = page.locator('#spa-nav');
 
       await test.step('Navigate to https://the-internet.herokuapp.com/spa.', async () => {
@@ -289,7 +291,9 @@ test.describe('spa-contact-then-home', () => {
 // From spa-direct-load-routes.spec.ts
 test.describe('spa-direct-load-routes', () => {
   test.describe('SPA Routing', () => {
-    test('Direct loading each SPA route renders the matching view', async ({ page }) => {
+    test('@regression Direct loading each SPA route renders the matching view', async ({
+      page,
+    }) => {
       let response: import('@playwright/test').Response | null;
 
       await test.step('Navigate directly to https://the-internet.herokuapp.com/spa/about.', async () => {
@@ -366,7 +370,7 @@ test.describe('spa-direct-load-routes', () => {
 // From spa-initial-state.spec.ts
 test.describe('spa-initial-state', () => {
   test.describe('SPA Routing', () => {
-    test('Initial SPA page state', async ({ page }) => {
+    test('@regression Initial SPA page state', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/spa (fresh load).', async () => {
         const response = await page.goto('/spa');
 
@@ -440,7 +444,7 @@ test.describe('spa-initial-state', () => {
 // From spa-keyboard-and-active-styling.spec.ts
 test.describe('spa-keyboard-and-active-styling', () => {
   test.describe('SPA Routing', () => {
-    test('Keyboard activation and active-link styling', async ({ page }) => {
+    test('@regression Keyboard activation and active-link styling', async ({ page }) => {
       const nav = page.locator('#spa-nav');
 
       await test.step('Navigate to https://the-internet.herokuapp.com/spa and inspect link styles and ARIA.', async () => {
@@ -503,7 +507,9 @@ test.describe('spa-keyboard-and-active-styling', () => {
 // From spa-reload-resets-counter.spec.ts
 test.describe('spa-reload-resets-counter', () => {
   test.describe('SPA Routing', () => {
-    test('Reloading an SPA route keeps the view but resets the counter', async ({ page }) => {
+    test('@regression Reloading an SPA route keeps the view but resets the counter', async ({
+      page,
+    }) => {
       await test.step("Navigate to https://the-internet.herokuapp.com/spa and click 'About'.", async () => {
         await page.goto('/spa');
         await page.locator('#spa-nav').getByRole('link', { name: 'About' }).click();
@@ -551,7 +557,7 @@ test.describe('spa-reload-resets-counter', () => {
 // From spa-unknown-routes-404.spec.ts
 test.describe('spa-unknown-routes-404', () => {
   test.describe('SPA Routing', () => {
-    test('Unknown and trailing-slash SPA paths return 404 without the SPA view', async ({
+    test('@regression Unknown and trailing-slash SPA paths return 404 without the SPA view', async ({
       page,
     }) => {
       let response: import('@playwright/test').Response | null;

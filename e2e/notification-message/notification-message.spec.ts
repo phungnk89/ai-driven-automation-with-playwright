@@ -17,7 +17,7 @@ test.describe('click-here-loads-new-message', () => {
   }
 
   test.describe('Loading new notices', () => {
-    test('Clicking "Click here" loads a new notification', async ({ page }) => {
+    test('@regression Clicking "Click here" loads a new notification', async ({ page }) => {
       await test.step('Navigate to /notification_message and confirm one notice is visible.', async () => {
         await page.goto('/notification_message');
         await expect(page).toHaveURL('/notification_message_rendered');
@@ -62,7 +62,9 @@ test.describe('click-here-loads-new-message', () => {
 // From close-dismisses-notice.spec.ts
 test.describe('close-dismisses-notice', () => {
   test.describe('Dismissing the notification', () => {
-    test('Close link dismisses the notification without leaving the page', async ({ page }) => {
+    test('@regression Close link dismisses the notification without leaving the page', async ({
+      page,
+    }) => {
       let close: import('@playwright/test').Locator;
 
       await test.step('Navigate to /notification_message.', async () => {
@@ -108,7 +110,7 @@ test.describe('close-dismisses-notice', () => {
 // From direct-rendered-no-notice.spec.ts
 test.describe('direct-rendered-no-notice', () => {
   test.describe('Initial notification display', () => {
-    test('Direct visit to /notification_message_rendered without a flash shows no notice', async ({
+    test('@regression Direct visit to /notification_message_rendered without a flash shows no notice', async ({
       page,
     }) => {
       // 1. In a fresh browser context, navigate directly to https://the-internet.herokuapp.com/notification_message_rendered.
@@ -149,7 +151,9 @@ test.describe('dismiss-then-new-message', () => {
   }
 
   test.describe('Dismissing the notification', () => {
-    test('After dismissing, clicking "Click here" shows a new notification', async ({ page }) => {
+    test('@regression After dismissing, clicking "Click here" shows a new notification', async ({
+      page,
+    }) => {
       await test.step('Navigate to /notification_message and dismiss the notice by clicking #flash a.close.', async () => {
         await page.goto('/notification_message');
         await page.locator('#flash a.close').click();
@@ -187,7 +191,7 @@ test.describe('dismiss-then-new-message', () => {
 // From dismiss-then-reload.spec.ts
 test.describe('dismiss-then-reload', () => {
   test.describe('Dismissing the notification', () => {
-    test('Dismissal remains cleared across a reload', async ({ page }) => {
+    test('@regression Dismissal remains cleared across a reload', async ({ page }) => {
       await test.step('Navigate to /notification_message and click #flash a.close, then wait until #flash is removed from the DOM.', async () => {
         await page.goto('/notification_message');
         await page.locator('#flash a.close').click();
@@ -232,7 +236,7 @@ test.describe('initial-notification', () => {
   }
 
   test.describe('Initial notification display', () => {
-    test('Navigating to /notification_message redirects and shows a notification', async ({
+    test('@regression Navigating to /notification_message redirects and shows a notification', async ({
       page,
     }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/notification_message.', async () => {
@@ -286,7 +290,9 @@ test.describe('message-randomness-set', () => {
   }
 
   test.describe('Initial notification display', () => {
-    test('Message is always one of the two expected notices across loads', async ({ page }) => {
+    test('@regression Message is always one of the two expected notices across loads', async ({
+      page,
+    }) => {
       await test.step('Navigate to /notification_message and read the notice text.', async () => {
         await page.goto('/notification_message');
         await expect(page).toHaveURL('/notification_message_rendered');
@@ -324,7 +330,7 @@ test.describe('message-randomness-set', () => {
 // From reload-clears-notice.spec.ts
 test.describe('reload-clears-notice', () => {
   test.describe('Loading new notices', () => {
-    test('Plain reload clears the displayed notification', async ({ page }) => {
+    test('@regression Plain reload clears the displayed notification', async ({ page }) => {
       await test.step('Navigate to /notification_message.', async () => {
         await page.goto('/notification_message');
         await expect(page).toHaveURL('/notification_message_rendered');
@@ -375,7 +381,9 @@ test.describe('repeated-click-here', () => {
   }
 
   test.describe('Loading new notices', () => {
-    test('Repeated "Click here" clicks always leave a single valid notice', async ({ page }) => {
+    test('@regression Repeated "Click here" clicks always leave a single valid notice', async ({
+      page,
+    }) => {
       await test.step('Navigate to /notification_message.', async () => {
         await page.goto('/notification_message');
         await expect(page.locator('#flash')).toBeVisible();

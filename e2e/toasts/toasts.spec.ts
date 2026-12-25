@@ -6,7 +6,7 @@ import { expect, test } from '../../fixtures/baseTest';
 // From duration-url-auto-dismiss.spec.ts
 test.describe('duration-url-auto-dismiss', () => {
   test.describe('Dismissal and duration control', () => {
-    test('Custom duration from the URL auto-dismisses toasts', async ({ page }) => {
+    test('@regression Custom duration from the URL auto-dismisses toasts', async ({ page }) => {
       let toast1: import('@playwright/test').Locator;
       let toast2: import('@playwright/test').Locator;
 
@@ -56,7 +56,7 @@ test.describe('duration-url-auto-dismiss', () => {
 // From duration-zero-and-change.spec.ts
 test.describe('duration-zero-and-change', () => {
   test.describe('Dismissal and duration control', () => {
-    test('Duration zero keeps toasts open and later duration changes apply only to new toasts', async ({
+    test('@regression Duration zero keeps toasts open and later duration changes apply only to new toasts', async ({
       page,
     }) => {
       let toast1: import('@playwright/test').Locator;
@@ -121,7 +121,9 @@ test.describe('duration-zero-and-change', () => {
 // From error-info-stacking.spec.ts
 test.describe('error-info-stacking', () => {
   test.describe('Showing toasts', () => {
-    test('Show error and info toasts with roles and vertical stacking', async ({ page }) => {
+    test('@regression Show error and info toasts with roles and vertical stacking', async ({
+      page,
+    }) => {
       let toast1: import('@playwright/test').Locator;
       let toast2: import('@playwright/test').Locator;
       let box2: { x: number; y: number; width: number; height: number } | null;
@@ -208,7 +210,7 @@ test.describe('error-info-stacking', () => {
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Showing toasts', () => {
-    test('Initial page state', async ({ page }) => {
+    test('@regression Initial page state', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/toasts.', async () => {
         await page.goto('/toasts');
 
@@ -295,7 +297,9 @@ test.describe('initial-state', () => {
 // From invalid-duration-url.spec.ts
 test.describe('invalid-duration-url', () => {
   test.describe('Edge cases and page state', () => {
-    test('Invalid duration query parameters fall back to the default', async ({ page }) => {
+    test('@regression Invalid duration query parameters fall back to the default', async ({
+      page,
+    }) => {
       await test.step('For each query value in ["abc", "-5", "12.5", "1000abc", ""], navigate to `https://the-internet.herokuapp.com/toasts?...', async () => {
         for (const value of ['abc', '-5', '12.5', '1000abc', '']) {
           await page.goto(`/toasts?duration=${value}`);
@@ -329,7 +333,7 @@ test.describe('invalid-duration-url', () => {
 // From keyboard-activation.spec.ts
 test.describe('keyboard-activation', () => {
   test.describe('Edge cases and page state', () => {
-    test('Keyboard activation and close', async ({ page }) => {
+    test('@regression Keyboard activation and close', async ({ page }) => {
       let toast1: import('@playwright/test').Locator;
       let toast2: import('@playwright/test').Locator;
 
@@ -389,7 +393,9 @@ test.describe('keyboard-activation', () => {
 // From manual-close-reflow.spec.ts
 test.describe('manual-close-reflow', () => {
   test.describe('Dismissal and duration control', () => {
-    test('Manual close removes only the selected toast and reflows the stack', async ({ page }) => {
+    test('@regression Manual close removes only the selected toast and reflows the stack', async ({
+      page,
+    }) => {
       let toast1: import('@playwright/test').Locator;
       let toast2: import('@playwright/test').Locator;
       let toast3: import('@playwright/test').Locator;
@@ -465,7 +471,7 @@ test.describe('manual-close-reflow', () => {
 // From non-positive-duration-input.spec.ts
 test.describe('non-positive-duration-input', () => {
   test.describe('Edge cases and page state', () => {
-    test('Non-positive or blank duration input keeps toasts open', async ({ page }) => {
+    test('@regression Non-positive or blank duration input keeps toasts open', async ({ page }) => {
       let duration: import('@playwright/test').Locator;
       let toast1: import('@playwright/test').Locator;
       let toast2: import('@playwright/test').Locator;
@@ -541,7 +547,7 @@ test.describe('non-positive-duration-input', () => {
 // From reload-reset.spec.ts
 test.describe('reload-reset', () => {
   test.describe('Edge cases and page state', () => {
-    test('Reload resets toast state and counter', async ({ page }) => {
+    test('@regression Reload resets toast state and counter', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/toasts?duration=0.', async () => {
         await page.goto('/toasts?duration=0');
 
@@ -592,7 +598,7 @@ test.describe('reload-reset', () => {
 // From success-toast-default-dismiss.spec.ts
 test.describe('success-toast-default-dismiss', () => {
   test.describe('Showing toasts', () => {
-    test('Show success toast and default auto-dismiss', async ({ page }) => {
+    test('@regression Show success toast and default auto-dismiss', async ({ page }) => {
       let toast: import('@playwright/test').Locator;
 
       await test.step('Navigate to https://the-internet.herokuapp.com/toasts (no query parameters).', async () => {

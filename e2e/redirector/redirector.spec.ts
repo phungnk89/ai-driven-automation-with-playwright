@@ -7,7 +7,7 @@ import { fullUrl } from '../../data/urls';
 // From redirector-back-forward-history.spec.ts
 test.describe('redirector-back-forward-history', () => {
   test.describe('Redirect Link', () => {
-    test('Browser Back and Forward after the redirect', async ({ page }) => {
+    test('@regression Browser Back and Forward after the redirect', async ({ page }) => {
       let initialHistoryLength: number;
 
       await test.step('Navigate to https://the-internet.herokuapp.com/redirector.', async () => {
@@ -64,7 +64,9 @@ test.describe('redirector-back-forward-history', () => {
 // From redirector-click-follows-302.spec.ts
 test.describe('redirector-click-follows-302', () => {
   test.describe('Redirect Link', () => {
-    test('Clicking "here" follows HTTP 302 to the Status Codes page', async ({ page }) => {
+    test('@regression Clicking "here" follows HTTP 302 to the Status Codes page', async ({
+      page,
+    }) => {
       type NavResponse = { url: string; status: number; location: string | undefined };
       let navResponses: NavResponse[];
 
@@ -115,7 +117,9 @@ test.describe('redirector-click-follows-302', () => {
 // From redirector-destination-reload.spec.ts
 test.describe('redirector-destination-reload', () => {
   test.describe('Redirect Link', () => {
-    test('Reloading the destination does not re-trigger the redirect', async ({ page }) => {
+    test('@regression Reloading the destination does not re-trigger the redirect', async ({
+      page,
+    }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/redirector and click #redirect.', async () => {
         await page.goto('/redirector');
         await page.locator('#redirect').click();
@@ -158,7 +162,9 @@ test.describe('redirector-destination-reload', () => {
 // From redirector-direct-visit.spec.ts
 test.describe('redirector-direct-visit', () => {
   test.describe('Redirect Link', () => {
-    test('Direct browser navigation to /redirect lands on /status_codes', async ({ page }) => {
+    test('@regression Direct browser navigation to /redirect lands on /status_codes', async ({
+      page,
+    }) => {
       await test.step('Navigate directly to https://the-internet.herokuapp.com/redirect in the browser and record navigation responses.', async () => {
         type NavResponse = { url: string; status: number; location: string | undefined };
         const navResponses: NavResponse[] = [];
@@ -209,7 +215,7 @@ test.describe('redirector-direct-visit', () => {
 // From redirector-initial-state.spec.ts
 test.describe('redirector-initial-state', () => {
   test.describe('Redirect Link', () => {
-    test('Initial redirect page content and link target', async ({ page }) => {
+    test('@regression Initial redirect page content and link target', async ({ page }) => {
       let response: import('@playwright/test').Response | null;
 
       await test.step('Navigate to https://the-internet.herokuapp.com/redirector.', async () => {
@@ -263,7 +269,7 @@ test.describe('redirector-initial-state', () => {
 // From redirector-invalid-paths.spec.ts
 test.describe('redirector-invalid-paths', () => {
   test.describe('Redirect Link', () => {
-    test('Unknown and trailing-slash redirect paths return 404', async ({ page }) => {
+    test('@regression Unknown and trailing-slash redirect paths return 404', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/redirector/ (trailing slash).', async () => {
         const redirectorSlash = await page.goto('/redirector/');
 
@@ -298,7 +304,7 @@ test.describe('redirector-invalid-paths', () => {
 // From redirector-raw-302-api.spec.ts
 test.describe('redirector-raw-302-api', () => {
   test.describe('Redirect Link', () => {
-    test('Raw redirect response contract (API-only guidance)', async ({ request }) => {
+    test('@regression Raw redirect response contract (API-only guidance)', async ({ request }) => {
       await test.step("API-only guidance: using Playwright's request fixture, issue GET https://the-internet.herokuapp.com/redirect with max...", async () => {
         const rawResponse = await request.get('/redirect', { maxRedirects: 0 });
 
@@ -335,7 +341,9 @@ test.describe('redirector-raw-302-api', () => {
 // From redirector-status-code-pages.spec.ts
 test.describe('redirector-status-code-pages', () => {
   test.describe('Redirect Link', () => {
-    test('Status-code detail pages return their named HTTP status', async ({ page }) => {
+    test('@regression Status-code detail pages return their named HTTP status', async ({
+      page,
+    }) => {
       const detailLinkExpectations = async (code: string) => {
         const heading = page.getByRole('heading', { name: 'Status Codes', level: 3 });
         const content = page.locator('#content');
@@ -402,7 +410,7 @@ test.describe('redirector-status-code-pages', () => {
 // From redirector-status-codes-content.spec.ts
 test.describe('redirector-status-codes-content', () => {
   test.describe('Redirect Link', () => {
-    test('Destination Status Codes page content and links', async ({ page }) => {
+    test('@regression Destination Status Codes page content and links', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/status_codes (fresh load).', async () => {
         const response = await page.goto('/status_codes');
 

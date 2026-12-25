@@ -6,7 +6,9 @@ import { expect, test } from '../../fixtures/baseTest';
 // From default-call-and-repeat.spec.ts
 test.describe('default-call-and-repeat', () => {
   test.describe('Page state and successful calls', () => {
-    test('Default call succeeds and a second call resets the attempts list', async ({ page }) => {
+    test('@regression Default call succeeds and a second call resets the attempts list', async ({
+      page,
+    }) => {
       test.setTimeout(60000);
       let button: import('@playwright/test').Locator;
       let statusText: import('@playwright/test').Locator;
@@ -104,7 +106,9 @@ test.describe('default-call-and-repeat', () => {
 // From delay-step-and-empty.spec.ts
 test.describe('delay-step-and-empty', () => {
   test.describe('Validation and boundaries', () => {
-    test('Step-mismatched delay is blocked; empty delay is submitted as zero', async ({ page }) => {
+    test('@regression Step-mismatched delay is blocked; empty delay is submitted as zero', async ({
+      page,
+    }) => {
       test.setTimeout(60000);
       let requests: string[];
       let delay: import('@playwright/test').Locator;
@@ -197,7 +201,7 @@ test.describe('delay-step-and-empty', () => {
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Page state and successful calls', () => {
-    test('Initial page state', async ({ page }) => {
+    test('@regression Initial page state', async ({ page }) => {
       let apiRequests: string[];
 
       await test.step('Navigate to https://the-internet.herokuapp.com/slow_api, registering a request listener for URLs containing /slow_api...', async () => {
@@ -306,7 +310,7 @@ test.describe('initial-state', () => {
 // From max-delay-and-reload.spec.ts
 test.describe('max-delay-and-reload', () => {
   test.describe('Validation and boundaries', () => {
-    test('Maximum delay is honoured and reload restores defaults', async ({ page }) => {
+    test('@regression Maximum delay is honoured and reload restores defaults', async ({ page }) => {
       test.setTimeout(40000);
 
       let delay: import('@playwright/test').Locator;
@@ -409,7 +413,7 @@ test.describe('max-delay-and-reload', () => {
 // From out-of-range-validation.spec.ts
 test.describe('out-of-range-validation', () => {
   test.describe('Validation and boundaries', () => {
-    test('Out-of-range delay and fail values block submission', async ({ page }) => {
+    test('@regression Out-of-range delay and fail values block submission', async ({ page }) => {
       let requests: string[];
       let delay: import('@playwright/test').Locator;
       let fail: import('@playwright/test').Locator;
@@ -519,7 +523,7 @@ test.describe('out-of-range-validation', () => {
 // From retry-disabled-gives-up.spec.ts
 test.describe('retry-disabled-gives-up', () => {
   test.describe('Retries on failure', () => {
-    test('Retry disabled gives up after the first attempt', async ({ page }) => {
+    test('@regression Retry disabled gives up after the first attempt', async ({ page }) => {
       let requests: string[];
       let statusText: import('@playwright/test').Locator;
       let attemptItems: import('@playwright/test').Locator;
@@ -601,7 +605,7 @@ test.describe('retry-disabled-gives-up', () => {
 // From retry-limit-gives-up.spec.ts
 test.describe('retry-limit-gives-up', () => {
   test.describe('Retries on failure', () => {
-    test('Retries are capped at three: failing five times gives up after four attempts', async ({
+    test('@regression Retries are capped at three: failing five times gives up after four attempts', async ({
       page,
     }) => {
       test.setTimeout(40000);
@@ -723,7 +727,7 @@ test.describe('retry-limit-gives-up', () => {
 // From retry-recovers-429.spec.ts
 test.describe('retry-recovers-429', () => {
   test.describe('Retries on failure', () => {
-    test('Too Many Requests (429) exposes Retry-After and recovers on the third attempt', async ({
+    test('@regression Too Many Requests (429) exposes Retry-After and recovers on the third attempt', async ({
       page,
     }) => {
       test.setTimeout(40000);
@@ -822,7 +826,9 @@ test.describe('retry-recovers-429', () => {
 // From retry-recovers-503.spec.ts
 test.describe('retry-recovers-503', () => {
   test.describe('Retries on failure', () => {
-    test('Service Unavailable (503) recovers on the fourth attempt', async ({ page }) => {
+    test('@regression Service Unavailable (503) recovers on the fourth attempt', async ({
+      page,
+    }) => {
       test.setTimeout(40000);
 
       let requests: string[];
@@ -929,7 +935,7 @@ test.describe('retry-recovers-503', () => {
 // From retry-then-succeed.spec.ts
 test.describe('retry-then-succeed', () => {
   test.describe('Retries on failure', () => {
-    test('Fail once then succeed with retry enabled', async ({ page }) => {
+    test('@regression Fail once then succeed with retry enabled', async ({ page }) => {
       let requestLog: Array<{ url: string; time: number }>;
       let responseLog: Array<{ url: string; status: number; time: number }>;
       let secondResponsePromise: Promise<import('@playwright/test').Response>;

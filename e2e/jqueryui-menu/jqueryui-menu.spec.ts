@@ -7,7 +7,7 @@ import { readFile } from 'node:fs/promises';
 // From back-to-jquery-ui.spec.ts
 test.describe('back-to-jquery-ui', () => {
   test.describe('Link navigation, downloads and overlay behavior', () => {
-    test('Back to JQuery UI navigates to the jQuery UI page', async ({ page }) => {
+    test('@regression Back to JQuery UI navigates to the jQuery UI page', async ({ page }) => {
       const enabledLink = page.locator('#menu > li > a', { hasText: /^Enabled$/ });
       const downloadsLink = page.locator('#menu a', { hasText: /^Downloads$/ });
       const backLink = page.locator('#menu a', { hasText: /^Back to JQuery UI$/ });
@@ -48,7 +48,9 @@ test.describe('back-to-jquery-ui', () => {
 // From click-parent-items.spec.ts
 test.describe('click-parent-items', () => {
   test.describe('Page structure and mouse-driven submenus', () => {
-    test('Clicking parent items updates the hash and keeps submenus open', async ({ page }) => {
+    test('@regression Clicking parent items updates the hash and keeps submenus open', async ({
+      page,
+    }) => {
       const enabledLink = page.locator('#menu > li > a', { hasText: /^Enabled$/ });
       const downloadsLink = page.locator('#menu a', { hasText: /^Downloads$/ });
       const backLink = page.locator('#menu a', { hasText: /^Back to JQuery UI$/ });
@@ -113,7 +115,7 @@ test.describe('click-parent-items', () => {
 // From disabled-item.spec.ts
 test.describe('disabled-item', () => {
   test.describe('Page structure and mouse-driven submenus', () => {
-    test('Disabled item cannot be activated and its submenu is never revealed', async ({
+    test('@regression Disabled item cannot be activated and its submenu is never revealed', async ({
       page,
     }) => {
       let disabledLink: import('@playwright/test').Locator;
@@ -185,7 +187,9 @@ test.describe('disabled-item', () => {
 // From download-items.spec.ts
 test.describe('download-items', () => {
   test.describe('Link navigation, downloads and overlay behavior', () => {
-    test('PDF, CSV and Excel links download files without navigating', async ({ page }) => {
+    test('@regression PDF, CSV and Excel links download files without navigating', async ({
+      page,
+    }) => {
       const enabledLink = page.locator('#menu > li > a', { hasText: /^Enabled$/ });
       const downloadsLink = page.locator('#menu a', { hasText: /^Downloads$/ });
       const pdfLink = page.locator('#menu a', { hasText: /^PDF$/ });
@@ -290,7 +294,7 @@ test.describe('download-items', () => {
 // From hover-downloads-submenu.spec.ts
 test.describe('hover-downloads-submenu', () => {
   test.describe('Page structure and mouse-driven submenus', () => {
-    test('Hovering Downloads opens the third-level download submenu and highlight moves', async ({
+    test('@regression Hovering Downloads opens the third-level download submenu and highlight moves', async ({
       page,
     }) => {
       const menu = page.locator('#menu');
@@ -360,7 +364,9 @@ test.describe('hover-downloads-submenu', () => {
 // From hover-enabled-submenu.spec.ts
 test.describe('hover-enabled-submenu', () => {
   test.describe('Page structure and mouse-driven submenus', () => {
-    test('Hovering Enabled opens the first submenu after the widget delay', async ({ page }) => {
+    test('@regression Hovering Enabled opens the first submenu after the widget delay', async ({
+      page,
+    }) => {
       let menu: import('@playwright/test').Locator;
       let enabledLink: import('@playwright/test').Locator;
       let downloadsLink: import('@playwright/test').Locator;
@@ -426,7 +432,7 @@ test.describe('hover-enabled-submenu', () => {
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Page structure and mouse-driven submenus', () => {
-    test('Initial page state and initialized menu structure', async ({ page }) => {
+    test('@regression Initial page state and initialized menu structure', async ({ page }) => {
       let topLevelItems: import('@playwright/test').Locator;
 
       await test.step('Navigate to https://the-internet.herokuapp.com/jqueryui/menu (baseURL + /jqueryui/menu).', async () => {
@@ -550,7 +556,9 @@ test.describe('initial-state', () => {
 // From keyboard-submenu-limitation.spec.ts
 test.describe('keyboard-submenu-limitation', () => {
   test.describe('Keyboard behavior', () => {
-    test('Keyboard opens the Enabled submenu visually but cannot enter it', async ({ page }) => {
+    test('@regression Keyboard opens the Enabled submenu visually but cannot enter it', async ({
+      page,
+    }) => {
       const menu = page.locator('#menu');
       const downloadsLink = page.locator('#menu a', { hasText: /^Downloads$/ });
       const backLink = page.locator('#menu a', { hasText: /^Back to JQuery UI$/ });
@@ -647,7 +655,7 @@ test.describe('keyboard-submenu-limitation', () => {
 // From keyboard-top-level-navigation.spec.ts
 test.describe('keyboard-top-level-navigation', () => {
   test.describe('Keyboard behavior', () => {
-    test('Keyboard focus and top-level arrow navigation include the disabled item', async ({
+    test('@regression Keyboard focus and top-level arrow navigation include the disabled item', async ({
       page,
     }) => {
       let menu: import('@playwright/test').Locator;
@@ -737,7 +745,9 @@ test.describe('keyboard-top-level-navigation', () => {
 // From submenu-overlays-back.spec.ts
 test.describe('submenu-overlays-back', () => {
   test.describe('Link navigation, downloads and overlay behavior', () => {
-    test('Open Downloads submenu overlays and blocks Back to JQuery UI', async ({ page }) => {
+    test('@regression Open Downloads submenu overlays and blocks Back to JQuery UI', async ({
+      page,
+    }) => {
       await page.setViewportSize({ width: 1280, height: 720 });
 
       const enabledLink = page.locator('#menu > li > a', { hasText: /^Enabled$/ });

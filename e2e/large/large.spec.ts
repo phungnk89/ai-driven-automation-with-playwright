@@ -6,7 +6,7 @@ import { expect, test } from '../../fixtures/baseTest';
 // From initial-structure.spec.ts
 test.describe('initial-structure', () => {
   test.describe('Page structure and deep nesting', () => {
-    test('Initial page structure and headings', async ({ page }) => {
+    test('@regression Initial page structure and headings', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/large.', async () => {
         await page.goto('/large');
 
@@ -63,7 +63,9 @@ test.describe('initial-structure', () => {
 // From no-siblings-depth.spec.ts
 test.describe('no-siblings-depth', () => {
   test.describe('Page structure and deep nesting', () => {
-    test('No Siblings is nested 50 div levels deep under its parent', async ({ page }) => {
+    test('@regression No Siblings is nested 50 div levels deep under its parent', async ({
+      page,
+    }) => {
       let noSiblings: import('@playwright/test').Locator;
 
       await test.step('Navigate to /large.', async () => {
@@ -127,7 +129,7 @@ test.describe('no-siblings-depth', () => {
 // From reload-stability.spec.ts
 test.describe('reload-stability', () => {
   test.describe('Stability and reload', () => {
-    test('Reload preserves all deep DOM counts consistently', async ({ page }) => {
+    test('@regression Reload preserves all deep DOM counts consistently', async ({ page }) => {
       const dialogs: string[] = [];
       page.on('dialog', async (dialog) => {
         dialogs.push(dialog.message());
@@ -196,7 +198,7 @@ test.describe('reload-stability', () => {
 // From siblings-boundaries.spec.ts
 test.describe('siblings-boundaries', () => {
   test.describe('Siblings section', () => {
-    test('Out-of-range sibling lookups match nothing', async ({ page }) => {
+    test('@regression Out-of-range sibling lookups match nothing', async ({ page }) => {
       let deepest: import('@playwright/test').Locator;
 
       await test.step('Navigate to /large.', async () => {
@@ -240,7 +242,7 @@ test.describe('siblings-boundaries', () => {
 // From siblings-inventory.spec.ts
 test.describe('siblings-inventory', () => {
   test.describe('Siblings section', () => {
-    test('Siblings section contains 150 sequential sibling ids across 50 tiers', async ({
+    test('@regression Siblings section contains 150 sequential sibling ids across 50 tiers', async ({
       page,
     }) => {
       let siblingElements: import('@playwright/test').Locator;
@@ -307,7 +309,7 @@ test.describe('siblings-inventory', () => {
 // From siblings-nesting.spec.ts
 test.describe('siblings-nesting', () => {
   test.describe('Siblings section', () => {
-    test('Sibling tiers are deeply nested parent chains', async ({ page }) => {
+    test('@regression Sibling tiers are deeply nested parent chains', async ({ page }) => {
       let sibling: (id: string) => import('@playwright/test').Locator;
 
       await test.step('Navigate to /large.', async () => {
@@ -410,7 +412,7 @@ test.describe('siblings-nesting', () => {
 // From table-body.spec.ts
 test.describe('table-body', () => {
   test.describe('Large table headers and rows', () => {
-    test('Table body contains 50 rows and 2500 numbered cells', async ({ page }) => {
+    test('@regression Table body contains 50 rows and 2500 numbered cells', async ({ page }) => {
       let bodyRows: import('@playwright/test').Locator;
 
       await test.step('Navigate to /large.', async () => {
@@ -490,7 +492,7 @@ test.describe('table-body', () => {
 // From table-headers.spec.ts
 test.describe('table-headers', () => {
   test.describe('Large table headers and rows', () => {
-    test('Table has 50 labelled header cells wrapped deeply', async ({ page }) => {
+    test('@regression Table has 50 labelled header cells wrapped deeply', async ({ page }) => {
       let headerCells: import('@playwright/test').Locator;
 
       await test.step('Navigate to /large.', async () => {
@@ -566,7 +568,9 @@ test.describe('table-headers', () => {
 // From table-targeting.spec.ts
 test.describe('table-targeting', () => {
   test.describe('Large table headers and rows', () => {
-    test('Table cell lookups work by role and class at the boundaries', async ({ page }) => {
+    test('@regression Table cell lookups work by role and class at the boundaries', async ({
+      page,
+    }) => {
       await test.step('Navigate to /large.', async () => {
         await page.goto('/large');
       });

@@ -6,7 +6,9 @@ import { expect, test } from '../../fixtures/baseTest';
 // From both-examples-sequential-flow.spec.ts
 test.describe('both-examples-sequential-flow', () => {
   test.describe('Cross-example flow and routing errors', () => {
-    test('Complete both examples sequentially starting from the index', async ({ page }) => {
+    test('@regression Complete both examples sequentially starting from the index', async ({
+      page,
+    }) => {
       let example1Link: import('@playwright/test').Locator;
       let example2Link: import('@playwright/test').Locator;
       let startButton: import('@playwright/test').Locator;
@@ -74,7 +76,7 @@ test.describe('both-examples-sequential-flow', () => {
 // From example1-initial-state.spec.ts
 test.describe('example1-initial-state', () => {
   test.describe('Example 1: Element on page that is hidden', () => {
-    test('Example 1 initial state', async ({ page }) => {
+    test('@regression Example 1 initial state', async ({ page }) => {
       // 1. Navigate to https://the-internet.herokuapp.com/dynamic_loading/1.
       await page.goto('/dynamic_loading/1');
       await expect(page).toHaveTitle('The Internet');
@@ -111,7 +113,7 @@ test.describe('example1-initial-state', () => {
 // From example1-keyboard-start.spec.ts
 test.describe('example1-keyboard-start', () => {
   test.describe('Example 1: Element on page that is hidden', () => {
-    test('Start can be activated with the keyboard', async ({ page }) => {
+    test('@regression Start can be activated with the keyboard', async ({ page }) => {
       let startButton: import('@playwright/test').Locator;
       let loading: import('@playwright/test').Locator;
 
@@ -151,7 +153,9 @@ test.describe('example1-keyboard-start', () => {
 // From example1-loading-happy-path.spec.ts
 test.describe('example1-loading-happy-path', () => {
   test.describe('Example 1: Element on page that is hidden', () => {
-    test('Start shows the loading indicator then reveals the hidden result', async ({ page }) => {
+    test('@regression Start shows the loading indicator then reveals the hidden result', async ({
+      page,
+    }) => {
       let startButton: import('@playwright/test').Locator;
       let helloHeading: import('@playwright/test').Locator;
       let loading: import('@playwright/test').Locator;
@@ -199,7 +203,7 @@ test.describe('example1-loading-happy-path', () => {
 // From example1-loading-timing-boundary.spec.ts
 test.describe('example1-loading-timing-boundary', () => {
   test.describe('Example 1: Element on page that is hidden', () => {
-    test('Loading indicator remains visible until the delay completes (timing boundary)', async ({
+    test('@regression Loading indicator remains visible until the delay completes (timing boundary)', async ({
       page,
     }) => {
       let startButton: import('@playwright/test').Locator;
@@ -247,7 +251,9 @@ test.describe('example1-loading-timing-boundary', () => {
 // From example1-reload-after-completion.spec.ts
 test.describe('example1-reload-after-completion', () => {
   test.describe('Example 1: Element on page that is hidden', () => {
-    test('Reloading after completion resets the page and allows a second run', async ({ page }) => {
+    test('@regression Reloading after completion resets the page and allows a second run', async ({
+      page,
+    }) => {
       let startButton: import('@playwright/test').Locator;
       let finishHeading: import('@playwright/test').Locator;
       let helloHeading: import('@playwright/test').Locator;
@@ -301,7 +307,7 @@ test.describe('example1-reload-after-completion', () => {
 // From example1-reload-during-loading.spec.ts
 test.describe('example1-reload-during-loading', () => {
   test.describe('Example 1: Element on page that is hidden', () => {
-    test('Reloading while loading cancels the pending load and resets the page', async ({
+    test('@regression Reloading while loading cancels the pending load and resets the page', async ({
       page,
     }) => {
       let startButton: import('@playwright/test').Locator;
@@ -349,7 +355,7 @@ test.describe('example1-reload-during-loading', () => {
 // From example2-initial-state.spec.ts
 test.describe('example2-initial-state', () => {
   test.describe('Example 2: Element rendered after the fact', () => {
-    test('Example 2 initial state', async ({ page }) => {
+    test('@regression Example 2 initial state', async ({ page }) => {
       // 1. Navigate to https://the-internet.herokuapp.com/dynamic_loading/2.
       await page.goto('/dynamic_loading/2');
       await expect(page).toHaveTitle('The Internet');
@@ -381,7 +387,7 @@ test.describe('example2-initial-state', () => {
 // From example2-keyboard-start.spec.ts
 test.describe('example2-keyboard-start', () => {
   test.describe('Example 2: Element rendered after the fact', () => {
-    test('Start can be activated with the keyboard', async ({ page }) => {
+    test('@regression Start can be activated with the keyboard', async ({ page }) => {
       let startButton: import('@playwright/test').Locator;
       let loading: import('@playwright/test').Locator;
 
@@ -421,7 +427,7 @@ test.describe('example2-keyboard-start', () => {
 // From example2-loading-happy-path.spec.ts
 test.describe('example2-loading-happy-path', () => {
   test.describe('Example 2: Element rendered after the fact', () => {
-    test('Start shows the loading indicator then renders the result after the fact', async ({
+    test('@regression Start shows the loading indicator then renders the result after the fact', async ({
       page,
     }) => {
       let startButton: import('@playwright/test').Locator;
@@ -474,7 +480,9 @@ test.describe('example2-loading-happy-path', () => {
 // From example2-loading-timing-boundary.spec.ts
 test.describe('example2-loading-timing-boundary', () => {
   test.describe('Example 2: Element rendered after the fact', () => {
-    test('Result does not exist before the delay completes (timing boundary)', async ({ page }) => {
+    test('@regression Result does not exist before the delay completes (timing boundary)', async ({
+      page,
+    }) => {
       let startButton: import('@playwright/test').Locator;
       let helloHeading: import('@playwright/test').Locator;
       let loading: import('@playwright/test').Locator;
@@ -520,7 +528,9 @@ test.describe('example2-loading-timing-boundary', () => {
 // From example2-reload-after-completion.spec.ts
 test.describe('example2-reload-after-completion', () => {
   test.describe('Example 2: Element rendered after the fact', () => {
-    test('Reloading after completion resets the page and allows a second run', async ({ page }) => {
+    test('@regression Reloading after completion resets the page and allows a second run', async ({
+      page,
+    }) => {
       let startButton: import('@playwright/test').Locator;
       let helloHeading: import('@playwright/test').Locator;
       let loading: import('@playwright/test').Locator;
@@ -575,7 +585,7 @@ test.describe('example2-reload-after-completion', () => {
 // From example2-reload-during-loading.spec.ts
 test.describe('example2-reload-during-loading', () => {
   test.describe('Example 2: Element rendered after the fact', () => {
-    test('Reloading while loading cancels the pending render and resets the page', async ({
+    test('@regression Reloading while loading cancels the pending render and resets the page', async ({
       page,
     }) => {
       let startButton: import('@playwright/test').Locator;
@@ -622,7 +632,9 @@ test.describe('example2-reload-during-loading', () => {
 // From home-link-navigation.spec.ts
 test.describe('home-link-navigation', () => {
   test.describe('Dynamic Loading index page and navigation', () => {
-    test('Header home link leads back to the Dynamic Loading index', async ({ page }) => {
+    test('@regression Header home link leads back to the Dynamic Loading index', async ({
+      page,
+    }) => {
       await test.step('Navigate directly to https://the-internet.herokuapp.com/dynamic_loading/1.', async () => {
         await page.goto('/dynamic_loading/1');
         await expect(page).toHaveURL('/dynamic_loading/1');
@@ -665,7 +677,7 @@ test.describe('home-link-navigation', () => {
 // From index-example1-navigation.spec.ts
 test.describe('index-example1-navigation', () => {
   test.describe('Dynamic Loading index page and navigation', () => {
-    test('Index to Example 1 navigation and back', async ({ page }) => {
+    test('@regression Index to Example 1 navigation and back', async ({ page }) => {
       let example1Link: import('@playwright/test').Locator;
 
       await test.step('Navigate to https://the-internet.herokuapp.com/dynamic_loading.', async () => {
@@ -722,7 +734,7 @@ test.describe('index-example1-navigation', () => {
 // From index-example2-navigation.spec.ts
 test.describe('index-example2-navigation', () => {
   test.describe('Dynamic Loading index page and navigation', () => {
-    test('Index to Example 2 navigation and back', async ({ page }) => {
+    test('@regression Index to Example 2 navigation and back', async ({ page }) => {
       let example2Link: import('@playwright/test').Locator;
 
       await test.step('Navigate to https://the-internet.herokuapp.com/dynamic_loading.', async () => {
@@ -779,7 +791,7 @@ test.describe('index-example2-navigation', () => {
 // From index-initial-state.spec.ts
 test.describe('index-initial-state', () => {
   test.describe('Dynamic Loading index page and navigation', () => {
-    test('Index initial state and links', async ({ page }) => {
+    test('@regression Index initial state and links', async ({ page }) => {
       // 1. Navigate to https://the-internet.herokuapp.com/dynamic_loading.
       await page.goto('/dynamic_loading');
       await expect(page).toHaveTitle('The Internet');
@@ -836,7 +848,7 @@ test.describe('index-initial-state', () => {
 // From invalid-example-path-not-found.spec.ts
 test.describe('invalid-example-path-not-found', () => {
   test.describe('Cross-example flow and routing errors', () => {
-    test('Non-numeric example path returns HTTP 404', async ({ page }) => {
+    test('@regression Non-numeric example path returns HTTP 404', async ({ page }) => {
       // 1. Navigate to https://the-internet.herokuapp.com/dynamic_loading/abc and capture the response.
       const response = await page.goto('/dynamic_loading/abc');
       expect(response?.status()).toBe(404);
@@ -858,7 +870,7 @@ test.describe('invalid-example-path-not-found', () => {
 // From skip-to-content.spec.ts
 test.describe('skip-to-content', () => {
   test.describe('Dynamic Loading index page and navigation', () => {
-    test('Skip to content link is the first Tab stop and jumps to main content', async ({
+    test('@regression Skip to content link is the first Tab stop and jumps to main content', async ({
       page,
     }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/dynamic_loading.', async () => {
@@ -905,7 +917,7 @@ test.describe('skip-to-content', () => {
 // From trailing-slash-not-found.spec.ts
 test.describe('trailing-slash-not-found', () => {
   test.describe('Cross-example flow and routing errors', () => {
-    test('Trailing-slash URLs return HTTP 404', async ({ page }) => {
+    test('@regression Trailing-slash URLs return HTTP 404', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/dynamic_loading/ and capture the response.', async () => {
         const responseIndex = await page.goto('/dynamic_loading/');
         expect(responseIndex?.status()).toBe(404);
@@ -955,7 +967,7 @@ test.describe('trailing-slash-not-found', () => {
 // From unknown-example-not-found.spec.ts
 test.describe('unknown-example-not-found', () => {
   test.describe('Cross-example flow and routing errors', () => {
-    test('Out-of-range example numbers return HTTP 404', async ({ page }) => {
+    test('@regression Out-of-range example numbers return HTTP 404', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/dynamic_loading/3 and capture the response.', async () => {
         const response3 = await page.goto('/dynamic_loading/3');
         expect(response3?.status()).toBe(404);

@@ -6,7 +6,7 @@ import { expect, test } from '../../fixtures/baseTest';
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Modal dialog', () => {
-    test('Initial page state', async ({ page }) => {
+    test('@regression Initial page state', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/dialog (baseURL + /dialog).', async () => {
         await page.goto('/dialog');
 
@@ -63,7 +63,7 @@ test.describe('initial-state', () => {
 // From modal-cancel.spec.ts
 test.describe('modal-cancel', () => {
   test.describe('Modal dialog', () => {
-    test('Cancel closes the modal with the cancel return value', async ({ page }) => {
+    test('@regression Cancel closes the modal with the cancel return value', async ({ page }) => {
       let modal: import('@playwright/test').Locator;
 
       await test.step("Navigate to /dialog and click 'Open modal dialog'.", async () => {
@@ -109,7 +109,7 @@ test.describe('modal-cancel', () => {
 // From modal-confirm-empty-name.spec.ts
 test.describe('modal-confirm-empty-name', () => {
   test.describe('Modal dialog', () => {
-    test('Confirm with an empty name omits the name suffix', async ({ page }) => {
+    test('@regression Confirm with an empty name omits the name suffix', async ({ page }) => {
       let modal: import('@playwright/test').Locator;
 
       await test.step("Navigate to /dialog, click 'Open modal dialog' and leave the 'Your name' field empty.", async () => {
@@ -139,7 +139,7 @@ test.describe('modal-confirm-empty-name', () => {
 // From modal-confirm-with-name.spec.ts
 test.describe('modal-confirm-with-name', () => {
   test.describe('Modal dialog', () => {
-    test('Confirm closes the modal and reports the name entered', async ({ page }) => {
+    test('@regression Confirm closes the modal and reports the name entered', async ({ page }) => {
       let modal: import('@playwright/test').Locator;
 
       await test.step("Navigate to /dialog and click 'Open modal dialog'.", async () => {
@@ -189,7 +189,7 @@ test.describe('modal-confirm-with-name', () => {
 // From modal-enter-key-submit.spec.ts
 test.describe('modal-enter-key-submit', () => {
   test.describe('Modal dialog', () => {
-    test('Pressing Enter in the name field submits with Confirm', async ({ page }) => {
+    test('@regression Pressing Enter in the name field submits with Confirm', async ({ page }) => {
       let modal: import('@playwright/test').Locator;
       let nameInput: import('@playwright/test').Locator;
 
@@ -223,7 +223,7 @@ test.describe('modal-enter-key-submit', () => {
 // From modal-escape.spec.ts
 test.describe('modal-escape', () => {
   test.describe('Modal dialog', () => {
-    test('Escape closes the modal without a return value', async ({ page }) => {
+    test('@regression Escape closes the modal without a return value', async ({ page }) => {
       let modal: import('@playwright/test').Locator;
 
       await test.step("Navigate to /dialog, click 'Open modal dialog', and fill 'Your name' with 'Ada'.", async () => {
@@ -277,7 +277,9 @@ test.describe('modal-escape', () => {
 // From modal-name-persistence.spec.ts
 test.describe('modal-name-persistence', () => {
   test.describe('Modal dialog', () => {
-    test('Name value persists across reopenings but resets on reload', async ({ page }) => {
+    test('@regression Name value persists across reopenings but resets on reload', async ({
+      page,
+    }) => {
       let modal: import('@playwright/test').Locator;
       let nameInput: import('@playwright/test').Locator;
 
@@ -327,7 +329,9 @@ test.describe('modal-name-persistence', () => {
 // From modal-open-blocks-page.spec.ts
 test.describe('modal-open-blocks-page', () => {
   test.describe('Modal dialog', () => {
-    test('Open modal dialog blocks the page and keeps focus inside', async ({ page }) => {
+    test('@regression Open modal dialog blocks the page and keeps focus inside', async ({
+      page,
+    }) => {
       let modal: import('@playwright/test').Locator;
 
       await test.step('Navigate to /dialog.', async () => {
@@ -421,7 +425,9 @@ test.describe('modal-open-blocks-page', () => {
 // From non-modal-close-and-escape.spec.ts
 test.describe('non-modal-close-and-escape', () => {
   test.describe('Non-modal dialog', () => {
-    test('Close button dismisses the non-modal dialog and Escape does not', async ({ page }) => {
+    test('@regression Close button dismisses the non-modal dialog and Escape does not', async ({
+      page,
+    }) => {
       let nonModal: import('@playwright/test').Locator;
 
       await test.step("Navigate to /dialog and click 'Open non-modal dialog'.", async () => {
@@ -479,7 +485,7 @@ test.describe('non-modal-close-and-escape', () => {
 // From non-modal-open.spec.ts
 test.describe('non-modal-open', () => {
   test.describe('Non-modal dialog', () => {
-    test('Open non-modal dialog leaves the page usable', async ({ page }) => {
+    test('@regression Open non-modal dialog leaves the page usable', async ({ page }) => {
       let nonModal: import('@playwright/test').Locator;
 
       await test.step("Navigate to /dialog and click 'Open non-modal dialog'.", async () => {

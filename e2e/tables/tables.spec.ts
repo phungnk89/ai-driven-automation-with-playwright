@@ -6,7 +6,9 @@ import { expect, test } from '../../fixtures/baseTest';
 // From action-links-change-hash.spec.ts
 test.describe('action-links-change-hash', () => {
   test.describe('Action links and non-sorting interactions', () => {
-    test('Edit and delete links only change the URL hash and keep all rows', async ({ page }) => {
+    test('@regression Edit and delete links only change the URL hash and keep all rows', async ({
+      page,
+    }) => {
       await test.step('Navigate to /tables and click the "edit" link in the first row (Smith) of `#table1`.', async () => {
         await page.goto('/tables');
         await page.locator('#table1 tbody tr').first().locator('a[href="#edit"]').click();
@@ -117,7 +119,7 @@ test.describe('initial-rows-and-markup', () => {
   }
 
   test.describe('Page structure and initial data', () => {
-    test('Data rows, markup and action links in both examples', async ({ page }) => {
+    test('@regression Data rows, markup and action links in both examples', async ({ page }) => {
       await test.step('Navigate to /tables.', async () => {
         await page.goto('/tables');
 
@@ -239,7 +241,7 @@ test.describe('initial-rows-and-markup', () => {
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Page structure and initial data', () => {
-    test('Initial page structure and table headers', async ({ page }) => {
+    test('@regression Initial page structure and table headers', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/tables (baseURL + /tables).', async () => {
         await page.goto('/tables');
 
@@ -316,7 +318,7 @@ test.describe('initial-state', () => {
 // From non-header-clicks-do-not-sort.spec.ts
 test.describe('non-header-clicks-do-not-sort', () => {
   test.describe('Action links and non-sorting interactions', () => {
-    test('Clicking table cells or example headings does not sort', async ({ page }) => {
+    test('@regression Clicking table cells or example headings does not sort', async ({ page }) => {
       const lastNameColumn = page.locator('#table1 tbody tr td:nth-child(1)');
       const headers = page.locator('#table1 thead th');
 
@@ -364,7 +366,9 @@ test.describe('non-header-clicks-do-not-sort', () => {
 // From reload-resets-sort.spec.ts
 test.describe('reload-resets-sort', () => {
   test.describe('Column sorting', () => {
-    test('Reloading restores the initial order and header classes', async ({ page }) => {
+    test('@regression Reloading restores the initial order and header classes', async ({
+      page,
+    }) => {
       await test.step('Navigate to /tables, click the `#table1` "Last Name" header, and click the `#table2` "First Name" header.', async () => {
         await page.goto('/tables');
         await page.locator('#table1 thead th').nth(0).click();
@@ -424,7 +428,7 @@ test.describe('reload-resets-sort', () => {
 // From single-column-and-independent-tables.spec.ts
 test.describe('single-column-and-independent-tables', () => {
   test.describe('Column sorting', () => {
-    test('Only one column per table is sorted and both tables sort independently', async ({
+    test('@regression Only one column per table is sorted and both tables sort independently', async ({
       page,
     }) => {
       const table1LastName = page.locator('#table1 tbody tr td:nth-child(1)');
@@ -489,7 +493,9 @@ test.describe('single-column-and-independent-tables', () => {
 // From sort-due-numeric.spec.ts
 test.describe('sort-due-numeric', () => {
   test.describe('Column sorting', () => {
-    test('Due sorts numerically with equal values kept in original order', async ({ page }) => {
+    test('@regression Due sorts numerically with equal values kept in original order', async ({
+      page,
+    }) => {
       const dueColumn = page.locator('#table1 tbody tr td:nth-child(4)');
       const lastNameColumn = page.locator('#table1 tbody tr td:nth-child(1)');
       const dueHeader = page.locator('#table1 thead th').nth(3);
@@ -527,7 +533,7 @@ test.describe('sort-due-numeric', () => {
 // From sort-first-name-and-email.spec.ts
 test.describe('sort-first-name-and-email', () => {
   test.describe('Column sorting', () => {
-    test('First Name and Email sort alphabetically', async ({ page }) => {
+    test('@regression First Name and Email sort alphabetically', async ({ page }) => {
       const firstNameColumn = page.locator('#table1 tbody tr td:nth-child(2)');
       const lastNameColumn = page.locator('#table1 tbody tr td:nth-child(1)');
       const emailColumn = page.locator('#table1 tbody tr td:nth-child(3)');
@@ -599,7 +605,7 @@ test.describe('sort-first-name-and-email', () => {
 // From sort-last-name.spec.ts
 test.describe('sort-last-name', () => {
   test.describe('Column sorting', () => {
-    test('Last Name sorts ascending, descending and toggles on repeated clicks', async ({
+    test('@regression Last Name sorts ascending, descending and toggles on repeated clicks', async ({
       page,
     }) => {
       const lastNames = page.locator('#table1 tbody tr td:nth-child(1)');
@@ -676,7 +682,9 @@ test.describe('sort-last-name', () => {
 // From sort-website-and-action.spec.ts
 test.describe('sort-website-and-action', () => {
   test.describe('Column sorting', () => {
-    test('Web Site sorts alphabetically; Action column does not reorder rows', async ({ page }) => {
+    test('@regression Web Site sorts alphabetically; Action column does not reorder rows', async ({
+      page,
+    }) => {
       const websiteColumn = page.locator('#table1 tbody tr td:nth-child(5)');
       const lastNameColumn = page.locator('#table1 tbody tr td:nth-child(1)');
       const actionColumn = page.locator('#table1 tbody tr td:nth-child(6)');

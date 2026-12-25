@@ -6,7 +6,7 @@ import { expect, test } from '../../fixtures/baseTest';
 // From context-de-fr-ja.spec.ts
 test.describe('context-de-fr-ja', () => {
   test.describe('Browser locale and time zone formatting', () => {
-    test('German, French and Japanese contexts each localize the whole page', async ({
+    test('@regression German, French and Japanese contexts each localize the whole page', async ({
       openPage,
     }) => {
       const fixed = new Date(Date.UTC(2026, 3, 15, 12, 0, 0));
@@ -108,7 +108,9 @@ test.describe('context-spanish', () => {
   test.describe('Browser locale and time zone formatting', () => {
     test.use({ locale: 'es-ES', timezoneId: 'Europe/Madrid' });
 
-    test('Spanish browser context localizes greeting, date, number and price', async ({ page }) => {
+    test('@regression Spanish browser context localizes greeting, date, number and price', async ({
+      page,
+    }) => {
       await test.step("Create a context with locale 'es-ES' and timezoneId 'Europe/Madrid' and navigate to /locale (no query).", async () => {
         await page.goto('/locale');
 
@@ -156,7 +158,7 @@ test.describe('initial-state', () => {
   test.describe('Baseline page and server translations', () => {
     test.use({ locale: 'en-US', timezoneId: 'UTC' });
 
-    test('Initial state in en-US/UTC shows English greeting and formatted browser values', async ({
+    test('@regression Initial state in en-US/UTC shows English greeting and formatted browser values', async ({
       page,
     }) => {
       await test.step("Create the test context with locale 'en-US' and timezoneId 'UTC', then navigate to https://the-internet.herokuapp.com...", async () => {
@@ -238,7 +240,7 @@ test.describe('initial-state', () => {
 // From invalid-lang-fallback.spec.ts
 test.describe('invalid-lang-fallback', () => {
   test.describe('Overrides and invalid parameters', () => {
-    test('Invalid or unsupported ?lang values fall back to browser language', async ({
+    test('@regression Invalid or unsupported ?lang values fall back to browser language', async ({
       openPage,
     }) => {
       await test.step("In a context with locale 'en-US' and timezoneId 'UTC', verify each of `/locale?lang=zz`, `/locale?lang=EN`, `/locale?...", async () => {
@@ -310,7 +312,7 @@ test.describe('language-link-navigation', () => {
   test.describe('Navigation, persistence and raw header negotiation', () => {
     test.use({ locale: 'en-US', timezoneId: 'UTC' });
 
-    test('Language links navigate by URL and clicking Back reverts to browser language', async ({
+    test('@regression Language links navigate by URL and clicking Back reverts to browser language', async ({
       page,
     }) => {
       await test.step("In a context with locale 'en-US' and timezoneId 'UTC', navigate to /locale.", async () => {
@@ -378,7 +380,7 @@ test.describe('language-link-navigation', () => {
 // From query-overrides-browser-context.spec.ts
 test.describe('query-overrides-browser-context', () => {
   test.describe('Overrides and invalid parameters', () => {
-    test('?lang overrides greeting only, leaving browser locale and time zone intact', async ({
+    test('@regression ?lang overrides greeting only, leaving browser locale and time zone intact', async ({
       openPage,
     }) => {
       await test.step("Create a context with locale 'en-US' and timezoneId 'UTC' and navigate to `/locale?lang=de`.", async () => {
@@ -456,7 +458,7 @@ test.describe('server-supported-languages', () => {
   test.describe('Baseline page and server translations', () => {
     test.use({ locale: 'en-US', timezoneId: 'UTC' });
 
-    test('Every supported ?lang value renders its greeting, lang attribute and label', async ({
+    test('@regression Every supported ?lang value renders its greeting, lang attribute and label', async ({
       page,
     }) => {
       const cases = [
@@ -560,7 +562,7 @@ test.describe('server-supported-languages', () => {
 // From timezone-and-regional-variants.spec.ts
 test.describe('timezone-and-regional-variants', () => {
   test.describe('Browser locale and time zone formatting', () => {
-    test('Time zone changes the displayed hour while locale controls format style', async ({
+    test('@regression Time zone changes the displayed hour while locale controls format style', async ({
       openPage,
     }) => {
       await test.step("Create a context with locale 'en-US' and timezoneId 'America/New_York', navigate to /locale, then close the context.", async () => {

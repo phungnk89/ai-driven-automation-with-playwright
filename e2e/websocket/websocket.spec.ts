@@ -7,7 +7,7 @@ import { webSocketUrl } from '../../data/urls';
 // From connect.spec.ts
 test.describe('connect', () => {
   test.describe('Connection lifecycle', () => {
-    test('Connect establishes the WebSocket connection', async ({ page }) => {
+    test('@regression Connect establishes the WebSocket connection', async ({ page }) => {
       const greeting = 'Connected. Send a message and the server sends it back.';
 
       let urls: string[];
@@ -100,7 +100,7 @@ test.describe('connect', () => {
 // From disconnect-reconnect-reload.spec.ts
 test.describe('disconnect-reconnect-reload', () => {
   test.describe('Connection lifecycle', () => {
-    test('Disconnect, reconnect, and reload lifecycle', async ({ page }) => {
+    test('@regression Disconnect, reconnect, and reload lifecycle', async ({ page }) => {
       const greeting = 'Connected. Send a message and the server sends it back.';
       const urls: string[] = [];
       page.on('websocket', (ws) => {
@@ -228,7 +228,9 @@ test.describe('disconnect-reconnect-reload', () => {
 // From idle-timeout.spec.ts
 test.describe('idle-timeout', () => {
   test.describe('Message limits and server-initiated closes', () => {
-    test('Server closes the connection after 30 seconds without messages', async ({ page }) => {
+    test('@regression Server closes the connection after 30 seconds without messages', async ({
+      page,
+    }) => {
       test.setTimeout(90000);
       const greeting = 'Connected. Send a message and the server sends it back.';
       const closedStatus = 'Disconnected (code 1000: No messages for 30 seconds)';
@@ -302,7 +304,7 @@ test.describe('idle-timeout', () => {
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Connection lifecycle', () => {
-    test('Initial page state is disconnected', async ({ page }) => {
+    test('@regression Initial page state is disconnected', async ({ page }) => {
       let wsUrls: string[];
 
       await test.step('Navigate to https://the-internet.herokuapp.com/websocket (baseURL + /websocket).', async () => {
@@ -388,7 +390,9 @@ test.describe('initial-state', () => {
 // From max-size-accepted.spec.ts
 test.describe('max-size-accepted', () => {
   test.describe('Message limits and server-initiated closes', () => {
-    test('Message at the maximum accepted size (992 bytes) is echoed', async ({ page }) => {
+    test('@regression Message at the maximum accepted size (992 bytes) is echoed', async ({
+      page,
+    }) => {
       const greeting = 'Connected. Send a message and the server sends it back.';
       const connect = page.locator('#connect');
       const disconnect = page.locator('#disconnect');
@@ -479,7 +483,7 @@ test.describe('max-size-accepted', () => {
 // From message-limit.spec.ts
 test.describe('message-limit', () => {
   test.describe('Message limits and server-initiated closes', () => {
-    test('Server closes the connection after 100 messages', async ({ page }) => {
+    test('@regression Server closes the connection after 100 messages', async ({ page }) => {
       test.setTimeout(120000);
       const greeting = 'Connected. Send a message and the server sends it back.';
       const closedStatus = 'Disconnected (code 1000: Message limit (100) reached)';
@@ -574,7 +578,9 @@ test.describe('message-limit', () => {
 // From message-too-long.spec.ts
 test.describe('message-too-long', () => {
   test.describe('Message limits and server-initiated closes', () => {
-    test('Message over the size limit closes the connection with code 1009', async ({ page }) => {
+    test('@regression Message over the size limit closes the connection with code 1009', async ({
+      page,
+    }) => {
       const greeting = 'Connected. Send a message and the server sends it back.';
       const closedStatus = 'Disconnected (code 1009: WebSocket frame length too large)';
       const connect = page.locator('#connect');
@@ -704,7 +710,7 @@ test.describe('message-too-long', () => {
 // From multiple-messages.spec.ts
 test.describe('multiple-messages', () => {
   test.describe('Sending and echoing messages', () => {
-    test('Submit with Enter and send multiple messages in order', async ({ page }) => {
+    test('@regression Submit with Enter and send multiple messages in order', async ({ page }) => {
       const greeting = 'Connected. Send a message and the server sends it back.';
       const received: string[] = [];
       const sentFrames: string[] = [];
@@ -819,7 +825,9 @@ test.describe('multiple-messages', () => {
 // From send-echo.spec.ts
 test.describe('send-echo', () => {
   test.describe('Sending and echoing messages', () => {
-    test('Send a message with the Send button and receive its echo', async ({ page }) => {
+    test('@regression Send a message with the Send button and receive its echo', async ({
+      page,
+    }) => {
       const greeting = 'Connected. Send a message and the server sends it back.';
       const sent: string[] = [];
       const received: string[] = [];
@@ -885,7 +893,7 @@ test.describe('send-echo', () => {
 // From special-characters.spec.ts
 test.describe('special-characters', () => {
   test.describe('Sending and echoing messages', () => {
-    test('Special characters, HTML-like content, empty, and whitespace messages', async ({
+    test('@regression Special characters, HTML-like content, empty, and whitespace messages', async ({
       page,
     }) => {
       const greeting = 'Connected. Send a message and the server sends it back.';

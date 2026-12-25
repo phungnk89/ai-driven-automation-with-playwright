@@ -7,7 +7,7 @@ import { fullUrl } from '../../data/urls';
 // From direct-frame-urls.spec.ts
 test.describe('direct-frame-urls', () => {
   test.describe('Nested frames', () => {
-    test('Frame endpoints render standalone when opened directly', async ({ page }) => {
+    test('@regression Frame endpoints render standalone when opened directly', async ({ page }) => {
       const bodyText = async () => (await page.locator('body').innerText()).trim();
 
       await test.step('Navigate directly to https://the-internet.herokuapp.com/frame_middle.', async () => {
@@ -53,7 +53,7 @@ test.describe('direct-frame-urls', () => {
 // From hub-initial-state.spec.ts
 test.describe('hub-initial-state', () => {
   test.describe('Frames hub and navigation', () => {
-    test('Frames hub initial state', async ({ page }) => {
+    test('@regression Frames hub initial state', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/frames.', async () => {
         await page.goto('/frames');
 
@@ -109,7 +109,9 @@ test.describe('hub-initial-state', () => {
 // From hub-navigation.spec.ts
 test.describe('hub-navigation', () => {
   test.describe('Frames hub and navigation', () => {
-    test('Hub links navigate to Nested Frames and iFrame and Back returns', async ({ page }) => {
+    test('@regression Hub links navigate to Nested Frames and iFrame and Back returns', async ({
+      page,
+    }) => {
       await test.step("Navigate to /frames and click the 'Nested Frames' link.", async () => {
         await page.goto('/frames');
         await page.getByRole('link', { name: 'Nested Frames' }).click();
@@ -177,7 +179,9 @@ test.describe('hub-navigation', () => {
 // From iframe-edit-content.spec.ts
 test.describe('iframe-edit-content', () => {
   test.describe('iFrame and TinyMCE editor', () => {
-    test('Editing content inside the editor iframe via frameLocator', async ({ page }) => {
+    test('@regression Editing content inside the editor iframe via frameLocator', async ({
+      page,
+    }) => {
       let editorBody: import('@playwright/test').Locator;
 
       await test.step("Navigate to /iframe and wait for the editor body to show 'Your content goes here.'.", async () => {
@@ -240,7 +244,7 @@ test.describe('iframe-edit-content', () => {
 // From iframe-initial-state.spec.ts
 test.describe('iframe-initial-state', () => {
   test.describe('iFrame and TinyMCE editor', () => {
-    test('iFrame page loads TinyMCE inside iframe#mce_0_ifr', async ({ page }) => {
+    test('@regression iFrame page loads TinyMCE inside iframe#mce_0_ifr', async ({ page }) => {
       let tinymceState: {
         major: string;
         minor: string;
@@ -365,7 +369,7 @@ test.describe('iframe-initial-state', () => {
 // From iframe-reload-reset.spec.ts
 test.describe('iframe-reload-reset', () => {
   test.describe('iFrame and TinyMCE editor', () => {
-    test('Reloading the iFrame page resets the editor content', async ({ page }) => {
+    test('@regression Reloading the iFrame page resets the editor content', async ({ page }) => {
       let editorBody: import('@playwright/test').Locator;
 
       await test.step("Navigate to /iframe, wait for the editor, fill the editor body inside the iframe with 'Filled by Playwright' and veri...", async () => {
@@ -407,7 +411,7 @@ test.describe('iframe-reload-reset', () => {
 // From nested-frame-locators.spec.ts
 test.describe('nested-frame-locators', () => {
   test.describe('Nested frames', () => {
-    test('Reaching nested frames with frame locators', async ({ page }) => {
+    test('@regression Reaching nested frames with frame locators', async ({ page }) => {
       let topFrame: import('@playwright/test').FrameLocator;
 
       await test.step('Navigate to /nested_frames and wait for the frames to load.', async () => {
@@ -448,7 +452,7 @@ test.describe('nested-frame-locators', () => {
 // From nested-read-by-name.spec.ts
 test.describe('nested-read-by-name', () => {
   test.describe('Nested frames', () => {
-    test("Reading each nested frame's content by frame name", async ({ page }) => {
+    test("@regression Reading each nested frame's content by frame name", async ({ page }) => {
       let left: import('@playwright/test').Frame | null;
       let middle: import('@playwright/test').Frame;
 
@@ -500,7 +504,7 @@ test.describe('nested-read-by-name', () => {
 // From nested-structure.spec.ts
 test.describe('nested-structure', () => {
   test.describe('Nested frames', () => {
-    test('Nested frameset structure and frame inventory', async ({ page }) => {
+    test('@regression Nested frameset structure and frame inventory', async ({ page }) => {
       let topFrame: import('@playwright/test').Frame | null;
 
       await test.step('Navigate to https://the-internet.herokuapp.com/nested_frames and wait for the frames to load.', async () => {

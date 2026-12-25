@@ -6,7 +6,7 @@ import { expect, test } from '../../fixtures/baseTest';
 // From frame-endpoint.spec.ts
 test.describe('frame-endpoint', () => {
   test.describe('Frame endpoint and edge cases', () => {
-    test('Frame endpoint renders a standalone page', async ({ page }) => {
+    test('@regression Frame endpoint renders a standalone page', async ({ page }) => {
       await test.step('Navigate to /iframes_advanced/frame?name=alpha.', async () => {
         const response = await page.goto('/iframes_advanced/frame?name=alpha');
 
@@ -49,7 +49,7 @@ test.describe('frame-endpoint', () => {
 // From frame-name-validation.spec.ts
 test.describe('frame-name-validation', () => {
   test.describe('Frame endpoint and edge cases', () => {
-    test('Frame name validation falls back to plain', async ({ page }) => {
+    test('@regression Frame name validation falls back to plain', async ({ page }) => {
       await test.step('Navigate to /iframes_advanced/frame?name=alpha and to /iframes_advanced/frame (no query string).', async () => {
         await page.goto('/iframes_advanced/frame?name=alpha');
         // expect: The 'alpha' URL renders title 'Frame: alpha'.
@@ -113,7 +113,9 @@ test.describe('frame-name-validation', () => {
 // From message-edge-cases.spec.ts
 test.describe('message-edge-cases', () => {
   test.describe('postMessage communication', () => {
-    test('Message listener handles unknown and malformed messages', async ({ page }) => {
+    test('@regression Message listener handles unknown and malformed messages', async ({
+      page,
+    }) => {
       await test.step("Navigate to /iframes_advanced and post { from: 'custom', text: 'payload' } to the page window.", async () => {
         await page.goto('/iframes_advanced');
         await page.evaluate(() => window.postMessage({ from: 'custom', text: 'payload' }, '*'));
@@ -174,7 +176,7 @@ test.describe('message-edge-cases', () => {
 // From page-structure.spec.ts
 test.describe('page-structure', () => {
   test.describe('Page and frame structure', () => {
-    test('Initial page structure and iframe inventory', async ({ page }) => {
+    test('@regression Initial page structure and iframe inventory', async ({ page }) => {
       await test.step('Navigate to /iframes_advanced.', async () => {
         await page.goto('/iframes_advanced');
 
@@ -266,7 +268,7 @@ test.describe('page-structure', () => {
 // From sandboxed-cross-origin.spec.ts
 test.describe('sandboxed-cross-origin', () => {
   test.describe('Page and frame structure', () => {
-    test('Sandboxed iframe is cross-origin to the page', async ({ page }) => {
+    test('@regression Sandboxed iframe is cross-origin to the page', async ({ page }) => {
       await test.step('Navigate to /iframes_advanced and read the sandboxed iframe document from the parent page.', async () => {
         await page.goto('/iframes_advanced');
         const parentView = await page.evaluate(() => {
@@ -310,7 +312,7 @@ test.describe('sandboxed-cross-origin', () => {
 // From sandboxed-message.spec.ts
 test.describe('sandboxed-message', () => {
   test.describe('postMessage communication', () => {
-    test('Sandboxed frame sends a message to the page', async ({ page }) => {
+    test('@regression Sandboxed frame sends a message to the page', async ({ page }) => {
       let frame: import('@playwright/test').FrameLocator;
 
       await test.step("Navigate to /iframes_advanced and click the 'Send a message to the page' button inside #sandboxed-frame.", async () => {
@@ -356,7 +358,9 @@ test.describe('sandboxed-message', () => {
 // From shadow-dom-frame.spec.ts
 test.describe('shadow-dom-frame', () => {
   test.describe('Page and frame structure', () => {
-    test('Iframe inside shadow DOM is reachable only through the host', async ({ page }) => {
+    test('@regression Iframe inside shadow DOM is reachable only through the host', async ({
+      page,
+    }) => {
       let domInfo: {
         queryLight: Element | null;
         shadowFrameExists: boolean;
@@ -411,7 +415,7 @@ test.describe('shadow-dom-frame', () => {
 // From shadow-message.spec.ts
 test.describe('shadow-message', () => {
   test.describe('postMessage communication', () => {
-    test('Shadow DOM frame sends a message to the page', async ({ page }) => {
+    test('@regression Shadow DOM frame sends a message to the page', async ({ page }) => {
       await test.step('Navigate to /iframes_advanced and click the button inside the shadow DOM iframe.', async () => {
         await page.goto('/iframes_advanced');
         const shadowFrame = page.locator('#frame-host').locator('#shadow-frame').contentFrame();
@@ -452,7 +456,7 @@ test.describe('shadow-message', () => {
 // From srcdoc-frame.spec.ts
 test.describe('srcdoc-frame', () => {
   test.describe('Page and frame structure', () => {
-    test('srcdoc iframe renders inline HTML and accepts input', async ({ page }) => {
+    test('@regression srcdoc iframe renders inline HTML and accepts input', async ({ page }) => {
       await test.step('Navigate to /iframes_advanced and inspect the srcdoc frame document.', async () => {
         await page.goto('/iframes_advanced');
         const srcdocInfo = await page.evaluate(() => {
@@ -502,7 +506,7 @@ test.describe('srcdoc-frame', () => {
 // From trailing-slash-404.spec.ts
 test.describe('trailing-slash-404', () => {
   test.describe('Frame endpoint and edge cases', () => {
-    test('Trailing slash returns 404', async ({ page }) => {
+    test('@regression Trailing slash returns 404', async ({ page }) => {
       // 1. Navigate to https://the-internet.herokuapp.com/iframes_advanced/ and capture the response.
       const response = await page.goto('/iframes_advanced/');
 

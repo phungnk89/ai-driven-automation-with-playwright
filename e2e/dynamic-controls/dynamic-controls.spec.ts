@@ -6,7 +6,9 @@ import { expect, test } from '../../fixtures/baseTest';
 // From add-checkbox.spec.ts
 test.describe('add-checkbox', () => {
   test.describe('Dynamic controls behavior', () => {
-    test('Add checkbox when removed shows loading then restores it unchecked', async ({ page }) => {
+    test('@regression Add checkbox when removed shows loading then restores it unchecked', async ({
+      page,
+    }) => {
       const checkboxExample = page.locator('#checkbox-example');
       const button = checkboxExample.locator('button');
       const loading = checkboxExample.locator('#loading');
@@ -62,7 +64,9 @@ test.describe('add-checkbox', () => {
 // From checkbox-repeated-cycles.spec.ts
 test.describe('checkbox-repeated-cycles', () => {
   test.describe('Dynamic controls behavior', () => {
-    test('Checkbox state is not preserved and repeated cycles keep working', async ({ page }) => {
+    test('@regression Checkbox state is not preserved and repeated cycles keep working', async ({
+      page,
+    }) => {
       const checkboxExample = page.locator('#checkbox-example');
       const button = checkboxExample.locator('button');
       const checkboxes = checkboxExample.locator('input[type="checkbox"]');
@@ -115,7 +119,7 @@ test.describe('checkbox-repeated-cycles', () => {
 // From disable-input.spec.ts
 test.describe('disable-input', () => {
   test.describe('Dynamic controls behavior', () => {
-    test('Disable input shows loading then disables it while preserving its value', async ({
+    test('@regression Disable input shows loading then disables it while preserving its value', async ({
       page,
     }) => {
       const inputExample = page.locator('#input-example');
@@ -172,7 +176,9 @@ test.describe('disable-input', () => {
 // From disabled-during-wait.spec.ts
 test.describe('disabled-during-wait', () => {
   test.describe('Dynamic controls behavior', () => {
-    test('Buttons are disabled during the wait and ignore repeated clicks', async ({ page }) => {
+    test('@regression Buttons are disabled during the wait and ignore repeated clicks', async ({
+      page,
+    }) => {
       const checkboxExample = page.locator('#checkbox-example');
       const checkboxButton = checkboxExample.locator('button');
       const checkboxLoading = checkboxExample.locator('#loading');
@@ -229,7 +235,7 @@ test.describe('disabled-during-wait', () => {
 // From enable-input.spec.ts
 test.describe('enable-input', () => {
   test.describe('Dynamic controls behavior', () => {
-    test('Enable input shows loading then enables the text field', async ({ page }) => {
+    test('@regression Enable input shows loading then enables the text field', async ({ page }) => {
       const inputExample = page.locator('#input-example');
       const button = inputExample.locator('button');
       const loading = inputExample.locator('#loading');
@@ -283,7 +289,7 @@ test.describe('enable-input', () => {
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Dynamic controls behavior', () => {
-    test('Initial state of both asynchronous forms', async ({ page }) => {
+    test('@regression Initial state of both asynchronous forms', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/dynamic_controls.', async () => {
         await page.goto('/dynamic_controls');
 
@@ -364,7 +370,9 @@ test.describe('initial-state', () => {
 // From input-repeated-cycles.spec.ts
 test.describe('input-repeated-cycles', () => {
   test.describe('Dynamic controls behavior', () => {
-    test('Repeated enable/disable cycles preserve the typed value', async ({ page }) => {
+    test('@regression Repeated enable/disable cycles preserve the typed value', async ({
+      page,
+    }) => {
       const inputExample = page.locator('#input-example');
       const button = inputExample.locator('button');
       const message = inputExample.locator('#message');
@@ -416,7 +424,7 @@ test.describe('input-repeated-cycles', () => {
 // From reload-resets-state.spec.ts
 test.describe('reload-resets-state', () => {
   test.describe('Dynamic controls behavior', () => {
-    test('Reloading the page resets both forms', async ({ page }) => {
+    test('@regression Reloading the page resets both forms', async ({ page }) => {
       const checkboxExample = page.locator('#checkbox-example');
       const checkboxButton = checkboxExample.locator('button');
       const checkboxMessage = checkboxExample.locator('#message');
@@ -473,7 +481,7 @@ test.describe('reload-resets-state', () => {
 // From remove-checkbox.spec.ts
 test.describe('remove-checkbox', () => {
   test.describe('Dynamic controls behavior', () => {
-    test('Remove checkbox shows loading then removes it', async ({ page }) => {
+    test('@regression Remove checkbox shows loading then removes it', async ({ page }) => {
       const checkboxExample = page.locator('#checkbox-example');
       const button = checkboxExample.locator('button');
       const loading = checkboxExample.locator('#loading');

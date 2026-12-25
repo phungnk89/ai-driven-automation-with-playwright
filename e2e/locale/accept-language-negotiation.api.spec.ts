@@ -27,7 +27,7 @@ const localeCases: LocaleCase[] = [
 
 test.describe('Navigation, persistence and raw header negotiation', () => {
   for (const c of localeCases) {
-    test(`@smoke Accept-Language: ${c.header}${c.query ? ` + ${c.query}` : ''} → ${c.lang}`, async ({
+    test(`@smoke @regression Accept-Language: ${c.header}${c.query ? ` + ${c.query}` : ''} → ${c.lang}`, async ({
       request,
     }) => {
       const response = await request.get(`/locale${c.query ?? ''}`, {

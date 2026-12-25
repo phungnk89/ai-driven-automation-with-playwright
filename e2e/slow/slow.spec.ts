@@ -10,7 +10,7 @@ test.describe('api-only-slow-external-request', () => {
     'At times it can take a while for third-party site resources to load (e.g., tracking code javascript, social networking widgets, etc.). This example has a rogue GET request that takes 30 seconds to complete.';
 
   test.describe('Slow resource request lifecycle', () => {
-    test('API-only: direct request to /slow_external takes ~30 seconds and returns the platform error', async ({
+    test('@regression API-only: direct request to /slow_external takes ~30 seconds and returns the platform error', async ({
       page,
     }) => {
       test.setTimeout(90000);
@@ -69,7 +69,9 @@ test.describe('initial-page-state', () => {
     'At times it can take a while for third-party site resources to load (e.g., tracking code javascript, social networking widgets, etc.). This example has a rogue GET request that takes 30 seconds to complete.';
 
   test.describe('Page rendering and navigation', () => {
-    test('Initial page state and content while the slow request is in flight', async ({ page }) => {
+    test('@regression Initial page state and content while the slow request is in flight', async ({
+      page,
+    }) => {
       let requests: Array<{ url: string; method: string; resourceType: string }>;
       let responses: string[];
 
@@ -151,7 +153,7 @@ test.describe('load-vs-networkidle', () => {
     'At times it can take a while for third-party site resources to load (e.g., tracking code javascript, social networking widgets, etc.). This example has a rogue GET request that takes 30 seconds to complete.';
 
   test.describe('Slow resource request lifecycle', () => {
-    test('load event fires early while networkidle waits for the slow request', async ({
+    test('@regression load event fires early while networkidle waits for the slow request', async ({
       page,
       context,
     }) => {
@@ -219,7 +221,7 @@ test.describe('load-vs-networkidle', () => {
 // From navigate-home-while-pending.spec.ts
 test.describe('navigate-home-while-pending', () => {
   test.describe('Page rendering and navigation', () => {
-    test('Navigating away via the header home link cancels the pending slow request', async ({
+    test('@regression Navigating away via the header home link cancels the pending slow request', async ({
       page,
     }) => {
       test.setTimeout(60000);
@@ -278,7 +280,7 @@ test.describe('request-per-page-load', () => {
     'At times it can take a while for third-party site resources to load (e.g., tracking code javascript, social networking widgets, etc.). This example has a rogue GET request that takes 30 seconds to complete.';
 
   test.describe('Page rendering and navigation', () => {
-    test('Every page load starts exactly one slow request', async ({ page }) => {
+    test('@regression Every page load starts exactly one slow request', async ({ page }) => {
       let requests: Array<{ url: string; method: string }>;
       let responses: string[];
 
@@ -338,7 +340,9 @@ test.describe('route-abort-slow-resource', () => {
     'At times it can take a while for third-party site resources to load (e.g., tracking code javascript, social networking widgets, etc.). This example has a rogue GET request that takes 30 seconds to complete.';
 
   test.describe('Slow resource request lifecycle', () => {
-    test('Route abort prevents the 30-second wait and the page still renders', async ({ page }) => {
+    test('@regression Route abort prevents the 30-second wait and the page still renders', async ({
+      page,
+    }) => {
       test.setTimeout(90000);
 
       let requests: string[];
@@ -478,7 +482,7 @@ test.describe('slow-request-completes-503', () => {
     'At times it can take a while for third-party site resources to load (e.g., tracking code javascript, social networking widgets, etc.). This example has a rogue GET request that takes 30 seconds to complete.';
 
   test.describe('Slow resource request lifecycle', () => {
-    test('Slow request completes after ~30 seconds with a 503 and leaves the page unchanged', async ({
+    test('@regression Slow request completes after ~30 seconds with a 503 and leaves the page unchanged', async ({
       page,
     }) => {
       test.setTimeout(90000);

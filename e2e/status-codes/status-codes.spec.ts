@@ -7,7 +7,7 @@ import { fullUrl } from '../../data/urls';
 // From direct-navigation-and-reload.spec.ts
 test.describe('direct-navigation-and-reload', () => {
   test.describe('Following status code links', () => {
-    test('Direct navigation and reload keep the matching HTTP status response', async ({
+    test('@regression Direct navigation and reload keep the matching HTTP status response', async ({
       page,
     }) => {
       await test.step('For each code in [200, 301, 404, 500], navigate directly to /status_codes/<code> with page.goto (no clicking).', async () => {
@@ -75,7 +75,9 @@ test.describe('direct-navigation-and-reload', () => {
 // From follow-200-link.spec.ts
 test.describe('follow-200-link', () => {
   test.describe('Following status code links', () => {
-    test('The 200 link returns HTTP 200 and shows the success message', async ({ page }) => {
+    test('@regression The 200 link returns HTTP 200 and shows the success message', async ({
+      page,
+    }) => {
       await test.step('Navigate to /status_codes.', async () => {
         await page.goto('/status_codes');
 
@@ -136,7 +138,7 @@ test.describe('follow-200-link', () => {
 // From follow-301-link.spec.ts
 test.describe('follow-301-link', () => {
   test.describe('Following status code links', () => {
-    test('The 301 link returns HTTP 301 without redirecting', async ({ page }) => {
+    test('@regression The 301 link returns HTTP 301 without redirecting', async ({ page }) => {
       let link301: import('@playwright/test').Locator;
 
       await test.step('Navigate to /status_codes.', async () => {
@@ -202,7 +204,9 @@ test.describe('follow-301-link', () => {
 // From follow-404-link.spec.ts
 test.describe('follow-404-link', () => {
   test.describe('Following status code links', () => {
-    test('The 404 link returns HTTP 404 and shows the not-found message', async ({ page }) => {
+    test('@regression The 404 link returns HTTP 404 and shows the not-found message', async ({
+      page,
+    }) => {
       let link404: import('@playwright/test').Locator;
 
       await test.step('Navigate to /status_codes.', async () => {
@@ -265,7 +269,9 @@ test.describe('follow-404-link', () => {
 // From follow-500-link.spec.ts
 test.describe('follow-500-link', () => {
   test.describe('Following status code links', () => {
-    test('The 500 link returns HTTP 500 and shows the server-error message', async ({ page }) => {
+    test('@regression The 500 link returns HTTP 500 and shows the server-error message', async ({
+      page,
+    }) => {
       let consoleErrors: string[];
       let link500: import('@playwright/test').Locator;
 
@@ -347,7 +353,7 @@ test.describe('follow-500-link', () => {
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Index page', () => {
-    test('Initial page state and status code links', async ({ page }) => {
+    test('@regression Initial page state and status code links', async ({ page }) => {
       await test.step('Navigate to https://the-internet.herokuapp.com/status_codes (baseURL + /status_codes) and keep the main response.', async () => {
         const response = await page.goto('/status_codes');
 
@@ -435,7 +441,9 @@ test.describe('initial-state', () => {
 // From non-numeric-code-path.spec.ts
 test.describe('non-numeric-code-path', () => {
   test.describe('Unlisted and invalid codes', () => {
-    test('A non-numeric code path returns the platform error page', async ({ page }) => {
+    test('@regression A non-numeric code path returns the platform error page', async ({
+      page,
+    }) => {
       let response: import('@playwright/test').Response | null;
 
       await test.step('Navigate directly to https://the-internet.herokuapp.com/status_codes/abc and keep the response.', async () => {
@@ -475,7 +483,7 @@ test.describe('non-numeric-code-path', () => {
 // From unlisted-numeric-codes.spec.ts
 test.describe('unlisted-numeric-codes', () => {
   test.describe('Unlisted and invalid codes', () => {
-    test('Unlisted numeric codes are echoed in both response status and page text', async ({
+    test('@regression Unlisted numeric codes are echoed in both response status and page text', async ({
       page,
     }) => {
       await test.step('Navigate directly to https://the-internet.herokuapp.com/status_codes/418.', async () => {

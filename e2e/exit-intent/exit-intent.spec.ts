@@ -6,7 +6,7 @@ import { expect, test } from '../../fixtures/baseTest';
 // From close-dismisses.spec.ts
 test.describe('close-dismisses', () => {
   test.describe('Exit intent modal behavior', () => {
-    test('Close control dismisses the modal and disables further triggers in the same page load', async ({
+    test('@regression Close control dismisses the modal and disables further triggers in the same page load', async ({
       page,
     }) => {
       const modal = page.locator('#ouibounce-modal');
@@ -68,7 +68,7 @@ test.describe('close-dismisses', () => {
 // From escape-and-semantics.spec.ts
 test.describe('escape-and-semantics', () => {
   test.describe('Exit intent modal behavior', () => {
-    test('Escape key and non-semantic Close control', async ({ page }) => {
+    test('@regression Escape key and non-semantic Close control', async ({ page }) => {
       const modal = page.locator('#ouibounce-modal');
       const pageFooter = page.locator('#page-footer');
 
@@ -116,7 +116,7 @@ test.describe('escape-and-semantics', () => {
 // From initial-state.spec.ts
 test.describe('initial-state', () => {
   test.describe('Exit intent modal behavior', () => {
-    test('Initial page state and hidden modal markup', async ({ page }) => {
+    test('@regression Initial page state and hidden modal markup', async ({ page }) => {
       let modal: import('@playwright/test').Locator;
 
       await test.step('Navigate to https://the-internet.herokuapp.com/exit_intent and wait about 1 second without moving the mouse out of th...', async () => {
@@ -180,7 +180,7 @@ test.describe('initial-state', () => {
 // From inside-click-keeps-open.spec.ts
 test.describe('inside-click-keeps-open', () => {
   test.describe('Exit intent modal behavior', () => {
-    test('Clicking inside the modal does not dismiss it', async ({ page }) => {
+    test('@regression Clicking inside the modal does not dismiss it', async ({ page }) => {
       const modal = page.locator('#ouibounce-modal');
       const pageFooter = page.locator('#page-footer');
 
@@ -218,7 +218,9 @@ test.describe('inside-click-keeps-open', () => {
 // From mouseleave-shows-modal.spec.ts
 test.describe('mouseleave-shows-modal', () => {
   test.describe('Exit intent modal behavior', () => {
-    test('Leaving through the top of the viewport shows the modal', async ({ page }) => {
+    test('@regression Leaving through the top of the viewport shows the modal', async ({
+      page,
+    }) => {
       const modal = page.locator('#ouibounce-modal');
       const pageFooter = page.locator('#page-footer');
 
@@ -268,7 +270,7 @@ test.describe('mouseleave-shows-modal', () => {
 // From outside-click-dismisses.spec.ts
 test.describe('outside-click-dismisses', () => {
   test.describe('Exit intent modal behavior', () => {
-    test('Clicking the backdrop outside the modal dismisses it', async ({ page }) => {
+    test('@regression Clicking the backdrop outside the modal dismisses it', async ({ page }) => {
       const modal = page.locator('#ouibounce-modal');
       const pageFooter = page.locator('#page-footer');
 
@@ -313,7 +315,7 @@ test.describe('outside-click-dismisses', () => {
 // From reload-retriggers.spec.ts
 test.describe('reload-retriggers', () => {
   test.describe('Exit intent modal behavior', () => {
-    test('Reload resets the modal and it can be triggered again despite the cookie', async ({
+    test('@regression Reload resets the modal and it can be triggered again despite the cookie', async ({
       page,
     }) => {
       const modal = page.locator('#ouibounce-modal');
@@ -351,7 +353,9 @@ test.describe('reload-retriggers', () => {
 // From sensitivity-boundary.spec.ts
 test.describe('sensitivity-boundary', () => {
   test.describe('Exit intent modal behavior', () => {
-    test('Sensitivity boundary only triggers for clientY at or above 20', async ({ page }) => {
+    test('@regression Sensitivity boundary only triggers for clientY at or above 20', async ({
+      page,
+    }) => {
       const modal = page.locator('#ouibounce-modal');
       const pageFooter = page.locator('#page-footer');
 
