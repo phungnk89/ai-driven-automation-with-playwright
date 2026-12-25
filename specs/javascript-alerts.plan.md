@@ -12,7 +12,7 @@ Test the JavaScript Alerts page at https://the-internet.herokuapp.com/javascript
 
 #### 1.1. Initial page state
 
-**File:** `e2e/javascript-alerts/initial-state.spec.ts`
+**File:** `e2e/javascript-alerts/javascript-alerts.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/javascript_alerts (baseURL + /javascript_alerts).
@@ -31,7 +31,7 @@ Test the JavaScript Alerts page at https://the-internet.herokuapp.com/javascript
 
 #### 1.2. JS Alert shows its message and logs success on accept
 
-**File:** `e2e/javascript-alerts/alert-accept.spec.ts`
+**File:** `e2e/javascript-alerts/javascript-alerts.spec.ts`
 
 **Steps:**
   1. Navigate to /javascript_alerts and register `page.once('dialog', ...)` to record dialog properties and call `dialog.accept()`.
@@ -46,7 +46,7 @@ Test the JavaScript Alerts page at https://the-internet.herokuapp.com/javascript
 
 #### 1.3. JS Confirm accepted returns Ok
 
-**File:** `e2e/javascript-alerts/confirm-accept.spec.ts`
+**File:** `e2e/javascript-alerts/javascript-alerts.spec.ts`
 
 **Steps:**
   1. Navigate to /javascript_alerts and register `page.once('dialog', ...)` to record properties and call `dialog.accept()`.
@@ -58,7 +58,7 @@ Test the JavaScript Alerts page at https://the-internet.herokuapp.com/javascript
 
 #### 1.4. JS Confirm dismissed returns Cancel
 
-**File:** `e2e/javascript-alerts/confirm-dismiss.spec.ts`
+**File:** `e2e/javascript-alerts/javascript-alerts.spec.ts`
 
 **Steps:**
   1. Navigate to /javascript_alerts and register `page.once('dialog', ...)` to record properties and call `dialog.dismiss()`.
@@ -74,7 +74,7 @@ Test the JavaScript Alerts page at https://the-internet.herokuapp.com/javascript
 
 #### 2.1. JS Prompt accepted with text logs the entered value
 
-**File:** `e2e/javascript-alerts/prompt-accept-text.spec.ts`
+**File:** `e2e/javascript-alerts/javascript-alerts.spec.ts`
 
 **Steps:**
   1. Navigate to /javascript_alerts and register `page.once('dialog', ...)` to record properties and call `dialog.accept('hello')`.
@@ -86,7 +86,7 @@ Test the JavaScript Alerts page at https://the-internet.herokuapp.com/javascript
 
 #### 2.2. JS Prompt accepted with empty and whitespace text preserves the raw value
 
-**File:** `e2e/javascript-alerts/prompt-accept-empty-whitespace.spec.ts`
+**File:** `e2e/javascript-alerts/javascript-alerts.spec.ts`
 
 **Steps:**
   1. Navigate to /javascript_alerts and register `page.once('dialog', ...)` to call `dialog.accept('')`.
@@ -99,7 +99,7 @@ Test the JavaScript Alerts page at https://the-internet.herokuapp.com/javascript
 
 #### 2.3. JS Prompt dismissed logs null
 
-**File:** `e2e/javascript-alerts/prompt-dismiss.spec.ts`
+**File:** `e2e/javascript-alerts/javascript-alerts.spec.ts`
 
 **Steps:**
   1. Navigate to /javascript_alerts and register `page.once('dialog', ...)` to record properties and call `dialog.dismiss()`.
@@ -111,7 +111,7 @@ Test the JavaScript Alerts page at https://the-internet.herokuapp.com/javascript
 
 #### 2.4. JS Prompt value is rendered as HTML via innerHTML
 
-**File:** `e2e/javascript-alerts/prompt-html-markup.spec.ts`
+**File:** `e2e/javascript-alerts/javascript-alerts.spec.ts`
 
 **Steps:**
   1. Navigate to /javascript_alerts and register `page.once('dialog', ...)` to call `dialog.accept('<b>hi</b> & "q"')`.
@@ -128,7 +128,7 @@ Test the JavaScript Alerts page at https://the-internet.herokuapp.com/javascript
 
 #### 3.1. Sequential dialogs overwrite the result and reload clears it
 
-**File:** `e2e/javascript-alerts/sequential-dialogs-reload.spec.ts`
+**File:** `e2e/javascript-alerts/javascript-alerts.spec.ts`
 
 **Steps:**
   1. Navigate to /javascript_alerts and register a persistent `page.on('dialog', ...)` handler that accepts alerts, dismisses confirms and accepts prompts with '42'.
@@ -145,7 +145,7 @@ Test the JavaScript Alerts page at https://the-internet.herokuapp.com/javascript
 
 #### 3.2. Without a dialog listener Playwright auto-dismisses each dialog
 
-**File:** `e2e/javascript-alerts/no-handler-auto-dismiss.spec.ts`
+**File:** `e2e/javascript-alerts/javascript-alerts.spec.ts`
 
 **Steps:**
   1. Navigate to /javascript_alerts without registering any `dialog` listener.

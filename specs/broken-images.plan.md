@@ -16,7 +16,7 @@ Playwright notes: image loading is asynchronous, so assert `naturalWidth`/`natur
 
 #### 1.1. Initial page structure and headings
 
-**File:** `e2e/broken-images/initial-state.spec.ts`
+**File:** `e2e/broken-images/broken-images.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/broken_images.
@@ -32,7 +32,7 @@ Playwright notes: image loading is asynchronous, so assert `naturalWidth`/`natur
 
 #### 1.2. Three content images use the expected sources and have no alt text
 
-**File:** `e2e/broken-images/content-image-markup.spec.ts`
+**File:** `e2e/broken-images/broken-images.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/broken_images and inspect the images inside `.example`.
@@ -46,7 +46,7 @@ Playwright notes: image loading is asynchronous, so assert `naturalWidth`/`natur
 
 #### 1.3. Fork-me GitHub image is present in the DOM but hidden
 
-**File:** `e2e/broken-images/hidden-fork-me-image.spec.ts`
+**File:** `e2e/broken-images/broken-images.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/broken_images and locate `img[alt="Fork me on GitHub"]`.
@@ -61,7 +61,7 @@ Playwright notes: image loading is asynchronous, so assert `naturalWidth`/`natur
 
 #### 2.1. Two broken images fail to load while the avatar image loads
 
-**File:** `e2e/broken-images/load-state.spec.ts`
+**File:** `e2e/broken-images/broken-images.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/broken_images and wait for the page 'load' event.
@@ -73,7 +73,7 @@ Playwright notes: image loading is asynchronous, so assert `naturalWidth`/`natur
 
 #### 2.2. Broken image requests return 404 and the valid images return 200
 
-**File:** `e2e/broken-images/network-statuses.spec.ts`
+**File:** `e2e/broken-images/broken-images.spec.ts`
 
 **Steps:**
   1. Attach a response listener for image requests, then navigate to https://the-internet.herokuapp.com/broken_images and wait for the load event.
@@ -84,7 +84,7 @@ Playwright notes: image loading is asynchronous, so assert `naturalWidth`/`natur
 
 #### 2.3. Broken images keep their 120x90 CSS layout boxes
 
-**File:** `e2e/broken-images/css-layout-boxes.spec.ts`
+**File:** `e2e/broken-images/broken-images.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/broken_images and read the bounding boxes of the three `.example img` elements.
@@ -96,7 +96,7 @@ Playwright notes: image loading is asynchronous, so assert `naturalWidth`/`natur
 
 #### 2.4. Broken images remain broken across reload while the avatar stays loaded
 
-**File:** `e2e/broken-images/reload-state.spec.ts`
+**File:** `e2e/broken-images/broken-images.spec.ts`
 
 **Steps:**
   1. Attach a response listener, navigate to https://the-internet.herokuapp.com/broken_images and wait for load.
@@ -108,7 +108,7 @@ Playwright notes: image loading is asynchronous, so assert `naturalWidth`/`natur
 
 #### 2.5. Broken images are non-interactive while page links still work
 
-**File:** `e2e/broken-images/non-interactive-images.spec.ts`
+**File:** `e2e/broken-images/broken-images.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/broken_images and click on img[src="asdf.jpg"], then on img[src="hjkl.jpg"].
@@ -120,7 +120,7 @@ Playwright notes: image loading is asynchronous, so assert `naturalWidth`/`natur
 
 #### 2.6. Content images are exposed with role img and empty accessible names
 
-**File:** `e2e/broken-images/accessibility-names.spec.ts`
+**File:** `e2e/broken-images/broken-images.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/broken_images and query `page.getByRole('img')`.

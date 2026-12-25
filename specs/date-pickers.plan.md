@@ -12,7 +12,7 @@ Test the Date & Time Pickers page at https://the-internet.herokuapp.com/date_pic
 
 #### 1.1. Initial state of native pickers
 
-**File:** `e2e/date-pickers/native-initial-state.spec.ts`
+**File:** `e2e/date-pickers/date-pickers.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/date_pickers (baseURL + /date_pickers).
@@ -33,7 +33,7 @@ Test the Date & Time Pickers page at https://the-internet.herokuapp.com/date_pic
 
 #### 1.2. Entering a valid date updates the summary
 
-**File:** `e2e/date-pickers/native-valid-date.spec.ts`
+**File:** `e2e/date-pickers/date-pickers.spec.ts`
 
 **Steps:**
   1. Navigate to /date_pickers.
@@ -47,7 +47,7 @@ Test the Date & Time Pickers page at https://the-internet.herokuapp.com/date_pic
 
 #### 1.3. All five native picker types populate the summary in DOM order
 
-**File:** `e2e/date-pickers/native-all-types.spec.ts`
+**File:** `e2e/date-pickers/date-pickers.spec.ts`
 
 **Steps:**
   1. Navigate to /date_pickers.
@@ -69,7 +69,7 @@ Test the Date & Time Pickers page at https://the-internet.herokuapp.com/date_pic
 
 #### 1.4. Updating a value replaces its summary entry
 
-**File:** `e2e/date-pickers/native-update-value.spec.ts`
+**File:** `e2e/date-pickers/date-pickers.spec.ts`
 
 **Steps:**
   1. Navigate to /date_pickers and fill Date with '2026-04-15'.
@@ -82,7 +82,7 @@ Test the Date & Time Pickers page at https://the-internet.herokuapp.com/date_pic
 
 #### 1.5. Clearing fields removes entries and restores the empty message
 
-**File:** `e2e/date-pickers/native-clear-fields.spec.ts`
+**File:** `e2e/date-pickers/date-pickers.spec.ts`
 
 **Steps:**
   1. Navigate to /date_pickers and fill Date with '2026-04-15' and Time with '14:30'.
@@ -96,7 +96,7 @@ Test the Date & Time Pickers page at https://the-internet.herokuapp.com/date_pic
 
 #### 1.6. Date boundary values at min and max are accepted as valid
 
-**File:** `e2e/date-pickers/native-date-boundaries.spec.ts`
+**File:** `e2e/date-pickers/date-pickers.spec.ts`
 
 **Steps:**
   1. Navigate to /date_pickers and fill Date with '2000-01-01' (the min attribute).
@@ -110,7 +110,7 @@ Test the Date & Time Pickers page at https://the-internet.herokuapp.com/date_pic
 
 #### 1.7. Out-of-range dates fail constraint validation
 
-**File:** `e2e/date-pickers/native-date-out-of-range.spec.ts`
+**File:** `e2e/date-pickers/date-pickers.spec.ts`
 
 **Steps:**
   1. Navigate to /date_pickers and fill Date with '1999-12-31' (one day below min).
@@ -127,7 +127,7 @@ Test the Date & Time Pickers page at https://the-internet.herokuapp.com/date_pic
 
 #### 1.8. Malformed and impossible values are rejected by native inputs
 
-**File:** `e2e/date-pickers/native-invalid-format.spec.ts`
+**File:** `e2e/date-pickers/date-pickers.spec.ts`
 
 **Steps:**
   1. Navigate to /date_pickers.
@@ -148,7 +148,7 @@ Test the Date & Time Pickers page at https://the-internet.herokuapp.com/date_pic
 
 #### 2.1. Opening the calendar shows the current month
 
-**File:** `e2e/date-pickers/widget-open-current-month.spec.ts`
+**File:** `e2e/date-pickers/date-pickers.spec.ts`
 
 **Steps:**
   1. Navigate to /date_pickers without query parameters.
@@ -165,7 +165,7 @@ Test the Date & Time Pickers page at https://the-internet.herokuapp.com/date_pic
 
 #### 2.2. Valid ?month query parameter renders the requested month with correct weekday alignment
 
-**File:** `e2e/date-pickers/widget-month-query-valid.spec.ts`
+**File:** `e2e/date-pickers/date-pickers.spec.ts`
 
 **Steps:**
   1. Navigate to /date_pickers?month=2026-04 and click 'Open calendar'.
@@ -180,7 +180,7 @@ Test the Date & Time Pickers page at https://the-internet.herokuapp.com/date_pic
 
 #### 2.3. Month navigation crosses year boundaries
 
-**File:** `e2e/date-pickers/widget-month-navigation-year.spec.ts`
+**File:** `e2e/date-pickers/date-pickers.spec.ts`
 
 **Steps:**
   1. Navigate to /date_pickers?month=2026-12 and open the calendar.
@@ -195,7 +195,7 @@ Test the Date & Time Pickers page at https://the-internet.herokuapp.com/date_pic
 
 #### 2.4. Selecting a day fills the appointment field and closes the calendar
 
-**File:** `e2e/date-pickers/widget-select-day.spec.ts`
+**File:** `e2e/date-pickers/date-pickers.spec.ts`
 
 **Steps:**
   1. Navigate to /date_pickers?month=2026-02 and open the calendar.
@@ -211,7 +211,7 @@ Test the Date & Time Pickers page at https://the-internet.herokuapp.com/date_pic
 
 #### 2.5. Selecting a date after navigating to another month
 
-**File:** `e2e/date-pickers/widget-select-after-navigation.spec.ts`
+**File:** `e2e/date-pickers/date-pickers.spec.ts`
 
 **Steps:**
   1. Navigate to /date_pickers?month=2026-04 and open the calendar.
@@ -226,7 +226,7 @@ Test the Date & Time Pickers page at https://the-internet.herokuapp.com/date_pic
 
 #### 2.6. Toggle button closes the calendar without changing the value
 
-**File:** `e2e/date-pickers/widget-toggle-close.spec.ts`
+**File:** `e2e/date-pickers/date-pickers.spec.ts`
 
 **Steps:**
   1. Navigate to /date_pickers and click 'Open calendar'.
@@ -241,7 +241,7 @@ Test the Date & Time Pickers page at https://the-internet.herokuapp.com/date_pic
 
 #### 2.7. Appointment field is read-only and rejects direct typing
 
-**File:** `e2e/date-pickers/widget-readonly.spec.ts`
+**File:** `e2e/date-pickers/date-pickers.spec.ts`
 
 **Steps:**
   1. Navigate to /date_pickers.
@@ -254,7 +254,7 @@ Test the Date & Time Pickers page at https://the-internet.herokuapp.com/date_pic
 
 #### 2.8. Calendar widget supports keyboard activation of day buttons
 
-**File:** `e2e/date-pickers/widget-keyboard.spec.ts`
+**File:** `e2e/date-pickers/date-pickers.spec.ts`
 
 **Steps:**
   1. Navigate to /date_pickers?month=2026-04, focus the 'Open calendar' button and press Enter.
@@ -265,7 +265,7 @@ Test the Date & Time Pickers page at https://the-internet.herokuapp.com/date_pic
 
 #### 2.9. February grid handles leap years correctly
 
-**File:** `e2e/date-pickers/widget-leap-year.spec.ts`
+**File:** `e2e/date-pickers/date-pickers.spec.ts`
 
 **Steps:**
   1. Navigate to /date_pickers?month=2024-02 and open the calendar.
@@ -279,7 +279,7 @@ Test the Date & Time Pickers page at https://the-internet.herokuapp.com/date_pic
 
 #### 2.10. Invalid ?month query parameters fall back to the current month
 
-**File:** `e2e/date-pickers/widget-month-query-invalid.spec.ts`
+**File:** `e2e/date-pickers/date-pickers.spec.ts`
 
 **Steps:**
   1. Compute the current month label dynamically, e.g. using new Date() and Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' }).
@@ -294,7 +294,7 @@ Test the Date & Time Pickers page at https://the-internet.herokuapp.com/date_pic
 
 #### 3.1. Reloading the page resets all picker state
 
-**File:** `e2e/date-pickers/page-reload-reset.spec.ts`
+**File:** `e2e/date-pickers/date-pickers.spec.ts`
 
 **Steps:**
   1. Navigate to /date_pickers.
@@ -310,7 +310,7 @@ Test the Date & Time Pickers page at https://the-internet.herokuapp.com/date_pic
 
 #### 3.2. Header and footer links navigate correctly
 
-**File:** `e2e/date-pickers/page-navigation-links.spec.ts`
+**File:** `e2e/date-pickers/date-pickers.spec.ts`
 
 **Steps:**
   1. Navigate to /date_pickers.

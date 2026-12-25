@@ -24,7 +24,7 @@ Playwright notes: target options with `page.locator('#multiple-dropdown option')
 
 #### 1.1. Fresh page shows four unselected options and no form
 
-**File:** `e2e/multiple-dropdown/initial-state.spec.ts`
+**File:** `e2e/multiple-dropdown/multiple-dropdown.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/multiple_dropdown.
@@ -46,7 +46,7 @@ Playwright notes: target options with `page.locator('#multiple-dropdown option')
 
 #### 2.1. Plain clicks select a single option and sync selected attributes
 
-**File:** `e2e/multiple-dropdown/single-click-selection.spec.ts`
+**File:** `e2e/multiple-dropdown/multiple-dropdown.spec.ts`
 
 **Steps:**
   1. Navigate to /multiple_dropdown and click option 'Option 2'.
@@ -62,7 +62,7 @@ Playwright notes: target options with `page.locator('#multiple-dropdown option')
 
 #### 2.2. Meta (Cmd) clicks add to and toggle the multi-selection
 
-**File:** `e2e/multiple-dropdown/meta-click-multi-select.spec.ts`
+**File:** `e2e/multiple-dropdown/multiple-dropdown.spec.ts`
 
 **Steps:**
   1. Navigate to /multiple_dropdown and click 'Option 2'.
@@ -80,7 +80,7 @@ Playwright notes: target options with `page.locator('#multiple-dropdown option')
 
 #### 2.3. Shift-click selects a contiguous range from the active option
 
-**File:** `e2e/multiple-dropdown/shift-click-range.spec.ts`
+**File:** `e2e/multiple-dropdown/multiple-dropdown.spec.ts`
 
 **Steps:**
   1. Navigate to /multiple_dropdown and click 'Option 1'.
@@ -99,7 +99,7 @@ Playwright notes: target options with `page.locator('#multiple-dropdown option')
 
 #### 3.1. selectOption by value and label supports multi-select and clearing
 
-**File:** `e2e/multiple-dropdown/select-option-api.spec.ts`
+**File:** `e2e/multiple-dropdown/multiple-dropdown.spec.ts`
 
 **Steps:**
   1. Navigate to /multiple_dropdown and call `selectOption(['1','3'])` on `#multiple-dropdown`.
@@ -117,7 +117,7 @@ Playwright notes: target options with `page.locator('#multiple-dropdown option')
 
 #### 3.2. Keyboard navigation selects and extends options
 
-**File:** `e2e/multiple-dropdown/keyboard-selection.spec.ts`
+**File:** `e2e/multiple-dropdown/multiple-dropdown.spec.ts`
 
 **Steps:**
   1. Navigate to /multiple_dropdown, focus `#multiple-dropdown` and press `ArrowDown`.
@@ -138,7 +138,7 @@ Playwright notes: target options with `page.locator('#multiple-dropdown option')
 
 #### 4.1. Reload clears selection and selections never navigate
 
-**File:** `e2e/multiple-dropdown/reload-clears-selection.spec.ts`
+**File:** `e2e/multiple-dropdown/multiple-dropdown.spec.ts`
 
 **Steps:**
   1. Navigate to /multiple_dropdown, click 'Option 2', then Meta-click 'Option 4'.
@@ -151,7 +151,7 @@ Playwright notes: target options with `page.locator('#multiple-dropdown option')
 
 #### 4.2. Selecting a nonexistent option fails and leaves the current selection unchanged
 
-**File:** `e2e/multiple-dropdown/invalid-select-option.spec.ts`
+**File:** `e2e/multiple-dropdown/multiple-dropdown.spec.ts`
 
 **Steps:**
   1. Navigate to /multiple_dropdown and select ['1','2','3'] via `selectOption`.
@@ -165,7 +165,7 @@ Playwright notes: target options with `page.locator('#multiple-dropdown option')
 
 #### 4.3. Stale selected attributes from direct DOM mutation resync on next change
 
-**File:** `e2e/multiple-dropdown/selected-attribute-sync.spec.ts`
+**File:** `e2e/multiple-dropdown/multiple-dropdown.spec.ts`
 
 **Steps:**
   1. Navigate to /multiple_dropdown and use `selectOption(['1','4'])` so options 1 and 4 have the `selected` attribute.

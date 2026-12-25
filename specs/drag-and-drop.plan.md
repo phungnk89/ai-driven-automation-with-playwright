@@ -12,7 +12,7 @@ Test the Drag and Drop page at https://the-internet.herokuapp.com/drag_and_drop.
 
 #### 1.1. Initial page state
 
-**File:** `e2e/drag-and-drop/initial-state.spec.ts`
+**File:** `e2e/drag-and-drop/drag-and-drop.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/drag_and_drop (baseURL + /drag_and_drop).
@@ -27,7 +27,7 @@ Test the Drag and Drop page at https://the-internet.herokuapp.com/drag_and_drop.
 
 #### 1.2. Drag column A onto column B swaps the letters
 
-**File:** `e2e/drag-and-drop/drag-a-onto-b.spec.ts`
+**File:** `e2e/drag-and-drop/drag-and-drop.spec.ts`
 
 **Steps:**
   1. Navigate to /drag_and_drop and confirm the initial letters are column-a = 'A' and column-b = 'B'.
@@ -39,7 +39,7 @@ Test the Drag and Drop page at https://the-internet.herokuapp.com/drag_and_drop.
 
 #### 1.3. Consecutive swaps alternate and then restore the letters
 
-**File:** `e2e/drag-and-drop/consecutive-swaps.spec.ts`
+**File:** `e2e/drag-and-drop/drag-and-drop.spec.ts`
 
 **Steps:**
   1. Navigate to /drag_and_drop and drag #column-a onto #column-b.
@@ -53,7 +53,7 @@ Test the Drag and Drop page at https://the-internet.herokuapp.com/drag_and_drop.
 
 #### 1.4. Dropping a column onto itself does nothing
 
-**File:** `e2e/drag-and-drop/drag-onto-self.spec.ts`
+**File:** `e2e/drag-and-drop/drag-and-drop.spec.ts`
 
 **Steps:**
   1. Navigate to /drag_and_drop and drag #column-a onto #column-a (dragTo with the same source and target).
@@ -65,7 +65,7 @@ Test the Drag and Drop page at https://the-internet.herokuapp.com/drag_and_drop.
 
 #### 1.5. Dropping outside the tiles does not swap and resets the visual state
 
-**File:** `e2e/drag-and-drop/drop-outside.spec.ts`
+**File:** `e2e/drag-and-drop/drag-and-drop.spec.ts`
 
 **Steps:**
   1. Navigate to /drag_and_drop and perform a manual drag with the mouse: move to the centre of #column-a, mouse.down(), move ~25px right in steps to start the drag, then move over the 'Drag and Drop' heading and hold.
@@ -79,7 +79,7 @@ Test the Drag and Drop page at https://the-internet.herokuapp.com/drag_and_drop.
 
 #### 1.6. Clicking or double-clicking tiles does not swap them (negative)
 
-**File:** `e2e/drag-and-drop/click-does-not-swap.spec.ts`
+**File:** `e2e/drag-and-drop/drag-and-drop.spec.ts`
 
 **Steps:**
   1. Navigate to /drag_and_drop and click #column-a, then double-click #column-b.
@@ -95,7 +95,7 @@ Test the Drag and Drop page at https://the-internet.herokuapp.com/drag_and_drop.
 
 #### 2.1. Dragstart dims the source and stores its HTML in dataTransfer
 
-**File:** `e2e/drag-and-drop/dragstart-data-and-opacity.spec.ts`
+**File:** `e2e/drag-and-drop/drag-and-drop.spec.ts`
 
 **Steps:**
   1. Navigate to /drag_and_drop and, in page.evaluate, create a new DataTransfer() and dispatch a 'dragstart' DragEvent (bubbles: true, cancelable: true, dataTransfer: dt) on #column-a.
@@ -108,7 +108,7 @@ Test the Drag and Drop page at https://the-internet.herokuapp.com/drag_and_drop.
 
 #### 2.2. Dragenter adds and dragleave removes the over highlight
 
-**File:** `e2e/drag-and-drop/dragenter-dragleave-over-class.spec.ts`
+**File:** `e2e/drag-and-drop/drag-and-drop.spec.ts`
 
 **Steps:**
   1. Navigate to /drag_and_drop, create a DataTransfer and dispatch 'dragstart' on #column-a.
@@ -125,7 +125,7 @@ Test the Drag and Drop page at https://the-internet.herokuapp.com/drag_and_drop.
 
 #### 2.3. Synthetic drop onto the same tile leaves content unchanged and dragend cleans up
 
-**File:** `e2e/drag-and-drop/synthetic-self-drop-cleanup.spec.ts`
+**File:** `e2e/drag-and-drop/drag-and-drop.spec.ts`
 
 **Steps:**
   1. Navigate to /drag_and_drop and in page.evaluate dispatch 'dragstart' then 'dragenter' then 'drop' on #column-a with the same DataTransfer.
@@ -141,7 +141,7 @@ Test the Drag and Drop page at https://the-internet.herokuapp.com/drag_and_drop.
 
 #### 3.1. Reload restores the initial A/B arrangement
 
-**File:** `e2e/drag-and-drop/reload-restores-state.spec.ts`
+**File:** `e2e/drag-and-drop/drag-and-drop.spec.ts`
 
 **Steps:**
   1. Navigate to /drag_and_drop and drag #column-a onto #column-b.
@@ -155,7 +155,7 @@ Test the Drag and Drop page at https://the-internet.herokuapp.com/drag_and_drop.
 
 #### 3.2. Tiles are not keyboard operable (negative)
 
-**File:** `e2e/drag-and-drop/keyboard-not-supported.spec.ts`
+**File:** `e2e/drag-and-drop/drag-and-drop.spec.ts`
 
 **Steps:**
   1. Navigate to /drag_and_drop and inspect focusability of the tiles.

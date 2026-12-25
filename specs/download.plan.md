@@ -12,7 +12,7 @@ Test the File Downloader page at https://the-internet.herokuapp.com/download. Th
 
 #### 1.1. Initial page state
 
-**File:** `e2e/download-initial-state.spec.ts`
+**File:** `e2e/downloads/downloads.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/download.
@@ -25,7 +25,7 @@ Test the File Downloader page at https://the-internet.herokuapp.com/download. Th
 
 #### 1.2. All file links are well-formed and unique
 
-**File:** `e2e/download-links-well-formed.spec.ts`
+**File:** `e2e/downloads/downloads.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/download.
@@ -38,7 +38,7 @@ Test the File Downloader page at https://the-internet.herokuapp.com/download. Th
 
 #### 1.3. Download a plain text file
 
-**File:** `e2e/download-text-file.spec.ts`
+**File:** `e2e/downloads/downloads.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/download.
@@ -51,7 +51,7 @@ Test the File Downloader page at https://the-internet.herokuapp.com/download. Th
 
 #### 1.4. Download a PDF file
 
-**File:** `e2e/download-pdf-file.spec.ts`
+**File:** `e2e/downloads/downloads.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/download.
@@ -65,7 +65,7 @@ Test the File Downloader page at https://the-internet.herokuapp.com/download. Th
 
 #### 1.5. Download a 1 MB binary file (size boundary)
 
-**File:** `e2e/download-1mb-file.spec.ts`
+**File:** `e2e/downloads/downloads.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/download.
@@ -79,7 +79,7 @@ Test the File Downloader page at https://the-internet.herokuapp.com/download. Th
 
 #### 1.6. Download an image file
 
-**File:** `e2e/download-image-file.spec.ts`
+**File:** `e2e/downloads/downloads.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/download.
@@ -92,7 +92,7 @@ Test the File Downloader page at https://the-internet.herokuapp.com/download. Th
 
 #### 1.7. Download an audio file
 
-**File:** `e2e/download-audio-file.spec.ts`
+**File:** `e2e/downloads/downloads.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/download.
@@ -105,7 +105,7 @@ Test the File Downloader page at https://the-internet.herokuapp.com/download. Th
 
 #### 1.8. Download a structured data file (JSON)
 
-**File:** `e2e/download-json-file.spec.ts`
+**File:** `e2e/downloads/downloads.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/download.
@@ -119,7 +119,7 @@ Test the File Downloader page at https://the-internet.herokuapp.com/download. Th
 
 #### 1.9. Download a file with a very long file name (name boundary)
 
-**File:** `e2e/download-long-filename.spec.ts`
+**File:** `e2e/downloads/downloads.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/download.
@@ -132,7 +132,7 @@ Test the File Downloader page at https://the-internet.herokuapp.com/download. Th
 
 #### 1.10. Multiple sequential downloads of different files
 
-**File:** `e2e/download-multiple-files.spec.ts`
+**File:** `e2e/downloads/downloads.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/download.
@@ -152,7 +152,7 @@ Test the File Downloader page at https://the-internet.herokuapp.com/download. Th
 
 #### 1.11. Repeated downloads of the same file are consistent
 
-**File:** `e2e/download-repeat-same-file.spec.ts`
+**File:** `e2e/downloads/downloads.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/download.
@@ -168,7 +168,7 @@ Test the File Downloader page at https://the-internet.herokuapp.com/download. Th
 
 #### 1.12. Hostile HTML file is downloaded, not rendered
 
-**File:** `e2e/download-hostile-html.spec.ts`
+**File:** `e2e/downloads/downloads.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/download.
@@ -181,7 +181,7 @@ Test the File Downloader page at https://the-internet.herokuapp.com/download. Th
 
 #### 1.13. Nonexistent download URL returns 404 (negative)
 
-**File:** `e2e/download-missing-file-404.spec.ts`
+**File:** `e2e/downloads/downloads.spec.ts`
 
 **Steps:**
   1. Navigate directly to https://the-internet.herokuapp.com/download/this-file-does-not-exist.txt.
@@ -191,7 +191,7 @@ Test the File Downloader page at https://the-internet.herokuapp.com/download. Th
 
 #### 1.14. Reload preserves the file list
 
-**File:** `e2e/download-reload-list.spec.ts`
+**File:** `e2e/downloads/downloads.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/download.

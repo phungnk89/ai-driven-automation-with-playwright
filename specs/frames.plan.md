@@ -12,7 +12,7 @@ Test the Frames feature at https://the-internet.herokuapp.com/frames and the two
 
 #### 1.1. Frames hub initial state
 
-**File:** `e2e/frames/hub-initial-state.spec.ts`
+**File:** `e2e/frames/frames.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/frames.
@@ -27,7 +27,7 @@ Test the Frames feature at https://the-internet.herokuapp.com/frames and the two
 
 #### 1.2. Hub links navigate to Nested Frames and iFrame and Back returns
 
-**File:** `e2e/frames/hub-navigation.spec.ts`
+**File:** `e2e/frames/frames.spec.ts`
 
 **Steps:**
   1. Navigate to /frames and click the 'Nested Frames' link.
@@ -48,7 +48,7 @@ Test the Frames feature at https://the-internet.herokuapp.com/frames and the two
 
 #### 2.1. Nested frameset structure and frame inventory
 
-**File:** `e2e/frames/nested-structure.spec.ts`
+**File:** `e2e/frames/frames.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/nested_frames and wait for the frames to load.
@@ -67,7 +67,7 @@ Test the Frames feature at https://the-internet.herokuapp.com/frames and the two
 
 #### 2.2. Reading each nested frame's content by frame name
 
-**File:** `e2e/frames/nested-read-by-name.spec.ts`
+**File:** `e2e/frames/frames.spec.ts`
 
 **Steps:**
   1. Navigate to /nested_frames and wait for the frameset and child frames to load.
@@ -82,7 +82,7 @@ Test the Frames feature at https://the-internet.herokuapp.com/frames and the two
 
 #### 2.3. Reaching nested frames with frame locators
 
-**File:** `e2e/frames/nested-frame-locators.spec.ts`
+**File:** `e2e/frames/frames.spec.ts`
 
 **Steps:**
   1. Navigate to /nested_frames and wait for the frames to load.
@@ -95,7 +95,7 @@ Test the Frames feature at https://the-internet.herokuapp.com/frames and the two
 
 #### 2.4. Frame endpoints render standalone when opened directly
 
-**File:** `e2e/frames/direct-frame-urls.spec.ts`
+**File:** `e2e/frames/frames.spec.ts`
 
 **Steps:**
   1. Navigate directly to https://the-internet.herokuapp.com/frame_middle.
@@ -114,7 +114,7 @@ Test the Frames feature at https://the-internet.herokuapp.com/frames and the two
 
 #### 3.1. iFrame page loads TinyMCE inside iframe#mce_0_ifr
 
-**File:** `e2e/frames/iframe-initial-state.spec.ts`
+**File:** `e2e/frames/frames.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/iframe and wait for the editor to initialize.
@@ -133,7 +133,7 @@ Test the Frames feature at https://the-internet.herokuapp.com/frames and the two
 
 #### 3.2. Editing content inside the editor iframe via frameLocator
 
-**File:** `e2e/frames/iframe-edit-content.spec.ts`
+**File:** `e2e/frames/frames.spec.ts`
 
 **Steps:**
   1. Navigate to /iframe and wait for the editor body to show 'Your content goes here.'.
@@ -149,7 +149,7 @@ Test the Frames feature at https://the-internet.herokuapp.com/frames and the two
 
 #### 3.3. Reloading the iFrame page resets the editor content
 
-**File:** `e2e/frames/iframe-reload-reset.spec.ts`
+**File:** `e2e/frames/frames.spec.ts`
 
 **Steps:**
   1. Navigate to /iframe, wait for the editor, fill the editor body inside the iframe with 'Filled by Playwright' and verify the body shows that text.

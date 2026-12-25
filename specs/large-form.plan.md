@@ -27,7 +27,7 @@ Playwright notes: labels 'Email', 'Password', 'Languages' and 'Favorite color' a
 
 #### 1.1. Fresh form defaults and field inventory
 
-**File:** `e2e/large-form/initial-state.spec.ts`
+**File:** `e2e/large-form/large-form.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/large_form.
@@ -51,7 +51,7 @@ Playwright notes: labels 'Email', 'Password', 'Languages' and 'Favorite color' a
 
 #### 1.2. Range slider preview mirrors the input value and clamps to max
 
-**File:** `e2e/large-form/experience-range.spec.ts`
+**File:** `e2e/large-form/large-form.spec.ts`
 
 **Steps:**
   1. Navigate to /large_form.
@@ -72,7 +72,7 @@ Playwright notes: labels 'Email', 'Password', 'Languages' and 'Favorite color' a
 
 #### 2.1. Filling every field and submitting shows all submitted values
 
-**File:** `e2e/large-form/submit-full-form.spec.ts`
+**File:** `e2e/large-form/large-form.spec.ts`
 
 **Steps:**
   1. Navigate to /large_form.
@@ -92,7 +92,7 @@ Playwright notes: labels 'Email', 'Password', 'Languages' and 'Favorite color' a
 
 #### 2.2. Submitting an untouched form succeeds with defaults and blank optional values
 
-**File:** `e2e/large-form/submit-empty-form.spec.ts`
+**File:** `e2e/large-form/large-form.spec.ts`
 
 **Steps:**
   1. Navigate to /large_form without changing any field.
@@ -109,7 +109,7 @@ Playwright notes: labels 'Email', 'Password', 'Languages' and 'Favorite color' a
 
 #### 2.3. Password is masked with one asterisk per character and back link returns to form
 
-**File:** `e2e/large-form/password-masking-and-back-link.spec.ts`
+**File:** `e2e/large-form/large-form.spec.ts`
 
 **Steps:**
   1. Navigate to /large_form and fill `input[name="password"]` with 'abc' (3 characters).
@@ -122,7 +122,7 @@ Playwright notes: labels 'Email', 'Password', 'Languages' and 'Favorite color' a
 
 #### 2.4. Multiple languages and mutually exclusive contact radios serialize correctly
 
-**File:** `e2e/large-form/multi-select-and-radio-submit.spec.ts`
+**File:** `e2e/large-form/large-form.spec.ts`
 
 **Steps:**
   1. Navigate to /large_form.
@@ -143,7 +143,7 @@ Playwright notes: labels 'Email', 'Password', 'Languages' and 'Favorite color' a
 
 #### 3.1. Invalid email blocks submission until corrected
 
-**File:** `e2e/large-form/invalid-email-validation.spec.ts`
+**File:** `e2e/large-form/large-form.spec.ts`
 
 **Steps:**
   1. Navigate to /large_form and fill `input[name="email"]` with 'not-an-email'.
@@ -163,7 +163,7 @@ Playwright notes: labels 'Email', 'Password', 'Languages' and 'Favorite color' a
 
 #### 3.2. Age boundaries 0 and 120 are accepted
 
-**File:** `e2e/large-form/age-boundaries-valid.spec.ts`
+**File:** `e2e/large-form/large-form.spec.ts`
 
 **Steps:**
   1. Navigate to /large_form and fill `input[name="age"]` with '0'.
@@ -177,7 +177,7 @@ Playwright notes: labels 'Email', 'Password', 'Languages' and 'Favorite color' a
 
 #### 3.3. Out-of-range, decimal and non-numeric ages are rejected
 
-**File:** `e2e/large-form/age-invalid-values.spec.ts`
+**File:** `e2e/large-form/large-form.spec.ts`
 
 **Steps:**
   1. Navigate to /large_form and fill `input[name="age"]` with '121'.
@@ -202,7 +202,7 @@ Playwright notes: labels 'Email', 'Password', 'Languages' and 'Favorite color' a
 
 #### 4.1. Reset restores defaults and leaves the range preview stale until moved
 
-**File:** `e2e/large-form/reset-behavior.spec.ts`
+**File:** `e2e/large-form/large-form.spec.ts`
 
 **Steps:**
   1. Navigate to /large_form and modify fields: First name 'X', email 'x@y.com', password 'p', nickname 'nick', Birthday '2000-01-02', Age '30', Country 'de', Languages 'Hindi', About you 'hello', contact radio 'none', interest 'automation', experience '18', color '#123456', check `#terms`.

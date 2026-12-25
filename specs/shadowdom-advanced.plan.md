@@ -12,7 +12,7 @@ Test https://the-internet.herokuapp.com/shadowdom_advanced. The page title is 'T
 
 #### 1.1. Initial page structure and shadow host inventory
 
-**File:** `e2e/shadowdom-advanced/page-structure.spec.ts`
+**File:** `e2e/shadowdom-advanced/shadowdom-advanced.spec.ts`
 
 **Steps:**
   1. Navigate to /shadowdom_advanced.
@@ -33,7 +33,7 @@ Test https://the-internet.herokuapp.com/shadowdom_advanced. The page title is 'T
 
 #### 1.2. Clicking the nested inner shadow button updates the result
 
-**File:** `e2e/shadowdom-advanced/nested-shadow-button.spec.ts`
+**File:** `e2e/shadowdom-advanced/shadowdom-advanced.spec.ts`
 
 **Steps:**
   1. Navigate to /shadowdom_advanced and click the 'Click me' button in the inner shadow root.
@@ -51,7 +51,7 @@ Test https://the-internet.herokuapp.com/shadowdom_advanced. The page title is 'T
 
 #### 2.1. Closed shadow root is inaccessible
 
-**File:** `e2e/shadowdom-advanced/closed-shadow-root.spec.ts`
+**File:** `e2e/shadowdom-advanced/shadowdom-advanced.spec.ts`
 
 **Steps:**
   1. Navigate to /shadowdom_advanced and inspect closed-card#closed-card.
@@ -69,7 +69,7 @@ Test https://the-internet.herokuapp.com/shadowdom_advanced. The page title is 'T
 
 #### 3.1. Slots render light DOM content and fallback content
 
-**File:** `e2e/shadowdom-advanced/slot-content.spec.ts`
+**File:** `e2e/shadowdom-advanced/shadowdom-advanced.spec.ts`
 
 **Steps:**
   1. Navigate to /shadowdom_advanced and inspect the slot-card shadow root.
@@ -88,7 +88,7 @@ Test https://the-internet.herokuapp.com/shadowdom_advanced. The page title is 'T
 
 #### 4.1. Initial rating state and empty submit error
 
-**File:** `e2e/shadowdom-advanced/rating-initial-state.spec.ts`
+**File:** `e2e/shadowdom-advanced/shadowdom-advanced.spec.ts`
 
 **Steps:**
   1. Navigate to /shadowdom_advanced and inspect star-rating#rating.
@@ -104,7 +104,7 @@ Test https://the-internet.herokuapp.com/shadowdom_advanced. The page title is 'T
 
 #### 4.2. Selecting and changing a rating updates value, stars, and FormData
 
-**File:** `e2e/shadowdom-advanced/rating-selection.spec.ts`
+**File:** `e2e/shadowdom-advanced/shadowdom-advanced.spec.ts`
 
 **Steps:**
   1. Navigate to /shadowdom_advanced and click the '3 stars' button.
@@ -123,7 +123,7 @@ Test https://the-internet.herokuapp.com/shadowdom_advanced. The page title is 'T
 
 #### 4.3. Valid submit reports name and rating, including an empty name
 
-**File:** `e2e/shadowdom-advanced/rating-valid-submit.spec.ts`
+**File:** `e2e/shadowdom-advanced/shadowdom-advanced.spec.ts`
 
 **Steps:**
   1. Navigate to /shadowdom_advanced, type 'Ada' into the Name field, click '3 stars' and click Submit.
@@ -137,7 +137,7 @@ Test https://the-internet.herokuapp.com/shadowdom_advanced. The page title is 'T
 
 #### 4.4. Keyboard activation selects a rating
 
-**File:** `e2e/shadowdom-advanced/rating-keyboard.spec.ts`
+**File:** `e2e/shadowdom-advanced/shadowdom-advanced.spec.ts`
 
 **Steps:**
   1. Navigate to /shadowdom_advanced and focus the '4 stars' button with getByRole('button', { name: '4 stars' }).focus().
@@ -153,7 +153,7 @@ Test https://the-internet.herokuapp.com/shadowdom_advanced. The page title is 'T
 
 #### 4.5. Form reset clears rating and name
 
-**File:** `e2e/shadowdom-advanced/rating-reset.spec.ts`
+**File:** `e2e/shadowdom-advanced/shadowdom-advanced.spec.ts`
 
 **Steps:**
   1. Navigate to /shadowdom_advanced, type 'Ada', select '4 stars', click Submit and then call form.reset().
@@ -168,7 +168,7 @@ Test https://the-internet.herokuapp.com/shadowdom_advanced. The page title is 'T
 
 #### 4.6. Reload resets shadow DOM and form state
 
-**File:** `e2e/shadowdom-advanced/reload-reset.spec.ts`
+**File:** `e2e/shadowdom-advanced/shadowdom-advanced.spec.ts`
 
 **Steps:**
   1. Navigate to /shadowdom_advanced, click the inner shadow button, select '3 stars', type 'Ada' and submit.

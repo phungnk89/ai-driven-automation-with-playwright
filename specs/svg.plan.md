@@ -12,7 +12,7 @@ Test the SVG page at https://the-internet.herokuapp.com/svg. The document title 
 
 #### 1.1. Initial SVG structure, attributes, and accessibility
 
-**File:** `e2e/svg/svg-initial-structure.spec.ts`
+**File:** `e2e/svg/svg.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/svg.
@@ -41,7 +41,7 @@ Test the SVG page at https://the-internet.herokuapp.com/svg. The document title 
 
 #### 1.2. Selecting each bar updates result, highlight, and clears the previous selection
 
-**File:** `e2e/svg/svg-select-bars.spec.ts`
+**File:** `e2e/svg/svg.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/svg.
@@ -62,7 +62,7 @@ Test the SVG page at https://the-internet.herokuapp.com/svg. The document title 
 
 #### 1.3. Namespace-aware locators resolve SVG shapes and text
 
-**File:** `e2e/svg/svg-locator-strategies.spec.ts`
+**File:** `e2e/svg/svg.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/svg.
@@ -79,7 +79,7 @@ Test the SVG page at https://the-internet.herokuapp.com/svg. The document title 
 
 #### 1.4. Circle click toggles colour, label, and result message
 
-**File:** `e2e/svg/svg-toggle-circle.spec.ts`
+**File:** `e2e/svg/svg.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/svg.
@@ -97,7 +97,7 @@ Test the SVG page at https://the-internet.herokuapp.com/svg. The document title 
 
 #### 1.5. Bar and circle states are independent and result reflects the last action
 
-**File:** `e2e/svg/svg-bar-circle-independence.spec.ts`
+**File:** `e2e/svg/svg.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/svg and click `#bar-apples`.
@@ -113,7 +113,7 @@ Test the SVG page at https://the-internet.herokuapp.com/svg. The document title 
 
 #### 1.6. Clicking axis labels and blank SVG areas changes nothing
 
-**File:** `e2e/svg/svg-non-target-clicks.spec.ts`
+**File:** `e2e/svg/svg.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/svg and click `#bar-apples`.
@@ -127,7 +127,7 @@ Test the SVG page at https://the-internet.herokuapp.com/svg. The document title 
 
 #### 1.7. Clicking the circle label area toggles the circle due to pointer-events none
 
-**File:** `e2e/svg/svg-circle-label-click.spec.ts`
+**File:** `e2e/svg/svg.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/svg.
@@ -140,7 +140,7 @@ Test the SVG page at https://the-internet.herokuapp.com/svg. The document title 
 
 #### 1.8. Reload resets all SVG visual state and result text
 
-**File:** `e2e/svg/svg-reload-reset.spec.ts`
+**File:** `e2e/svg/svg.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/svg, click `#bar-cherries`, then click `#toggle-circle`.
@@ -154,7 +154,7 @@ Test the SVG page at https://the-internet.herokuapp.com/svg. The document title 
 
 #### 1.9. SVG shapes are not keyboard operable and have no button semantics
 
-**File:** `e2e/svg/svg-keyboard-accessibility.spec.ts`
+**File:** `e2e/svg/svg.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/svg.

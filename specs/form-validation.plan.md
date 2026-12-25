@@ -12,7 +12,7 @@ Test the Form Validation page at https://the-internet.herokuapp.com/form_validat
 
 #### 1.1. Initial form state and field attributes
 
-**File:** `e2e/form-validation/initial-state.spec.ts`
+**File:** `e2e/form-validation/form-validation.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/form_validation.
@@ -36,7 +36,7 @@ Test the Form Validation page at https://the-internet.herokuapp.com/form_validat
 
 #### 1.2. Empty submit is blocked by native validation at the first required field
 
-**File:** `e2e/form-validation/empty-submit.spec.ts`
+**File:** `e2e/form-validation/form-validation.spec.ts`
 
 **Steps:**
   1. Navigate to /form_validation and click 'Create account' with every field empty.
@@ -52,7 +52,7 @@ Test the Form Validation page at https://the-internet.herokuapp.com/form_validat
 
 #### 1.3. Username format rules and maximum length
 
-**File:** `e2e/form-validation/username-rules.spec.ts`
+**File:** `e2e/form-validation/form-validation.spec.ts`
 
 **Steps:**
   1. Navigate to /form_validation, fill all other fields with valid values (#email 'a@b.com', #password 'password1', check #terms), fill #username with 'AB' and click 'Create account'.
@@ -74,7 +74,7 @@ Test the Form Validation page at https://the-internet.herokuapp.com/form_validat
 
 #### 1.4. Email and optional website format validation
 
-**File:** `e2e/form-validation/email-website-format.spec.ts`
+**File:** `e2e/form-validation/form-validation.spec.ts`
 
 **Steps:**
   1. Navigate to /form_validation, fill #username 'abc', #email 'not-an-email', #password 'password1', check #terms and click 'Create account'.
@@ -92,7 +92,7 @@ Test the Form Validation page at https://the-internet.herokuapp.com/form_validat
 
 #### 1.5. Age range, boundary values and step validation
 
-**File:** `e2e/form-validation/age-boundaries.spec.ts`
+**File:** `e2e/form-validation/form-validation.spec.ts`
 
 **Steps:**
   1. Navigate to /form_validation, fill valid username 'abc', email 'a@b.com', password 'password1', check #terms, fill #age with '17' and click 'Create account'.
@@ -117,7 +117,7 @@ Test the Form Validation page at https://the-internet.herokuapp.com/form_validat
 
 #### 1.6. Password, terms and required-field combinations
 
-**File:** `e2e/form-validation/required-combinations.spec.ts`
+**File:** `e2e/form-validation/form-validation.spec.ts`
 
 **Steps:**
   1. Navigate to /form_validation, fill valid username 'abc', email 'a@b.com', age '30', website 'https://example.com', fill #password with '1234567', check #terms and click 'Create account'.
@@ -147,7 +147,7 @@ Test the Form Validation page at https://the-internet.herokuapp.com/form_validat
 
 #### 2.1. Taken usernames are rejected by the server and fixing the username succeeds
 
-**File:** `e2e/form-validation/taken-username.spec.ts`
+**File:** `e2e/form-validation/form-validation.spec.ts`
 
 **Steps:**
   1. Navigate to /form_validation, fill valid values with #username 'tomsmith' (email 'a@b.com', age '30', website 'https://example.com', password 'password1'), check #terms and click 'Create account'.
@@ -166,7 +166,7 @@ Test the Form Validation page at https://the-internet.herokuapp.com/form_validat
 
 #### 2.2. Successful submission, repeated submission and reload reset
 
-**File:** `e2e/form-validation/success-and-reload.spec.ts`
+**File:** `e2e/form-validation/form-validation.spec.ts`
 
 **Steps:**
   1. Navigate to /form_validation, fill #username 'alice123', #email 'alice@example.com', #age '30', #website 'https://example.com', #password 'password1' and check #terms.
@@ -186,7 +186,7 @@ Test the Form Validation page at https://the-internet.herokuapp.com/form_validat
 
 #### 2.3. In-flight request state and Enter-key submission
 
-**File:** `e2e/form-validation/in-flight-and-enter.spec.ts`
+**File:** `e2e/form-validation/form-validation.spec.ts`
 
 **Steps:**
   1. Navigate to /form_validation, fill valid values (#username 'abc', #email 'a@b.com', #password 'password1', check #terms) and delay POST /form_validation (e.g. page.route with a short hold).
@@ -204,7 +204,7 @@ Test the Form Validation page at https://the-internet.herokuapp.com/form_validat
 
 #### 2.4. Server-side API rules when browser validation is bypassed
 
-**File:** `e2e/form-validation/server-api-rules.spec.ts`
+**File:** `e2e/form-validation/form-validation.spec.ts`
 
 **Steps:**
   1. Send a direct URL-encoded POST to /form_validation with valid fields (username 'alice123', email 'alice@example.com', age '30', website 'https://example.com', password 'password1', terms 'on').

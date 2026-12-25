@@ -12,7 +12,7 @@ Test the Hovers page at https://the-internet.herokuapp.com/hovers. Page title is
 
 #### 1.1. Initial page state and figure structure
 
-**File:** `e2e/hovers/initial-state.spec.ts`
+**File:** `e2e/hovers/hovers.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/hovers (baseURL + /hovers).
@@ -32,7 +32,7 @@ Test the Hovers page at https://the-internet.herokuapp.com/hovers. Page title is
 
 #### 1.2. Hovering a figure reveals its caption and profile link
 
-**File:** `e2e/hovers/hover-reveals-caption.spec.ts`
+**File:** `e2e/hovers/hovers.spec.ts`
 
 **Steps:**
   1. Navigate to /hovers.
@@ -46,7 +46,7 @@ Test the Hovers page at https://the-internet.herokuapp.com/hovers. Page title is
 
 #### 1.3. Hovering each figure reveals only the matching caption
 
-**File:** `e2e/hovers/hover-each-figure.spec.ts`
+**File:** `e2e/hovers/hovers.spec.ts`
 
 **Steps:**
   1. Navigate to /hovers and hover `.figure` nth 0.
@@ -62,7 +62,7 @@ Test the Hovers page at https://the-internet.herokuapp.com/hovers. Page title is
 
 #### 1.4. Pointer inside the figure keeps the caption open and leaving hides it
 
-**File:** `e2e/hovers/hover-boundary-leave.spec.ts`
+**File:** `e2e/hovers/hovers.spec.ts`
 
 **Steps:**
   1. Navigate to /hovers and hover the first figure.
@@ -78,7 +78,7 @@ Test the Hovers page at https://the-internet.herokuapp.com/hovers. Page title is
 
 #### 1.5. Captions are not revealed by keyboard focus and hidden links are not in the accessibility tree
 
-**File:** `e2e/hovers/hover-keyboard-not-revealed.spec.ts`
+**File:** `e2e/hovers/hovers.spec.ts`
 
 **Steps:**
   1. Navigate to /hovers.
@@ -98,7 +98,7 @@ Test the Hovers page at https://the-internet.herokuapp.com/hovers. Page title is
 
 #### 2.1. Clicking View profile navigates to the 404 Not Found page
 
-**File:** `e2e/hovers/view-profile-navigates-404.spec.ts`
+**File:** `e2e/hovers/hovers.spec.ts`
 
 **Steps:**
   1. Navigate to /hovers.
@@ -113,7 +113,7 @@ Test the Hovers page at https://the-internet.herokuapp.com/hovers. Page title is
 
 #### 2.2. Direct navigation to profile URLs returns 404
 
-**File:** `e2e/hovers/profile-urls-404.spec.ts`
+**File:** `e2e/hovers/hovers.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/users/1.
@@ -127,7 +127,7 @@ Test the Hovers page at https://the-internet.herokuapp.com/hovers. Page title is
 
 #### 2.3. Reload clears hover state
 
-**File:** `e2e/hovers/reload-resets-hover.spec.ts`
+**File:** `e2e/hovers/hovers.spec.ts`
 
 **Steps:**
   1. Navigate to /hovers and hover the second figure.

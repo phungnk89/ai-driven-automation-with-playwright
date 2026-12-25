@@ -41,7 +41,7 @@ Playwright notes (API-only guidance, not product behavior):
 
 #### 1.1. Initial page state is disconnected
 
-**File:** `e2e/websocket/initial-state.spec.ts`
+**File:** `e2e/websocket/websocket.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/websocket (baseURL + /websocket).
@@ -62,7 +62,7 @@ Playwright notes (API-only guidance, not product behavior):
 
 #### 1.2. Connect establishes the WebSocket connection
 
-**File:** `e2e/websocket/connect.spec.ts`
+**File:** `e2e/websocket/websocket.spec.ts`
 
 **Steps:**
   1. Navigate to /websocket and register a `page.on('websocket')` listener that collects the URL, framesent payloads and framereceived payloads.
@@ -84,7 +84,7 @@ Playwright notes (API-only guidance, not product behavior):
 
 #### 1.3. Disconnect, reconnect, and reload lifecycle
 
-**File:** `e2e/websocket/disconnect-reconnect-reload.spec.ts`
+**File:** `e2e/websocket/websocket.spec.ts`
 
 **Steps:**
   1. Navigate to /websocket, click 'Connect' and wait for #connection text 'Connected'.
@@ -113,7 +113,7 @@ Playwright notes (API-only guidance, not product behavior):
 
 #### 2.1. Send a message with the Send button and receive its echo
 
-**File:** `e2e/websocket/send-echo.spec.ts`
+**File:** `e2e/websocket/websocket.spec.ts`
 
 **Steps:**
   1. Navigate to /websocket, click 'Connect' and wait for #connection text 'Connected'.
@@ -129,7 +129,7 @@ Playwright notes (API-only guidance, not product behavior):
 
 #### 2.2. Submit with Enter and send multiple messages in order
 
-**File:** `e2e/websocket/multiple-messages.spec.ts`
+**File:** `e2e/websocket/websocket.spec.ts`
 
 **Steps:**
   1. Navigate to /websocket, click 'Connect' and wait for #connection text 'Connected'.
@@ -150,7 +150,7 @@ Playwright notes (API-only guidance, not product behavior):
 
 #### 2.3. Special characters, HTML-like content, empty, and whitespace messages
 
-**File:** `e2e/websocket/special-characters.spec.ts`
+**File:** `e2e/websocket/websocket.spec.ts`
 
 **Steps:**
   1. Navigate to /websocket, click 'Connect' and wait for #connection text 'Connected'.
@@ -175,7 +175,7 @@ Playwright notes (API-only guidance, not product behavior):
 
 #### 3.1. Message at the maximum accepted size (992 bytes) is echoed
 
-**File:** `e2e/websocket/max-size-accepted.spec.ts`
+**File:** `e2e/websocket/websocket.spec.ts`
 
 **Steps:**
   1. Navigate to /websocket, click 'Connect' and wait for #connection text 'Connected'.
@@ -195,7 +195,7 @@ Playwright notes (API-only guidance, not product behavior):
 
 #### 3.2. Message over the size limit closes the connection with code 1009
 
-**File:** `e2e/websocket/message-too-long.spec.ts`
+**File:** `e2e/websocket/websocket.spec.ts`
 
 **Steps:**
   1. Navigate to /websocket, click 'Connect' and wait for #connection text 'Connected'.
@@ -218,7 +218,7 @@ Playwright notes (API-only guidance, not product behavior):
 
 #### 3.3. Server closes the connection after 100 messages
 
-**File:** `e2e/websocket/message-limit.spec.ts`
+**File:** `e2e/websocket/websocket.spec.ts`
 
 **Steps:**
   1. Navigate to /websocket, click 'Connect' and wait for #connection text 'Connected'.
@@ -237,7 +237,7 @@ Playwright notes (API-only guidance, not product behavior):
 
 #### 3.4. Server closes the connection after 30 seconds without messages
 
-**File:** `e2e/websocket/idle-timeout.spec.ts`
+**File:** `e2e/websocket/websocket.spec.ts`
 
 **Steps:**
   1. Navigate to /websocket, click 'Connect' and wait for #connection text 'Connected'.

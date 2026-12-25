@@ -21,7 +21,7 @@ Playwright notes (live-verified unless marked API guidance): use `locator.check(
 
 #### 1.1. Initial state, groups, labels and disabled option
 
-**File:** `e2e/radio-buttons/initial-state.spec.ts`
+**File:** `e2e/radio-buttons/radio-buttons.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/radio_buttons.
@@ -46,7 +46,7 @@ Playwright notes (live-verified unless marked API guidance): use `locator.check(
 
 #### 1.2. Selecting a color by clicking its input updates the result and exclusivity
 
-**File:** `e2e/radio-buttons/select-color-input.spec.ts`
+**File:** `e2e/radio-buttons/radio-buttons.spec.ts`
 
 **Steps:**
   1. Navigate to /radio_buttons.
@@ -63,7 +63,7 @@ Playwright notes (live-verified unless marked API guidance): use `locator.check(
 
 #### 1.3. Selecting a color through its associated label
 
-**File:** `e2e/radio-buttons/select-color-label.spec.ts`
+**File:** `e2e/radio-buttons/radio-buttons.spec.ts`
 
 **Steps:**
   1. Navigate to /radio_buttons.
@@ -77,7 +77,7 @@ Playwright notes (live-verified unless marked API guidance): use `locator.check(
 
 #### 1.4. Clicking an already-selected color leaves it selected
 
-**File:** `e2e/radio-buttons/click-already-selected-color.spec.ts`
+**File:** `e2e/radio-buttons/radio-buttons.spec.ts`
 
 **Steps:**
   1. Navigate to /radio_buttons.
@@ -92,7 +92,7 @@ Playwright notes (live-verified unless marked API guidance): use `locator.check(
 
 #### 1.5. Sport selection requires the radio input; adjacent text is not a label
 
-**File:** `e2e/radio-buttons/select-sport-input-vs-text.spec.ts`
+**File:** `e2e/radio-buttons/radio-buttons.spec.ts`
 
 **Steps:**
   1. Navigate to /radio_buttons.
@@ -111,7 +111,7 @@ Playwright notes (live-verified unless marked API guidance): use `locator.check(
 
 #### 1.6. Disabled Hockey cannot be selected and clicking its text does nothing
 
-**File:** `e2e/radio-buttons/disabled-hockey.spec.ts`
+**File:** `e2e/radio-buttons/radio-buttons.spec.ts`
 
 **Steps:**
   1. Navigate to /radio_buttons.
@@ -130,7 +130,7 @@ Playwright notes (live-verified unless marked API guidance): use `locator.check(
 
 #### 2.1. Selections in both groups combine and reload restores defaults
 
-**File:** `e2e/radio-buttons/combined-selection-and-reload.spec.ts`
+**File:** `e2e/radio-buttons/radio-buttons.spec.ts`
 
 **Steps:**
   1. Navigate to /radio_buttons.
@@ -148,7 +148,7 @@ Playwright notes (live-verified unless marked API guidance): use `locator.check(
 
 #### 2.2. Arrow keys cycle and wrap within the color group while updating the result
 
-**File:** `e2e/radio-buttons/keyboard-color-arrows.spec.ts`
+**File:** `e2e/radio-buttons/radio-buttons.spec.ts`
 
 **Steps:**
   1. Navigate to /radio_buttons and focus the checked `#blue` radio.
@@ -167,7 +167,7 @@ Playwright notes (live-verified unless marked API guidance): use `locator.check(
 
 #### 2.3. Space selects a focused unchecked radio; Enter does not submit
 
-**File:** `e2e/radio-buttons/keyboard-space-and-enter.spec.ts`
+**File:** `e2e/radio-buttons/radio-buttons.spec.ts`
 
 **Steps:**
   1. Navigate to /radio_buttons and programmatically focus the unchecked `#red` radio.
@@ -184,7 +184,7 @@ Playwright notes (live-verified unless marked API guidance): use `locator.check(
 
 #### 2.4. Keyboard sport navigation skips disabled Hockey; Tab moves between groups at the checked color
 
-**File:** `e2e/radio-buttons/keyboard-sport-and-tab-order.spec.ts`
+**File:** `e2e/radio-buttons/radio-buttons.spec.ts`
 
 **Steps:**
   1. Navigate to /radio_buttons.

@@ -12,7 +12,7 @@ Test the Virtualized List page at https://the-internet.herokuapp.com/virtual_lis
 
 #### 1.1. Initial page state and first rendered window
 
-**File:** `e2e/virtual-list/initial-state.spec.ts`
+**File:** `e2e/virtual-list/virtual-list.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/virtual_list.
@@ -31,7 +31,7 @@ Test the Virtualized List page at https://the-internet.herokuapp.com/virtual_lis
 
 #### 1.2. Scrolling to the middle renders the matching window
 
-**File:** `e2e/virtual-list/middle-window.spec.ts`
+**File:** `e2e/virtual-list/virtual-list.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/virtual_list.
@@ -45,7 +45,7 @@ Test the Virtualized List page at https://the-internet.herokuapp.com/virtual_lis
 
 #### 1.3. Small scroll offsets keep the buffer window anchored at item 1
 
-**File:** `e2e/virtual-list/top-buffer-windows.spec.ts`
+**File:** `e2e/virtual-list/virtual-list.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/virtual_list.
@@ -63,7 +63,7 @@ Test the Virtualized List page at https://the-internet.herokuapp.com/virtual_lis
 
 #### 1.4. Window boundaries at arbitrary scroll offsets follow the 30px row math
 
-**File:** `e2e/virtual-list/window-boundary-math.spec.ts`
+**File:** `e2e/virtual-list/virtual-list.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/virtual_list.
@@ -81,7 +81,7 @@ Test the Virtualized List page at https://the-internet.herokuapp.com/virtual_lis
 
 #### 2.1. Scrolling to the bottom renders and clamps the final window
 
-**File:** `e2e/virtual-list/bottom-window-clamp.spec.ts`
+**File:** `e2e/virtual-list/virtual-list.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/virtual_list.
@@ -98,7 +98,7 @@ Test the Virtualized List page at https://the-internet.herokuapp.com/virtual_lis
 
 #### 2.2. Far-away rows are created on demand and removed when scrolled away
 
-**File:** `e2e/virtual-list/rows-created-on-demand.spec.ts`
+**File:** `e2e/virtual-list/virtual-list.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/virtual_list.
@@ -117,7 +117,7 @@ Test the Virtualized List page at https://the-internet.herokuapp.com/virtual_lis
 
 #### 2.3. Mouse wheel scrolling over the viewport updates the window
 
-**File:** `e2e/virtual-list/mouse-wheel-scroll.spec.ts`
+**File:** `e2e/virtual-list/virtual-list.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/virtual_list.
@@ -130,7 +130,7 @@ Test the Virtualized List page at https://the-internet.herokuapp.com/virtual_lis
 
 #### 2.4. Keyboard scrolling with PageDown and End
 
-**File:** `e2e/virtual-list/keyboard-scroll.spec.ts`
+**File:** `e2e/virtual-list/virtual-list.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/virtual_list and focus `#viewport`.
@@ -150,7 +150,7 @@ Test the Virtualized List page at https://the-internet.herokuapp.com/virtual_lis
 
 #### 3.1. Reload resets scroll position and rendered window
 
-**File:** `e2e/virtual-list/reload-reset.spec.ts`
+**File:** `e2e/virtual-list/virtual-list.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/virtual_list.
@@ -165,7 +165,7 @@ Test the Virtualized List page at https://the-internet.herokuapp.com/virtual_lis
 
 #### 3.2. Row accessibility attributes and geometry stay consistent in a middle window
 
-**File:** `e2e/virtual-list/row-consistency.spec.ts`
+**File:** `e2e/virtual-list/virtual-list.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/virtual_list.

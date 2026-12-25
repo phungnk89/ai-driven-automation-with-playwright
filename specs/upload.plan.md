@@ -12,7 +12,7 @@ Test the File Upload page at https://the-internet.herokuapp.com/upload. Page tit
 
 #### 1.1. Initial page layout, form and dropzone
 
-**File:** `e2e/upload/initial-state.spec.ts`
+**File:** `e2e/upload/upload.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/upload.
@@ -30,7 +30,7 @@ Test the File Upload page at https://the-internet.herokuapp.com/upload. Page tit
 
 #### 1.2. Upload a valid text file through the form
 
-**File:** `e2e/upload/upload-valid-file.spec.ts`
+**File:** `e2e/upload/upload.spec.ts`
 
 **Steps:**
   1. Prepare a temp file 'upload-test.txt' containing 'Hello from Playwright upload test' (or use a buffer with that name/mimeType text/plain). Navigate to /upload and set it on #file-upload.
@@ -43,7 +43,7 @@ Test the File Upload page at https://the-internet.herokuapp.com/upload. Page tit
 
 #### 1.3. Original filenames with spaces and HTML characters are displayed safely
 
-**File:** `e2e/upload/filename-display.spec.ts`
+**File:** `e2e/upload/upload.spec.ts`
 
 **Steps:**
   1. Navigate to /upload and upload a file named 'space name (1).txt' via #file-upload and #file-submit.
@@ -56,7 +56,7 @@ Test the File Upload page at https://the-internet.herokuapp.com/upload. Page tit
 
 #### 1.4. Boundary sizes: empty file and exactly 2 MB are accepted
 
-**File:** `e2e/upload/size-boundaries-accepted.spec.ts`
+**File:** `e2e/upload/upload.spec.ts`
 
 **Steps:**
   1. Navigate to /upload and upload a 0-byte file named 'empty-file.txt'.
@@ -68,7 +68,7 @@ Test the File Upload page at https://the-internet.herokuapp.com/upload. Page tit
 
 #### 1.5. File larger than 2 MB is rejected with 413
 
-**File:** `e2e/upload/size-limit-exceeded.spec.ts`
+**File:** `e2e/upload/upload.spec.ts`
 
 **Steps:**
   1. Navigate to /upload and submit a file named 'too-big.bin' with buffer size 2*1024*1024 + 1 bytes.
@@ -79,7 +79,7 @@ Test the File Upload page at https://the-internet.herokuapp.com/upload. Page tit
 
 #### 1.6. Blocked extensions are rejected case-insensitively
 
-**File:** `e2e/upload/blocked-extensions.spec.ts`
+**File:** `e2e/upload/upload.spec.ts`
 
 **Steps:**
   1. Navigate to /upload and submit a file named 'malware.EXE'.
@@ -93,7 +93,7 @@ Test the File Upload page at https://the-internet.herokuapp.com/upload. Page tit
 
 #### 1.7. Submitting with no file returns a 500 error page and recovery link
 
-**File:** `e2e/upload/no-file-selected.spec.ts`
+**File:** `e2e/upload/upload.spec.ts`
 
 **Steps:**
   1. Navigate to /upload, leave #file-upload empty, and click #file-submit while capturing the POST response.
@@ -106,7 +106,7 @@ Test the File Upload page at https://the-internet.herokuapp.com/upload. Page tit
 
 #### 1.8. Filename without any letter or digit is rejected
 
-**File:** `e2e/upload/invalid-filename.spec.ts`
+**File:** `e2e/upload/upload.spec.ts`
 
 **Steps:**
   1. Navigate to /upload and submit a file named '-._-' (only dots, dashes and underscores).
@@ -120,7 +120,7 @@ Test the File Upload page at https://the-internet.herokuapp.com/upload. Page tit
 
 #### 1.9. Drag-and-drop area uploads via Dropzone without navigating
 
-**File:** `e2e/upload/drag-drop-upload.spec.ts`
+**File:** `e2e/upload/upload.spec.ts`
 
 **Steps:**
   1. Navigate to /upload and trigger a drop on #drag-drop-upload by dispatching dragover and drop DragEvents with a DataTransfer containing new File(['dropped content'], 'dropped-file.txt', { type: 'text/plain' }) (or set the file on .dz-hidden-input) while listening for POST /upload.

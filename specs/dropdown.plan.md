@@ -12,7 +12,7 @@ Test the Dropdown List page at https://the-internet.herokuapp.com/dropdown. The 
 
 #### 1.1. Initial page state
 
-**File:** `e2e/dropdown/initial-state.spec.ts`
+**File:** `e2e/dropdown/dropdown.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/dropdown (baseURL + /dropdown).
@@ -29,7 +29,7 @@ Test the Dropdown List page at https://the-internet.herokuapp.com/dropdown. The 
 
 #### 1.2. Select Option 1 by value
 
-**File:** `e2e/dropdown/select-option-1.spec.ts`
+**File:** `e2e/dropdown/dropdown.spec.ts`
 
 **Steps:**
   1. Navigate to /dropdown and select the value '1' with page.selectOption('#dropdown', '1').
@@ -43,7 +43,7 @@ Test the Dropdown List page at https://the-internet.herokuapp.com/dropdown. The 
 
 #### 1.3. Changing selection moves the selected attribute between options
 
-**File:** `e2e/dropdown/switch-options-selected-attribute.spec.ts`
+**File:** `e2e/dropdown/dropdown.spec.ts`
 
 **Steps:**
   1. Navigate to /dropdown and select Option 1 (selectOption('#dropdown', '1')).
@@ -58,7 +58,7 @@ Test the Dropdown List page at https://the-internet.herokuapp.com/dropdown. The 
 
 #### 1.4. Reload resets the selection to the placeholder
 
-**File:** `e2e/dropdown/reload-resets-selection.spec.ts`
+**File:** `e2e/dropdown/dropdown.spec.ts`
 
 **Steps:**
   1. Navigate to /dropdown, select Option 2, and verify #dropdown value is '2'.
@@ -76,7 +76,7 @@ Test the Dropdown List page at https://the-internet.herokuapp.com/dropdown. The 
 
 #### 2.1. Dropdown is keyboard focusable and type-ahead selects an option
 
-**File:** `e2e/dropdown/keyboard-focus-typeahead.spec.ts`
+**File:** `e2e/dropdown/dropdown.spec.ts`
 
 **Steps:**
   1. Navigate to /dropdown and press Tab repeatedly, checking document.activeElement after each press.
@@ -92,7 +92,7 @@ Test the Dropdown List page at https://the-internet.herokuapp.com/dropdown. The 
 
 #### 2.2. Disabled placeholder cannot be re-selected (negative)
 
-**File:** `e2e/dropdown/cannot-select-placeholder.spec.ts`
+**File:** `e2e/dropdown/dropdown.spec.ts`
 
 **Steps:**
   1. Navigate to /dropdown and select Option 1 so the current value is '1'.
@@ -106,7 +106,7 @@ Test the Dropdown List page at https://the-internet.herokuapp.com/dropdown. The 
 
 #### 2.3. Nonexistent option value or label is rejected (negative)
 
-**File:** `e2e/dropdown/nonexistent-option.spec.ts`
+**File:** `e2e/dropdown/dropdown.spec.ts`
 
 **Steps:**
   1. Navigate to /dropdown and select Option 2 (value '2').
@@ -117,7 +117,7 @@ Test the Dropdown List page at https://the-internet.herokuapp.com/dropdown. The 
 
 #### 2.4. Programmatic value change with a change event updates the selected attribute
 
-**File:** `e2e/dropdown/programmatic-change.spec.ts`
+**File:** `e2e/dropdown/dropdown.spec.ts`
 
 **Steps:**
   1. Navigate to /dropdown and, in page.evaluate, set dropdown.value = '2' and dispatch new Event('change', { bubbles: true }) on #dropdown.
@@ -131,7 +131,7 @@ Test the Dropdown List page at https://the-internet.herokuapp.com/dropdown. The 
 
 #### 3.1. Option list stays static and unchanged by selection
 
-**File:** `e2e/dropdown/options-list-static.spec.ts`
+**File:** `e2e/dropdown/dropdown.spec.ts`
 
 **Steps:**
   1. Navigate to /dropdown and record all option values, texts and disabled flags.
@@ -142,7 +142,7 @@ Test the Dropdown List page at https://the-internet.herokuapp.com/dropdown. The 
 
 #### 3.2. Selecting an option does not submit or navigate
 
-**File:** `e2e/dropdown/selection-side-effects-free.spec.ts`
+**File:** `e2e/dropdown/dropdown.spec.ts`
 
 **Steps:**
   1. Navigate to /dropdown, start recording document requests (page.on('request')) after load, then select Option 2.

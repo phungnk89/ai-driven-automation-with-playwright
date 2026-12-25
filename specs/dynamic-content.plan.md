@@ -12,7 +12,7 @@ Test the Dynamic Content page at https://the-internet.herokuapp.com/dynamic_cont
 
 #### 1.1. Initial page structure and three content rows
 
-**File:** `e2e/dynamic-content/initial-state.spec.ts`
+**File:** `e2e/dynamic-content/dynamic-content.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/dynamic_content.
@@ -29,7 +29,7 @@ Test the Dynamic Content page at https://the-internet.herokuapp.com/dynamic_cont
 
 #### 1.2. Plain reload refreshes images and text
 
-**File:** `e2e/dynamic-content/reload-refreshes.spec.ts`
+**File:** `e2e/dynamic-content/dynamic-content.spec.ts`
 
 **Steps:**
   1. Navigate to /dynamic_content and record the 3 rows' image src and text.
@@ -43,7 +43,7 @@ Test the Dynamic Content page at https://the-internet.herokuapp.com/dynamic_cont
 
 #### 1.3. Static mode freezes rows 1 and 2 while row 3 remains dynamic
 
-**File:** `e2e/dynamic-content/static-mode-rows.spec.ts`
+**File:** `e2e/dynamic-content/dynamic-content.spec.ts`
 
 **Steps:**
   1. Navigate to /dynamic_content?with_content=static.
@@ -58,7 +58,7 @@ Test the Dynamic Content page at https://the-internet.herokuapp.com/dynamic_cont
 
 #### 1.4. 'click here' link opens static mode
 
-**File:** `e2e/dynamic-content/static-link-navigation.spec.ts`
+**File:** `e2e/dynamic-content/dynamic-content.spec.ts`
 
 **Steps:**
   1. Navigate to /dynamic_content and click the 'click here' link.
@@ -72,7 +72,7 @@ Test the Dynamic Content page at https://the-internet.herokuapp.com/dynamic_cont
 
 #### 1.5. Extra query parameters are tolerated in static mode
 
-**File:** `e2e/dynamic-content/static-extra-params.spec.ts`
+**File:** `e2e/dynamic-content/dynamic-content.spec.ts`
 
 **Steps:**
   1. Navigate to /dynamic_content?with_content=static&foo=bar.
@@ -85,7 +85,7 @@ Test the Dynamic Content page at https://the-internet.herokuapp.com/dynamic_cont
 
 #### 1.6. Case-sensitive, empty and repeated parameters fall back to dynamic mode
 
-**File:** `e2e/dynamic-content/static-param-edge-cases.spec.ts`
+**File:** `e2e/dynamic-content/dynamic-content.spec.ts`
 
 **Steps:**
   1. Navigate to /dynamic_content?with_content=STATIC and reload once, recording row 1 text and image.
@@ -98,7 +98,7 @@ Test the Dynamic Content page at https://the-internet.herokuapp.com/dynamic_cont
 
 #### 1.7. Repeated reloads keep structure and images stable
 
-**File:** `e2e/dynamic-content/repeated-reloads.spec.ts`
+**File:** `e2e/dynamic-content/dynamic-content.spec.ts`
 
 **Steps:**
   1. Navigate to /dynamic_content and reload the page 5 times.
@@ -108,7 +108,7 @@ Test the Dynamic Content page at https://the-internet.herokuapp.com/dynamic_cont
 
 #### 1.8. Header, skip link and footer navigation
 
-**File:** `e2e/dynamic-content/page-links.spec.ts`
+**File:** `e2e/dynamic-content/dynamic-content.spec.ts`
 
 **Steps:**
   1. Navigate to /dynamic_content and inspect page links.

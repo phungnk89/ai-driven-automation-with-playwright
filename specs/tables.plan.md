@@ -43,7 +43,7 @@ Playwright notes: scope all locators to `#table1` or `#table2` (e.g. `page.locat
 
 #### 1.1. Initial page structure and table headers
 
-**File:** `e2e/tables/initial-state.spec.ts`
+**File:** `e2e/tables/tables.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/tables (baseURL + /tables).
@@ -63,7 +63,7 @@ Playwright notes: scope all locators to `#table1` or `#table2` (e.g. `page.locat
 
 #### 1.2. Data rows, markup and action links in both examples
 
-**File:** `e2e/tables/initial-rows-and-markup.spec.ts`
+**File:** `e2e/tables/tables.spec.ts`
 
 **Steps:**
   1. Navigate to /tables.
@@ -85,7 +85,7 @@ Playwright notes: scope all locators to `#table1` or `#table2` (e.g. `page.locat
 
 #### 2.1. Last Name sorts ascending, descending and toggles on repeated clicks
 
-**File:** `e2e/tables/sort-last-name.spec.ts`
+**File:** `e2e/tables/tables.spec.ts`
 
 **Steps:**
   1. Navigate to /tables and read the initial Last Name column of `#table1`.
@@ -105,7 +105,7 @@ Playwright notes: scope all locators to `#table1` or `#table2` (e.g. `page.locat
 
 #### 2.2. First Name and Email sort alphabetically
 
-**File:** `e2e/tables/sort-first-name-and-email.spec.ts`
+**File:** `e2e/tables/tables.spec.ts`
 
 **Steps:**
   1. Navigate to /tables and click the `#table1` "First Name" header.
@@ -125,7 +125,7 @@ Playwright notes: scope all locators to `#table1` or `#table2` (e.g. `page.locat
 
 #### 2.3. Due sorts numerically with equal values kept in original order
 
-**File:** `e2e/tables/sort-due-numeric.spec.ts`
+**File:** `e2e/tables/tables.spec.ts`
 
 **Steps:**
   1. Navigate to /tables and click the `#table1` "Due" header.
@@ -139,7 +139,7 @@ Playwright notes: scope all locators to `#table1` or `#table2` (e.g. `page.locat
 
 #### 2.4. Web Site sorts alphabetically; Action column does not reorder rows
 
-**File:** `e2e/tables/sort-website-and-action.spec.ts`
+**File:** `e2e/tables/tables.spec.ts`
 
 **Steps:**
   1. Navigate to /tables and click the `#table1` "Web Site" header.
@@ -161,7 +161,7 @@ Playwright notes: scope all locators to `#table1` or `#table2` (e.g. `page.locat
 
 #### 2.5. Only one column per table is sorted and both tables sort independently
 
-**File:** `e2e/tables/single-column-and-independent-tables.spec.ts`
+**File:** `e2e/tables/tables.spec.ts`
 
 **Steps:**
   1. Navigate to /tables and click the `#table1` "Last Name" header.
@@ -178,7 +178,7 @@ Playwright notes: scope all locators to `#table1` or `#table2` (e.g. `page.locat
 
 #### 2.6. Reloading restores the initial order and header classes
 
-**File:** `e2e/tables/reload-resets-sort.spec.ts`
+**File:** `e2e/tables/tables.spec.ts`
 
 **Steps:**
   1. Navigate to /tables, click the `#table1` "Last Name" header, and click the `#table2` "First Name" header.
@@ -196,7 +196,7 @@ Playwright notes: scope all locators to `#table1` or `#table2` (e.g. `page.locat
 
 #### 3.1. Edit and delete links only change the URL hash and keep all rows
 
-**File:** `e2e/tables/action-links-change-hash.spec.ts`
+**File:** `e2e/tables/tables.spec.ts`
 
 **Steps:**
   1. Navigate to /tables and click the "edit" link in the first row (Smith) of `#table1` (`#table1 tbody tr` first row `a[href="#edit"]`).
@@ -216,7 +216,7 @@ Playwright notes: scope all locators to `#table1` or `#table2` (e.g. `page.locat
 
 #### 3.2. Clicking table cells or example headings does not sort
 
-**File:** `e2e/tables/non-header-clicks-do-not-sort.spec.ts`
+**File:** `e2e/tables/tables.spec.ts`
 
 **Steps:**
   1. Navigate to /tables.

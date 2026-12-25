@@ -12,7 +12,7 @@ Test the Dynamic Controls page at https://the-internet.herokuapp.com/dynamic_con
 
 #### 1.1. Initial state of both asynchronous forms
 
-**File:** `e2e/dynamic-controls/initial-state.spec.ts`
+**File:** `e2e/dynamic-controls/dynamic-controls.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/dynamic_controls.
@@ -32,7 +32,7 @@ Test the Dynamic Controls page at https://the-internet.herokuapp.com/dynamic_con
 
 #### 1.2. Remove checkbox shows loading then removes it
 
-**File:** `e2e/dynamic-controls/remove-checkbox.spec.ts`
+**File:** `e2e/dynamic-controls/dynamic-controls.spec.ts`
 
 **Steps:**
   1. Navigate to /dynamic_controls and click the 'Remove' button in #checkbox-example.
@@ -48,7 +48,7 @@ Test the Dynamic Controls page at https://the-internet.herokuapp.com/dynamic_con
 
 #### 1.3. Add checkbox when removed shows loading then restores it unchecked
 
-**File:** `e2e/dynamic-controls/add-checkbox.spec.ts`
+**File:** `e2e/dynamic-controls/dynamic-controls.spec.ts`
 
 **Steps:**
   1. Navigate to /dynamic_controls and click 'Remove' in #checkbox-example.
@@ -65,7 +65,7 @@ Test the Dynamic Controls page at https://the-internet.herokuapp.com/dynamic_con
 
 #### 1.4. Checkbox state is not preserved and repeated cycles keep working
 
-**File:** `e2e/dynamic-controls/checkbox-repeated-cycles.spec.ts`
+**File:** `e2e/dynamic-controls/dynamic-controls.spec.ts`
 
 **Steps:**
   1. Navigate to /dynamic_controls, check the checkbox, then click 'Remove' and wait for completion.
@@ -79,7 +79,7 @@ Test the Dynamic Controls page at https://the-internet.herokuapp.com/dynamic_con
 
 #### 1.5. Enable input shows loading then enables the text field
 
-**File:** `e2e/dynamic-controls/enable-input.spec.ts`
+**File:** `e2e/dynamic-controls/dynamic-controls.spec.ts`
 
 **Steps:**
   1. Navigate to /dynamic_controls and click 'Enable' in #input-example.
@@ -96,7 +96,7 @@ Test the Dynamic Controls page at https://the-internet.herokuapp.com/dynamic_con
 
 #### 1.6. Disable input shows loading then disables it while preserving its value
 
-**File:** `e2e/dynamic-controls/disable-input.spec.ts`
+**File:** `e2e/dynamic-controls/dynamic-controls.spec.ts`
 
 **Steps:**
   1. Navigate to /dynamic_controls, click 'Enable' and wait until the input is enabled and the button reads 'Disable'.
@@ -113,7 +113,7 @@ Test the Dynamic Controls page at https://the-internet.herokuapp.com/dynamic_con
 
 #### 1.7. Repeated enable/disable cycles preserve the typed value
 
-**File:** `e2e/dynamic-controls/input-repeated-cycles.spec.ts`
+**File:** `e2e/dynamic-controls/dynamic-controls.spec.ts`
 
 **Steps:**
   1. Navigate to /dynamic_controls, enable the input, wait for completion, type 'persist me', disable the input and wait for completion.
@@ -128,7 +128,7 @@ Test the Dynamic Controls page at https://the-internet.herokuapp.com/dynamic_con
 
 #### 1.8. Buttons are disabled during the wait and ignore repeated clicks
 
-**File:** `e2e/dynamic-controls/disabled-during-wait.spec.ts`
+**File:** `e2e/dynamic-controls/dynamic-controls.spec.ts`
 
 **Steps:**
   1. Navigate to /dynamic_controls and click 'Remove' in #checkbox-example.
@@ -144,7 +144,7 @@ Test the Dynamic Controls page at https://the-internet.herokuapp.com/dynamic_con
 
 #### 1.9. Reloading the page resets both forms
 
-**File:** `e2e/dynamic-controls/reload-resets-state.spec.ts`
+**File:** `e2e/dynamic-controls/dynamic-controls.spec.ts`
 
 **Steps:**
   1. Navigate to /dynamic_controls, remove the checkbox and wait for 'It's gone!', then enable the input, wait for 'It's enabled!', and type 'temporary'.

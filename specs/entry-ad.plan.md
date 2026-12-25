@@ -12,7 +12,7 @@ Test the Entry Ad page at https://the-internet.herokuapp.com/entry_ad. The page 
 
 #### 1.1. Fresh page auto-shows the modal after a short delay
 
-**File:** `e2e/entry-ad/initial-modal.spec.ts`
+**File:** `e2e/entry-ad/entry-ad.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/entry_ad.
@@ -29,7 +29,7 @@ Test the Entry Ad page at https://the-internet.herokuapp.com/entry_ad. The page 
 
 #### 1.2. Close control dismisses the modal and restores the footer
 
-**File:** `e2e/entry-ad/close-dismisses.spec.ts`
+**File:** `e2e/entry-ad/entry-ad.spec.ts`
 
 **Steps:**
   1. Navigate to /entry_ad and wait for the modal to be visible.
@@ -42,7 +42,7 @@ Test the Entry Ad page at https://the-internet.herokuapp.com/entry_ad. The page 
 
 #### 1.3. Clicking inside the modal does not dismiss it
 
-**File:** `e2e/entry-ad/inside-click-keeps-open.spec.ts`
+**File:** `e2e/entry-ad/entry-ad.spec.ts`
 
 **Steps:**
   1. Navigate to /entry_ad and wait for the modal to be visible.
@@ -56,7 +56,7 @@ Test the Entry Ad page at https://the-internet.herokuapp.com/entry_ad. The page 
 
 #### 1.4. Clicking the backdrop outside the modal dismisses it
 
-**File:** `e2e/entry-ad/outside-click-dismisses.spec.ts`
+**File:** `e2e/entry-ad/entry-ad.spec.ts`
 
 **Steps:**
   1. Navigate to /entry_ad and wait for the modal to be visible.
@@ -68,7 +68,7 @@ Test the Entry Ad page at https://the-internet.herokuapp.com/entry_ad. The page 
 
 #### 1.5. Dismissal persists across page reloads
 
-**File:** `e2e/entry-ad/dismissal-persists.spec.ts`
+**File:** `e2e/entry-ad/entry-ad.spec.ts`
 
 **Steps:**
   1. Navigate to /entry_ad, wait for the modal, click 'Close', and wait for the modal to hide.
@@ -82,7 +82,7 @@ Test the Entry Ad page at https://the-internet.herokuapp.com/entry_ad. The page 
 
 #### 1.6. Escape key does not close the modal and Close has no button semantics
 
-**File:** `e2e/entry-ad/escape-and-semantics.spec.ts`
+**File:** `e2e/entry-ad/entry-ad.spec.ts`
 
 **Steps:**
   1. Navigate to /entry_ad and wait for the modal to be visible.
@@ -96,7 +96,7 @@ Test the Entry Ad page at https://the-internet.herokuapp.com/entry_ad. The page 
 
 #### 1.7. Restart link reloads the page but leaves the ad suppressed (observed behavior)
 
-**File:** `e2e/entry-ad/restart-link-observed.spec.ts`
+**File:** `e2e/entry-ad/entry-ad.spec.ts`
 
 **Steps:**
   1. Navigate to /entry_ad, wait for the modal, click 'Close', then reload and confirm the modal stays hidden.
@@ -110,7 +110,7 @@ Test the Entry Ad page at https://the-internet.herokuapp.com/entry_ad. The page 
 
 #### 1.8. Awaited POST /entry_ad toggles the dismissed state and restores the ad on reload
 
-**File:** `e2e/entry-ad/manual-post-restores-ad.spec.ts`
+**File:** `e2e/entry-ad/entry-ad.spec.ts`
 
 **Steps:**
   1. Navigate to /entry_ad, wait for the modal, click 'Close', wait for dismissal, then reload and confirm the modal is suppressed.

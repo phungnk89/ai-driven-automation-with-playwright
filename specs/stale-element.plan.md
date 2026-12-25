@@ -34,7 +34,7 @@ Playwright notes: prefer Playwright locators (which re-resolve on every action) 
 
 #### 1.1. Initial page state
 
-**File:** `e2e/stale-element/initial-state.spec.ts`
+**File:** `e2e/stale-element/stale-element.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/stale_element (baseURL + /stale_element).
@@ -54,7 +54,7 @@ Playwright notes: prefer Playwright locators (which re-resolve on every action) 
 
 #### 1.2. Rebuilding the list once updates the counter with singular wording
 
-**File:** `e2e/stale-element/rebuild-once.spec.ts`
+**File:** `e2e/stale-element/stale-element.spec.ts`
 
 **Steps:**
   1. Navigate to /stale_element.
@@ -68,7 +68,7 @@ Playwright notes: prefer Playwright locators (which re-resolve on every action) 
 
 #### 1.3. Repeated rebuilds increment the counter and recreate identical items
 
-**File:** `e2e/stale-element/repeated-rebuilds.spec.ts`
+**File:** `e2e/stale-element/stale-element.spec.ts`
 
 **Steps:**
   1. Navigate to /stale_element.
@@ -87,7 +87,7 @@ Playwright notes: prefer Playwright locators (which re-resolve on every action) 
 
 #### 1.4. Element handles from before a rebuild are detached after the list is rebuilt
 
-**File:** `e2e/stale-element/detached-handles-after-rebuild.spec.ts`
+**File:** `e2e/stale-element/stale-element.spec.ts`
 
 **Steps:**
   1. Navigate to /stale_element.
@@ -112,7 +112,7 @@ Playwright notes: prefer Playwright locators (which re-resolve on every action) 
 
 #### 2.1. Enabling the timer with ?interval=2000 rebuilds the list automatically
 
-**File:** `e2e/stale-element/timer-2000ms.spec.ts`
+**File:** `e2e/stale-element/stale-element.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/stale_element?interval=2000.
@@ -127,7 +127,7 @@ Playwright notes: prefer Playwright locators (which re-resolve on every action) 
 
 #### 2.2. The minimum interval of 500 ms rebuilds repeatedly
 
-**File:** `e2e/stale-element/timer-minimum-500ms.spec.ts`
+**File:** `e2e/stale-element/stale-element.spec.ts`
 
 **Steps:**
   1. Navigate to /stale_element?interval=500.
@@ -143,7 +143,7 @@ Playwright notes: prefer Playwright locators (which re-resolve on every action) 
 
 #### 2.3. Values below 500 ms and malformed intervals keep the timer off
 
-**File:** `e2e/stale-element/timer-invalid-intervals.spec.ts`
+**File:** `e2e/stale-element/stale-element.spec.ts`
 
 **Steps:**
   1. For each value in ["499", "0", "-1000", "abc", "500.5", ""], navigate to `/stale_element?interval=<value>`.
@@ -161,7 +161,7 @@ Playwright notes: prefer Playwright locators (which re-resolve on every action) 
 
 #### 2.4. Manual rebuilds combine with an active timer
 
-**File:** `e2e/stale-element/manual-rebuild-with-timer.spec.ts`
+**File:** `e2e/stale-element/stale-element.spec.ts`
 
 **Steps:**
   1. Navigate to /stale_element?interval=6000 (timer enabled but no automatic tick expected during the test).
@@ -177,7 +177,7 @@ Playwright notes: prefer Playwright locators (which re-resolve on every action) 
 
 #### 2.5. The inline example link navigates to the timed page
 
-**File:** `e2e/stale-element/inline-example-link.spec.ts`
+**File:** `e2e/stale-element/stale-element.spec.ts`
 
 **Steps:**
   1. Navigate to /stale_element.
@@ -197,7 +197,7 @@ Playwright notes: prefer Playwright locators (which re-resolve on every action) 
 
 #### 3.1. Reload and navigation reset the rebuild counter and timer
 
-**File:** `e2e/stale-element/reload-and-navigation-reset.spec.ts`
+**File:** `e2e/stale-element/stale-element.spec.ts`
 
 **Steps:**
   1. Navigate to /stale_element and click "Rebuild the list" twice.

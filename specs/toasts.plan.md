@@ -12,7 +12,7 @@ Test the Toasts page at https://the-internet.herokuapp.com/toasts. The page is f
 
 #### 1.1. Initial page state
 
-**File:** `e2e/toasts/initial-state.spec.ts`
+**File:** `e2e/toasts/toasts.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/toasts.
@@ -31,7 +31,7 @@ Test the Toasts page at https://the-internet.herokuapp.com/toasts. The page is f
 
 #### 1.2. Show success toast and default auto-dismiss
 
-**File:** `e2e/toasts/success-toast-default-dismiss.spec.ts`
+**File:** `e2e/toasts/toasts.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/toasts (no query parameters).
@@ -50,7 +50,7 @@ Test the Toasts page at https://the-internet.herokuapp.com/toasts. The page is f
 
 #### 1.3. Show error and info toasts with roles and vertical stacking
 
-**File:** `e2e/toasts/error-info-stacking.spec.ts`
+**File:** `e2e/toasts/toasts.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/toasts?duration=0 so toasts stay open.
@@ -77,7 +77,7 @@ Test the Toasts page at https://the-internet.herokuapp.com/toasts. The page is f
 
 #### 2.1. Manual close removes only the selected toast and reflows the stack
 
-**File:** `e2e/toasts/manual-close-reflow.spec.ts`
+**File:** `e2e/toasts/toasts.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/toasts?duration=0.
@@ -96,7 +96,7 @@ Test the Toasts page at https://the-internet.herokuapp.com/toasts. The page is f
 
 #### 2.2. Duration zero keeps toasts open and later duration changes apply only to new toasts
 
-**File:** `e2e/toasts/duration-zero-and-change.spec.ts`
+**File:** `e2e/toasts/toasts.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/toasts?duration=0.
@@ -116,7 +116,7 @@ Test the Toasts page at https://the-internet.herokuapp.com/toasts. The page is f
 
 #### 2.3. Custom duration from the URL auto-dismisses toasts
 
-**File:** `e2e/toasts/duration-url-auto-dismiss.spec.ts`
+**File:** `e2e/toasts/toasts.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/toasts?duration=1000 (same target as the page's example link).
@@ -136,7 +136,7 @@ Test the Toasts page at https://the-internet.herokuapp.com/toasts. The page is f
 
 #### 3.1. Invalid duration query parameters fall back to the default
 
-**File:** `e2e/toasts/invalid-duration-url.spec.ts`
+**File:** `e2e/toasts/toasts.spec.ts`
 
 **Steps:**
   1. For each query value in ["abc", "-5", "12.5", "1000abc", ""], navigate to `https://the-internet.herokuapp.com/toasts?duration=<value>`.
@@ -149,7 +149,7 @@ Test the Toasts page at https://the-internet.herokuapp.com/toasts. The page is f
 
 #### 3.2. Non-positive or blank duration input keeps toasts open
 
-**File:** `e2e/toasts/non-positive-duration-input.spec.ts`
+**File:** `e2e/toasts/toasts.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/toasts.
@@ -169,7 +169,7 @@ Test the Toasts page at https://the-internet.herokuapp.com/toasts. The page is f
 
 #### 3.3. Reload resets toast state and counter
 
-**File:** `e2e/toasts/reload-reset.spec.ts`
+**File:** `e2e/toasts/toasts.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/toasts?duration=0.
@@ -186,7 +186,7 @@ Test the Toasts page at https://the-internet.herokuapp.com/toasts. The page is f
 
 #### 3.4. Keyboard activation and close
 
-**File:** `e2e/toasts/keyboard-activation.spec.ts`
+**File:** `e2e/toasts/toasts.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/toasts?duration=0.

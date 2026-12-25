@@ -23,7 +23,7 @@ Playwright notes: assert on `#result` with `toHaveText`; remember the trailing s
 
 #### 1.1. Fresh page shows empty input and empty result
 
-**File:** `e2e/key-presses/initial-state.spec.ts`
+**File:** `e2e/key-presses/key-presses.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/key_presses.
@@ -45,7 +45,7 @@ Playwright notes: assert on `#result` with `toHaveText`; remember the trailing s
 
 #### 2.1. Pressing letter keys reports uppercase key names
 
-**File:** `e2e/key-presses/letter-keys.spec.ts`
+**File:** `e2e/key-presses/key-presses.spec.ts`
 
 **Steps:**
   1. Navigate to /key_presses and focus `#target`.
@@ -61,7 +61,7 @@ Playwright notes: assert on `#result` with `toHaveText`; remember the trailing s
 
 #### 2.2. Digit, symbol and empty-mapping keys
 
-**File:** `e2e/key-presses/digit-and-symbol-keys.spec.ts`
+**File:** `e2e/key-presses/key-presses.spec.ts`
 
 **Steps:**
   1. Navigate to /key_presses and focus `#target`.
@@ -92,7 +92,7 @@ Playwright notes: assert on `#result` with `toHaveText`; remember the trailing s
 
 #### 3.1. Non-printing, navigation, arrow and function keys report mapped names
 
-**File:** `e2e/key-presses/special-navigation-function-keys.spec.ts`
+**File:** `e2e/key-presses/key-presses.spec.ts`
 
 **Steps:**
   1. Navigate to /key_presses and focus `#target`.
@@ -127,7 +127,7 @@ Playwright notes: assert on `#result` with `toHaveText`; remember the trailing s
 
 #### 3.2. Modifiers alone and modifier combinations
 
-**File:** `e2e/key-presses/modifier-combos.spec.ts`
+**File:** `e2e/key-presses/key-presses.spec.ts`
 
 **Steps:**
   1. Navigate to /key_presses and focus `#target`.
@@ -157,7 +157,7 @@ Playwright notes: assert on `#result` with `toHaveText`; remember the trailing s
 
 #### 4.1. Typing into the target input updates the result on each keystroke
 
-**File:** `e2e/key-presses/typing-in-target.spec.ts`
+**File:** `e2e/key-presses/key-presses.spec.ts`
 
 **Steps:**
   1. Navigate to /key_presses and click `#target`.
@@ -173,7 +173,7 @@ Playwright notes: assert on `#result` with `toHaveText`; remember the trailing s
 
 #### 4.2. Document-level listener fires without focus, and programmatic fill does not
 
-**File:** `e2e/key-presses/document-listener-and-fill.spec.ts`
+**File:** `e2e/key-presses/key-presses.spec.ts`
 
 **Steps:**
   1. Navigate to /key_presses.
@@ -193,7 +193,7 @@ Playwright notes: assert on `#result` with `toHaveText`; remember the trailing s
 
 #### 4.3. Keys outside the keyboard map yield blank or undefined names
 
-**File:** `e2e/key-presses/unmapped-key-codes.spec.ts`
+**File:** `e2e/key-presses/key-presses.spec.ts`
 
 **Steps:**
   1. Navigate to /key_presses.
@@ -211,7 +211,7 @@ Playwright notes: assert on `#result` with `toHaveText`; remember the trailing s
 
 #### 5.1. Reload clears result and input value
 
-**File:** `e2e/key-presses/reload-resets-state.spec.ts`
+**File:** `e2e/key-presses/key-presses.spec.ts`
 
 **Steps:**
   1. Navigate to /key_presses and press `a`, then `Space`.

@@ -12,7 +12,7 @@ Test the Two-Factor Login page at https://the-internet.herokuapp.com/two_factor.
 
 #### 1.1. Initial login page state
 
-**File:** `e2e/two-factor/initial-login-page.spec.ts`
+**File:** `e2e/two-factor/two-factor.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/two_factor in a fresh context.
@@ -30,7 +30,7 @@ Test the Two-Factor Login page at https://the-internet.herokuapp.com/two_factor.
 
 #### 1.2. Valid credentials advance to the one-time code page
 
-**File:** `e2e/two-factor/valid-credentials-to-code-step.spec.ts`
+**File:** `e2e/two-factor/two-factor.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/two_factor.
@@ -48,7 +48,7 @@ Test the Two-Factor Login page at https://the-internet.herokuapp.com/two_factor.
 
 #### 1.3. Invalid credentials are rejected on the login page
 
-**File:** `e2e/two-factor/invalid-credentials.spec.ts`
+**File:** `e2e/two-factor/two-factor.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/two_factor and submit username "tomsmith" with password "wrong".
@@ -72,7 +72,7 @@ Test the Two-Factor Login page at https://the-internet.herokuapp.com/two_factor.
 
 #### 2.1. Valid code completes login to the Secure Area
 
-**File:** `e2e/two-factor/valid-code-secure-area.spec.ts`
+**File:** `e2e/two-factor/two-factor.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/two_factor and submit "tomsmith" / "SuperSecretPassword!".
@@ -87,7 +87,7 @@ Test the Two-Factor Login page at https://the-internet.herokuapp.com/two_factor.
 
 #### 2.2. Wrong code is rejected and the correct code still works
 
-**File:** `e2e/two-factor/wrong-code-retry.spec.ts`
+**File:** `e2e/two-factor/two-factor.spec.ts`
 
 **Steps:**
   1. Navigate to /two_factor and log in with "tomsmith" / "SuperSecretPassword!".
@@ -104,7 +104,7 @@ Test the Two-Factor Login page at https://the-internet.herokuapp.com/two_factor.
 
 #### 2.3. Code input is masked, capped at six characters, and rejects malformed input
 
-**File:** `e2e/two-factor/code-input-validation.spec.ts`
+**File:** `e2e/two-factor/two-factor.spec.ts`
 
 **Steps:**
   1. Navigate to /two_factor, log in with "tomsmith" / "SuperSecretPassword!" and record the displayed `#otp-code` value.
@@ -124,7 +124,7 @@ Test the Two-Factor Login page at https://the-internet.herokuapp.com/two_factor.
 
 #### 2.4. Code persists across reload and a second tab; verifying completes the shared session
 
-**File:** `e2e/two-factor/code-session-persistence.spec.ts`
+**File:** `e2e/two-factor/two-factor.spec.ts`
 
 **Steps:**
   1. Navigate to /two_factor, log in with "tomsmith" / "SuperSecretPassword!" and capture the code from `#otp-code`.
@@ -146,7 +146,7 @@ Test the Two-Factor Login page at https://the-internet.herokuapp.com/two_factor.
 
 #### 3.1. Direct access to protected routes without a session
 
-**File:** `e2e/two-factor/direct-access-protected.spec.ts`
+**File:** `e2e/two-factor/two-factor.spec.ts`
 
 **Steps:**
   1. In a fresh browser context (no session), navigate to https://the-internet.herokuapp.com/two_factor/secure.
@@ -166,7 +166,7 @@ Test the Two-Factor Login page at https://the-internet.herokuapp.com/two_factor.
 
 #### 3.2. Secure area survives reload and logout ends the session
 
-**File:** `e2e/two-factor/reload-and-logout.spec.ts`
+**File:** `e2e/two-factor/two-factor.spec.ts`
 
 **Steps:**
   1. Log in via /two_factor with "tomsmith" / "SuperSecretPassword!", submit the displayed `#otp-code` in `#code` and click "Verify".
@@ -188,7 +188,7 @@ Test the Two-Factor Login page at https://the-internet.herokuapp.com/two_factor.
 
 #### 3.3. Re-authenticating issues a new code and invalidates the previous one
 
-**File:** `e2e/two-factor/reauth-new-code.spec.ts`
+**File:** `e2e/two-factor/two-factor.spec.ts`
 
 **Steps:**
   1. Navigate to /two_factor and log in with "tomsmith" / "SuperSecretPassword!"; record the first displayed code from `#otp-code`.

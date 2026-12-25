@@ -24,7 +24,7 @@ Playwright notes: register `page.on('request')`, `page.on('response')`, `page.on
 
 #### 1.1. Initial page state and content while the slow request is in flight
 
-**File:** `e2e/slow/initial-page-state.spec.ts`
+**File:** `e2e/slow/slow.spec.ts`
 
 **Steps:**
   1. Before navigating, register listeners for `request`/`response` events on URLs containing `/slow_external`; then navigate to https://the-internet.herokuapp.com/slow (baseURL + /slow) with `waitUntil: 'domcontentloaded'`.
@@ -42,7 +42,7 @@ Playwright notes: register `page.on('request')`, `page.on('response')`, `page.on
 
 #### 1.2. Every page load starts exactly one slow request
 
-**File:** `e2e/slow/request-per-page-load.spec.ts`
+**File:** `e2e/slow/slow.spec.ts`
 
 **Steps:**
   1. Register a request listener for URLs containing `/slow_external`, then navigate to /slow with `waitUntil: 'domcontentloaded'`.
@@ -55,7 +55,7 @@ Playwright notes: register `page.on('request')`, `page.on('response')`, `page.on
 
 #### 1.3. Navigating away via the header home link cancels the pending slow request
 
-**File:** `e2e/slow/navigate-home-while-pending.spec.ts`
+**File:** `e2e/slow/slow.spec.ts`
 
 **Steps:**
   1. Navigate to /slow with `waitUntil: 'domcontentloaded'`, registering a `requestfailed` listener for `/slow_external` before navigation.
@@ -72,7 +72,7 @@ Playwright notes: register `page.on('request')`, `page.on('response')`, `page.on
 
 #### 2.1. Slow request completes after ~30 seconds with a 503 and leaves the page unchanged
 
-**File:** `e2e/slow/slow-request-completes-503.spec.ts`
+**File:** `e2e/slow/slow.spec.ts`
 
 **Steps:**
   1. Register a `waitForResponse` promise for URLs containing `/slow_external` with a 60 s timeout, plus console-error and `pageerror` listeners; record the start time and navigate to /slow with `waitUntil: 'domcontentloaded'`.
@@ -90,7 +90,7 @@ Playwright notes: register `page.on('request')`, `page.on('response')`, `page.on
 
 #### 2.2. load event fires early while networkidle waits for the slow request
 
-**File:** `e2e/slow/load-vs-networkidle.spec.ts`
+**File:** `e2e/slow/slow.spec.ts`
 
 **Steps:**
   1. Navigate to /slow with `waitUntil: 'domcontentloaded'`, register a response listener for `/slow_external`, then measure how long `page.waitForLoadState('load')` takes.
@@ -104,7 +104,7 @@ Playwright notes: register `page.on('request')`, `page.on('response')`, `page.on
 
 #### 2.3. Route abort prevents the 30-second wait and the page still renders
 
-**File:** `e2e/slow/route-abort-slow-resource.spec.ts`
+**File:** `e2e/slow/slow.spec.ts`
 
 **Steps:**
   1. Register a `requestfailed` listener for URLs containing `/slow_external` and `pageerror` listener; intercept with `page.route('**/slow_external', route => route.abort())`.
@@ -121,7 +121,7 @@ Playwright notes: register `page.on('request')`, `page.on('response')`, `page.on
 
 #### 2.4. API-only: direct request to /slow_external takes ~30 seconds and returns the platform error
 
-**File:** `e2e/slow/api-only-slow-external-request.spec.ts`
+**File:** `e2e/slow/slow.spec.ts`
 
 **Steps:**
   1. Using the request context (API-only guidance: `page.request.get('/slow_external', { timeout: 60000 })`, no browser navigation), record the start time and send `GET https://the-internet.herokuapp.com/slow_external`.

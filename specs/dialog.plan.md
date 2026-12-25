@@ -12,7 +12,7 @@ Test the Native Dialog page at https://the-internet.herokuapp.com/dialog. The pa
 
 #### 1.1. Initial page state
 
-**File:** `e2e/dialog/initial-state.spec.ts`
+**File:** `e2e/dialog/dialog.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/dialog (baseURL + /dialog).
@@ -29,7 +29,7 @@ Test the Native Dialog page at https://the-internet.herokuapp.com/dialog. The pa
 
 #### 1.2. Open modal dialog blocks the page and keeps focus inside
 
-**File:** `e2e/dialog/modal-open-blocks-page.spec.ts`
+**File:** `e2e/dialog/dialog.spec.ts`
 
 **Steps:**
   1. Navigate to /dialog.
@@ -47,7 +47,7 @@ Test the Native Dialog page at https://the-internet.herokuapp.com/dialog. The pa
 
 #### 1.3. Confirm closes the modal and reports the name entered
 
-**File:** `e2e/dialog/modal-confirm-with-name.spec.ts`
+**File:** `e2e/dialog/dialog.spec.ts`
 
 **Steps:**
   1. Navigate to /dialog and click 'Open modal dialog'.
@@ -63,7 +63,7 @@ Test the Native Dialog page at https://the-internet.herokuapp.com/dialog. The pa
 
 #### 1.4. Confirm with an empty name omits the name suffix
 
-**File:** `e2e/dialog/modal-confirm-empty-name.spec.ts`
+**File:** `e2e/dialog/dialog.spec.ts`
 
 **Steps:**
   1. Navigate to /dialog, click 'Open modal dialog' and leave the 'Your name' field empty.
@@ -74,7 +74,7 @@ Test the Native Dialog page at https://the-internet.herokuapp.com/dialog. The pa
 
 #### 1.5. Cancel closes the modal with the cancel return value
 
-**File:** `e2e/dialog/modal-cancel.spec.ts`
+**File:** `e2e/dialog/dialog.spec.ts`
 
 **Steps:**
   1. Navigate to /dialog and click 'Open modal dialog'.
@@ -88,7 +88,7 @@ Test the Native Dialog page at https://the-internet.herokuapp.com/dialog. The pa
 
 #### 1.6. Escape closes the modal without a return value
 
-**File:** `e2e/dialog/modal-escape.spec.ts`
+**File:** `e2e/dialog/dialog.spec.ts`
 
 **Steps:**
   1. Navigate to /dialog, click 'Open modal dialog', and fill 'Your name' with 'Ada'.
@@ -103,7 +103,7 @@ Test the Native Dialog page at https://the-internet.herokuapp.com/dialog. The pa
 
 #### 1.7. Pressing Enter in the name field submits with Confirm
 
-**File:** `e2e/dialog/modal-enter-key-submit.spec.ts`
+**File:** `e2e/dialog/dialog.spec.ts`
 
 **Steps:**
   1. Navigate to /dialog and click 'Open modal dialog'.
@@ -114,7 +114,7 @@ Test the Native Dialog page at https://the-internet.herokuapp.com/dialog. The pa
 
 #### 1.8. Name value persists across reopenings but resets on reload
 
-**File:** `e2e/dialog/modal-name-persistence.spec.ts`
+**File:** `e2e/dialog/dialog.spec.ts`
 
 **Steps:**
   1. Navigate to /dialog, open the modal, type 'Ada' into 'Your name', click 'Cancel'.
@@ -132,7 +132,7 @@ Test the Native Dialog page at https://the-internet.herokuapp.com/dialog. The pa
 
 #### 2.1. Open non-modal dialog leaves the page usable
 
-**File:** `e2e/dialog/non-modal-open.spec.ts`
+**File:** `e2e/dialog/dialog.spec.ts`
 
 **Steps:**
   1. Navigate to /dialog and click 'Open non-modal dialog'.
@@ -146,7 +146,7 @@ Test the Native Dialog page at https://the-internet.herokuapp.com/dialog. The pa
 
 #### 2.2. Close button dismisses the non-modal dialog and Escape does not
 
-**File:** `e2e/dialog/non-modal-close-and-escape.spec.ts`
+**File:** `e2e/dialog/dialog.spec.ts`
 
 **Steps:**
   1. Navigate to /dialog and click 'Open non-modal dialog'.

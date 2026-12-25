@@ -14,7 +14,7 @@ Playwright notes: browser contexts perform the Digest handshake automatically wh
 
 #### 1.1. Direct navigation without credentials returns 401 and shows no protected content
 
-**File:** `e2e/digest-auth/unauthenticated-401.spec.ts`
+**File:** `e2e/digest-auth/digest-auth.spec.ts`
 
 **Steps:**
   1. In a fresh browser context with no httpCredentials configured, navigate to https://the-internet.herokuapp.com/digest_auth and capture the navigation response.
@@ -25,7 +25,7 @@ Playwright notes: browser contexts perform the Digest handshake automatically wh
 
 #### 1.2. Unauthenticated request receives a Digest authentication challenge
 
-**File:** `e2e/digest-auth/challenge-header.spec.ts`
+**File:** `e2e/digest-auth/digest-auth.spec.ts`
 
 **Steps:**
   1. Send an unauthenticated GET request to https://the-internet.herokuapp.com/digest_auth using a Playwright API request context with no credentials.
@@ -38,7 +38,7 @@ Playwright notes: browser contexts perform the Digest handshake automatically wh
 
 #### 1.3. Wrong password is rejected
 
-**File:** `e2e/digest-auth/wrong-password.spec.ts`
+**File:** `e2e/digest-auth/digest-auth.spec.ts`
 
 **Steps:**
   1. In a fresh browser context with httpCredentials username 'admin' and password 'wrong', navigate to https://the-internet.herokuapp.com/digest_auth and capture the navigation response.
@@ -49,7 +49,7 @@ Playwright notes: browser contexts perform the Digest handshake automatically wh
 
 #### 1.4. Wrong username is rejected
 
-**File:** `e2e/digest-auth/wrong-username.spec.ts`
+**File:** `e2e/digest-auth/digest-auth.spec.ts`
 
 **Steps:**
   1. In a fresh browser context with httpCredentials username 'wrong' and password 'admin', navigate to https://the-internet.herokuapp.com/digest_auth and capture the navigation response.
@@ -60,7 +60,7 @@ Playwright notes: browser contexts perform the Digest handshake automatically wh
 
 #### 1.5. Empty credentials are rejected
 
-**File:** `e2e/digest-auth/empty-credentials.spec.ts`
+**File:** `e2e/digest-auth/digest-auth.spec.ts`
 
 **Steps:**
   1. In a fresh browser context with httpCredentials username '' and password '', navigate to https://the-internet.herokuapp.com/digest_auth and capture the navigation response.
@@ -72,7 +72,7 @@ Playwright notes: browser contexts perform the Digest handshake automatically wh
 
 #### 1.6. Credentials must match exactly (case-sensitive and whitespace-sensitive)
 
-**File:** `e2e/digest-auth/credential-exact-match.spec.ts`
+**File:** `e2e/digest-auth/digest-auth.spec.ts`
 
 **Steps:**
   1. In a fresh browser context with httpCredentials username 'Admin' and password 'admin', navigate to https://the-internet.herokuapp.com/digest_auth and capture the navigation response.
@@ -90,7 +90,7 @@ Playwright notes: browser contexts perform the Digest handshake automatically wh
 
 #### 1.7. Credentials scoped to another origin are not sent
 
-**File:** `e2e/digest-auth/origin-scoped-credentials.spec.ts`
+**File:** `e2e/digest-auth/digest-auth.spec.ts`
 
 **Steps:**
   1. In a fresh browser context with httpCredentials array [{ username: 'admin', password: 'admin', origin: 'https://example.com' }], navigate to https://the-internet.herokuapp.com/digest_auth and capture the navigation response.
@@ -103,7 +103,7 @@ Playwright notes: browser contexts perform the Digest handshake automatically wh
 
 #### 1.8. Non-Digest and malformed Authorization headers are rejected
 
-**File:** `e2e/digest-auth/non-digest-authorization-header.spec.ts`
+**File:** `e2e/digest-auth/digest-auth.spec.ts`
 
 **Steps:**
   1. Using a Playwright API request context, send a GET request to https://the-internet.herokuapp.com/digest_auth with header Authorization: Basic <base64 of 'admin:admin'>.
@@ -123,7 +123,7 @@ Playwright notes: browser contexts perform the Digest handshake automatically wh
 
 #### 2.1. Valid digest credentials open the success page
 
-**File:** `e2e/digest-auth/authenticated-success.spec.ts`
+**File:** `e2e/digest-auth/digest-auth.spec.ts`
 
 **Steps:**
   1. In a fresh browser context with httpCredentials username 'admin' and password 'admin', navigate to https://the-internet.herokuapp.com/digest_auth and capture the navigation response.
@@ -135,7 +135,7 @@ Playwright notes: browser contexts perform the Digest handshake automatically wh
 
 #### 2.2. Success page content and links
 
-**File:** `e2e/digest-auth/success-page-content.spec.ts`
+**File:** `e2e/digest-auth/digest-auth.spec.ts`
 
 **Steps:**
   1. In a fresh browser context with valid httpCredentials (admin/admin), navigate to https://the-internet.herokuapp.com/digest_auth.
@@ -151,7 +151,7 @@ Playwright notes: browser contexts perform the Digest handshake automatically wh
 
 #### 2.3. Reload keeps authenticated access
 
-**File:** `e2e/digest-auth/reload-authenticated.spec.ts`
+**File:** `e2e/digest-auth/digest-auth.spec.ts`
 
 **Steps:**
   1. In a fresh browser context with valid httpCredentials (admin/admin), navigate to https://the-internet.herokuapp.com/digest_auth.
@@ -164,7 +164,7 @@ Playwright notes: browser contexts perform the Digest handshake automatically wh
 
 #### 2.4. Navigate away to the home page and return with credentials
 
-**File:** `e2e/digest-auth/navigate-away-and-return.spec.ts`
+**File:** `e2e/digest-auth/digest-auth.spec.ts`
 
 **Steps:**
   1. In a fresh browser context with valid httpCredentials (admin/admin), navigate to https://the-internet.herokuapp.com/digest_auth.
@@ -181,7 +181,7 @@ Playwright notes: browser contexts perform the Digest handshake automatically wh
 
 #### 2.5. Browser history back and forward preserve authentication
 
-**File:** `e2e/digest-auth/history-navigation.spec.ts`
+**File:** `e2e/digest-auth/digest-auth.spec.ts`
 
 **Steps:**
   1. In a fresh browser context with valid httpCredentials (admin/admin), navigate to https://the-internet.herokuapp.com/digest_auth.
@@ -201,7 +201,7 @@ Playwright notes: browser contexts perform the Digest handshake automatically wh
 
 #### 2.6. Second page in the same authenticated context is authenticated
 
-**File:** `e2e/digest-auth/second-page-same-context.spec.ts`
+**File:** `e2e/digest-auth/digest-auth.spec.ts`
 
 **Steps:**
   1. In a fresh browser context with valid httpCredentials (admin/admin), open a first page and navigate to https://the-internet.herokuapp.com/digest_auth.
@@ -217,7 +217,7 @@ Playwright notes: browser contexts perform the Digest handshake automatically wh
 
 #### 2.7. Query string and trailing slash variants render the same protected page
 
-**File:** `e2e/digest-auth/url-variants.spec.ts`
+**File:** `e2e/digest-auth/digest-auth.spec.ts`
 
 **Steps:**
   1. In a fresh browser context with valid httpCredentials (admin/admin), navigate to https://the-internet.herokuapp.com/digest_auth?foo=bar and capture the navigation response.
@@ -239,7 +239,7 @@ Playwright notes: browser contexts perform the Digest handshake automatically wh
 
 #### 3.1. Supplying valid credentials after an unauthenticated attempt unlocks the page
 
-**File:** `e2e/digest-auth/credentials-after-unauth.spec.ts`
+**File:** `e2e/digest-auth/digest-auth.spec.ts`
 
 **Steps:**
   1. In a fresh browser context with no httpCredentials, navigate to https://the-internet.herokuapp.com/digest_auth and capture the navigation response.
@@ -252,7 +252,7 @@ Playwright notes: browser contexts perform the Digest handshake automatically wh
 
 #### 3.2. Correcting wrong credentials in the same context unlocks the page
 
-**File:** `e2e/digest-auth/credentials-after-wrong.spec.ts`
+**File:** `e2e/digest-auth/digest-auth.spec.ts`
 
 **Steps:**
   1. In a fresh browser context with httpCredentials username 'admin' and password 'wrong', navigate to https://the-internet.herokuapp.com/digest_auth and capture the navigation response.
@@ -267,7 +267,7 @@ Playwright notes: browser contexts perform the Digest handshake automatically wh
 
 #### 3.3. Successful digest credentials are cached per origin in the browser context
 
-**File:** `e2e/digest-auth/credential-caching.spec.ts`
+**File:** `e2e/digest-auth/digest-auth.spec.ts`
 
 **Steps:**
   1. In a fresh browser context with valid httpCredentials (admin/admin), navigate to https://the-internet.herokuapp.com/digest_auth.
@@ -282,7 +282,7 @@ Playwright notes: browser contexts perform the Digest handshake automatically wh
 
 #### 3.4. Authentication does not leak to a new browser context
 
-**File:** `e2e/digest-auth/context-isolation.spec.ts`
+**File:** `e2e/digest-auth/digest-auth.spec.ts`
 
 **Steps:**
   1. In a fresh browser context A with valid httpCredentials (admin/admin), navigate to https://the-internet.herokuapp.com/digest_auth.
@@ -298,7 +298,7 @@ Playwright notes: browser contexts perform the Digest handshake automatically wh
 
 #### 3.5. Repeated reloads remain authenticated
 
-**File:** `e2e/digest-auth/repeated-reloads.spec.ts`
+**File:** `e2e/digest-auth/digest-auth.spec.ts`
 
 **Steps:**
   1. In a fresh browser context with valid httpCredentials (admin/admin), navigate to https://the-internet.herokuapp.com/digest_auth and record the body text.
@@ -312,7 +312,7 @@ Playwright notes: browser contexts perform the Digest handshake automatically wh
 
 #### 3.6. Two authenticated contexts load the page concurrently
 
-**File:** `e2e/digest-auth/concurrent-contexts.spec.ts`
+**File:** `e2e/digest-auth/digest-auth.spec.ts`
 
 **Steps:**
   1. Create two fresh browser contexts, each with valid httpCredentials (admin/admin), and open one page in each context.

@@ -12,7 +12,7 @@ Test the Form Authentication feature at https://the-internet.herokuapp.com/login
 
 #### 1.1. Initial login page state
 
-**File:** `e2e/login/initial-state.spec.ts`
+**File:** `e2e/login/login.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/login.
@@ -28,7 +28,7 @@ Test the Form Authentication feature at https://the-internet.herokuapp.com/login
 
 #### 1.2. Successful login redirects to the Secure Area
 
-**File:** `e2e/login/valid-login.spec.ts`
+**File:** `e2e/login/login.spec.ts`
 
 **Steps:**
   1. Navigate to /login.
@@ -44,7 +44,7 @@ Test the Form Authentication feature at https://the-internet.herokuapp.com/login
 
 #### 1.3. Invalid password returns an error and clears the fields
 
-**File:** `e2e/login/invalid-password.spec.ts`
+**File:** `e2e/login/login.spec.ts`
 
 **Steps:**
   1. Navigate to /login, fill #username with 'tomsmith' and #password with 'wrongpass', then click 'Login'.
@@ -60,7 +60,7 @@ Test the Form Authentication feature at https://the-internet.herokuapp.com/login
 
 #### 1.4. Invalid or empty username returns a username error
 
-**File:** `e2e/login/invalid-username.spec.ts`
+**File:** `e2e/login/login.spec.ts`
 
 **Steps:**
   1. Navigate to /login, fill #username with 'wronguser' and #password with 'SuperSecretPassword!', then click 'Login'.
@@ -76,7 +76,7 @@ Test the Form Authentication feature at https://the-internet.herokuapp.com/login
 
 #### 1.5. Username matching is case-sensitive and whitespace-sensitive
 
-**File:** `e2e/login/username-sensitive.spec.ts`
+**File:** `e2e/login/login.spec.ts`
 
 **Steps:**
   1. Navigate to /login, fill #username with 'TOMSMITH' and #password with 'SuperSecretPassword!', then click 'Login'.
@@ -92,7 +92,7 @@ Test the Form Authentication feature at https://the-internet.herokuapp.com/login
 
 #### 1.6. Enter key submits the form and flash messages are single-use
 
-**File:** `e2e/login/keyboard-submit-flash.spec.ts`
+**File:** `e2e/login/login.spec.ts`
 
 **Steps:**
   1. Navigate to /login and fill #username with 'tomsmith' and #password with 'SuperSecretPassword!'.
@@ -111,7 +111,7 @@ Test the Form Authentication feature at https://the-internet.herokuapp.com/login
 
 #### 2.1. Direct navigation to /secure while logged out redirects with an error
 
-**File:** `e2e/login/secure-while-logged-out.spec.ts`
+**File:** `e2e/login/login.spec.ts`
 
 **Steps:**
   1. Without logging in, navigate to https://the-internet.herokuapp.com/secure.
@@ -123,7 +123,7 @@ Test the Form Authentication feature at https://the-internet.herokuapp.com/login
 
 #### 2.2. Logged-in session persists across reloads and visiting /login
 
-**File:** `e2e/login/session-persistence.spec.ts`
+**File:** `e2e/login/login.spec.ts`
 
 **Steps:**
   1. Navigate to /login, log in with 'tomsmith' / 'SuperSecretPassword!' and wait for /secure.
@@ -141,7 +141,7 @@ Test the Form Authentication feature at https://the-internet.herokuapp.com/login
 
 #### 2.3. Logout ends the session and shows a success message
 
-**File:** `e2e/login/logout.spec.ts`
+**File:** `e2e/login/login.spec.ts`
 
 **Steps:**
   1. Navigate to /login and log in with 'tomsmith' / 'SuperSecretPassword!'.
@@ -159,7 +159,7 @@ Test the Form Authentication feature at https://the-internet.herokuapp.com/login
 
 #### 2.4. Browser Back after logout does not restore the Secure Area
 
-**File:** `e2e/login/back-after-logout.spec.ts`
+**File:** `e2e/login/login.spec.ts`
 
 **Steps:**
   1. Log in from /login with 'tomsmith' / 'SuperSecretPassword!' and confirm the Secure Area is shown.

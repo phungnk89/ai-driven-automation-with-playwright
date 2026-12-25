@@ -12,7 +12,7 @@ Test https://the-internet.herokuapp.com/iframes_advanced. The content has an H3 
 
 #### 1.1. Initial page structure and iframe inventory
 
-**File:** `e2e/iframes-advanced/page-structure.spec.ts`
+**File:** `e2e/iframes-advanced/iframes-advanced.spec.ts`
 
 **Steps:**
   1. Navigate to /iframes_advanced.
@@ -32,7 +32,7 @@ Test https://the-internet.herokuapp.com/iframes_advanced. The content has an H3 
 
 #### 1.2. Sandboxed iframe is cross-origin to the page
 
-**File:** `e2e/iframes-advanced/sandboxed-cross-origin.spec.ts`
+**File:** `e2e/iframes-advanced/iframes-advanced.spec.ts`
 
 **Steps:**
   1. Navigate to /iframes_advanced and read the sandboxed iframe document from the parent page.
@@ -46,7 +46,7 @@ Test https://the-internet.herokuapp.com/iframes_advanced. The content has an H3 
 
 #### 1.3. srcdoc iframe renders inline HTML and accepts input
 
-**File:** `e2e/iframes-advanced/srcdoc-frame.spec.ts`
+**File:** `e2e/iframes-advanced/iframes-advanced.spec.ts`
 
 **Steps:**
   1. Navigate to /iframes_advanced and inspect the srcdoc frame document.
@@ -60,7 +60,7 @@ Test https://the-internet.herokuapp.com/iframes_advanced. The content has an H3 
 
 #### 1.4. Iframe inside shadow DOM is reachable only through the host
 
-**File:** `e2e/iframes-advanced/shadow-dom-frame.spec.ts`
+**File:** `e2e/iframes-advanced/iframes-advanced.spec.ts`
 
 **Steps:**
   1. Navigate to /iframes_advanced and try to locate #shadow-frame from the page document.
@@ -78,7 +78,7 @@ Test https://the-internet.herokuapp.com/iframes_advanced. The content has an H3 
 
 #### 2.1. Sandboxed frame sends a message to the page
 
-**File:** `e2e/iframes-advanced/sandboxed-message.spec.ts`
+**File:** `e2e/iframes-advanced/iframes-advanced.spec.ts`
 
 **Steps:**
   1. Navigate to /iframes_advanced and click the 'Send a message to the page' button inside #sandboxed-frame.
@@ -92,7 +92,7 @@ Test https://the-internet.herokuapp.com/iframes_advanced. The content has an H3 
 
 #### 2.2. Shadow DOM frame sends a message to the page
 
-**File:** `e2e/iframes-advanced/shadow-message.spec.ts`
+**File:** `e2e/iframes-advanced/iframes-advanced.spec.ts`
 
 **Steps:**
   1. Navigate to /iframes_advanced and click the button inside the shadow DOM iframe.
@@ -104,7 +104,7 @@ Test https://the-internet.herokuapp.com/iframes_advanced. The content has an H3 
 
 #### 2.3. Message listener handles unknown and malformed messages
 
-**File:** `e2e/iframes-advanced/message-edge-cases.spec.ts`
+**File:** `e2e/iframes-advanced/iframes-advanced.spec.ts`
 
 **Steps:**
   1. Navigate to /iframes_advanced and post { from: 'custom', text: 'payload' } to the page window.
@@ -124,7 +124,7 @@ Test https://the-internet.herokuapp.com/iframes_advanced. The content has an H3 
 
 #### 3.1. Frame endpoint renders a standalone page
 
-**File:** `e2e/iframes-advanced/frame-endpoint.spec.ts`
+**File:** `e2e/iframes-advanced/iframes-advanced.spec.ts`
 
 **Steps:**
   1. Navigate to /iframes_advanced/frame?name=alpha.
@@ -138,7 +138,7 @@ Test https://the-internet.herokuapp.com/iframes_advanced. The content has an H3 
 
 #### 3.2. Frame name validation falls back to plain
 
-**File:** `e2e/iframes-advanced/frame-name-validation.spec.ts`
+**File:** `e2e/iframes-advanced/iframes-advanced.spec.ts`
 
 **Steps:**
   1. Navigate to /iframes_advanced/frame?name=alpha and to /iframes_advanced/frame (no query string).
@@ -153,7 +153,7 @@ Test https://the-internet.herokuapp.com/iframes_advanced. The content has an H3 
 
 #### 3.3. Trailing slash returns 404
 
-**File:** `e2e/iframes-advanced/trailing-slash-404.spec.ts`
+**File:** `e2e/iframes-advanced/iframes-advanced.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/iframes_advanced/ and capture the response.

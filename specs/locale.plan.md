@@ -38,7 +38,7 @@ Playwright notes: configure locale and time zone per scenario with `test.use({ l
 
 #### 1.1. Initial state in en-US/UTC shows English greeting and formatted browser values
 
-**File:** `e2e/locale/initial-state.spec.ts`
+**File:** `e2e/locale/locale.spec.ts`
 
 **Steps:**
   1. Create the test context with locale 'en-US' and timezoneId 'UTC', then navigate to https://the-internet.herokuapp.com/locale.
@@ -57,7 +57,7 @@ Playwright notes: configure locale and time zone per scenario with `test.use({ l
 
 #### 1.2. Every supported ?lang value renders its greeting, lang attribute and label
 
-**File:** `e2e/locale/server-supported-languages.spec.ts`
+**File:** `e2e/locale/locale.spec.ts`
 
 **Steps:**
   1. With context locale 'en-US' and timezoneId 'UTC', navigate to `/locale?lang=en`.
@@ -85,7 +85,7 @@ Playwright notes: configure locale and time zone per scenario with `test.use({ l
 
 #### 2.1. Spanish browser context localizes greeting, date, number and price
 
-**File:** `e2e/locale/context-spanish.spec.ts`
+**File:** `e2e/locale/locale.spec.ts`
 
 **Steps:**
   1. Create a context with locale 'es-ES' and timezoneId 'Europe/Madrid' and navigate to /locale (no query).
@@ -99,7 +99,7 @@ Playwright notes: configure locale and time zone per scenario with `test.use({ l
 
 #### 2.2. German, French and Japanese contexts each localize the whole page
 
-**File:** `e2e/locale/context-de-fr-ja.spec.ts`
+**File:** `e2e/locale/locale.spec.ts`
 
 **Steps:**
   1. Create a context with locale 'de-DE' and timezoneId 'Europe/Berlin', navigate to /locale, then close the context.
@@ -121,7 +121,7 @@ Playwright notes: configure locale and time zone per scenario with `test.use({ l
 
 #### 2.3. Time zone changes the displayed hour while locale controls format style
 
-**File:** `e2e/locale/timezone-and-regional-variants.spec.ts`
+**File:** `e2e/locale/locale.spec.ts`
 
 **Steps:**
   1. Create a context with locale 'en-US' and timezoneId 'America/New_York', navigate to /locale, then close the context.
@@ -141,7 +141,7 @@ Playwright notes: configure locale and time zone per scenario with `test.use({ l
 
 #### 3.1. ?lang overrides greeting only, leaving browser locale and time zone intact
 
-**File:** `e2e/locale/query-overrides-browser-context.spec.ts`
+**File:** `e2e/locale/locale.spec.ts`
 
 **Steps:**
   1. Create a context with locale 'en-US' and timezoneId 'UTC' and navigate to `/locale?lang=de`.
@@ -159,7 +159,7 @@ Playwright notes: configure locale and time zone per scenario with `test.use({ l
 
 #### 3.2. Invalid or unsupported ?lang values fall back to browser language
 
-**File:** `e2e/locale/invalid-lang-fallback.spec.ts`
+**File:** `e2e/locale/locale.spec.ts`
 
 **Steps:**
   1. In a context with locale 'en-US' and timezoneId 'UTC', verify each of `/locale?lang=zz`, `/locale?lang=EN`, `/locale?lang=es-MX`, `/locale?lang=` and `/locale?foo=bar` (navigate fresh for each).
@@ -177,7 +177,7 @@ Playwright notes: configure locale and time zone per scenario with `test.use({ l
 
 #### 4.1. Language links navigate by URL and clicking Back reverts to browser language
 
-**File:** `e2e/locale/language-link-navigation.spec.ts`
+**File:** `e2e/locale/locale.spec.ts`
 
 **Steps:**
   1. In a context with locale 'en-US' and timezoneId 'UTC', navigate to /locale.

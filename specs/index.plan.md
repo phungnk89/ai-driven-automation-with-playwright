@@ -12,7 +12,7 @@ Test the index page at https://the-internet.herokuapp.com/, which is the directo
 
 #### 1.1. Initial page structure and example list
 
-**File:** `e2e/index/page-structure.spec.ts`
+**File:** `e2e/index/index.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/ (baseURL + '/').
@@ -34,7 +34,7 @@ Test the index page at https://the-internet.herokuapp.com/, which is the directo
 
 #### 1.2. Skip link appears on focus and jumps to content
 
-**File:** `e2e/index/skip-link.spec.ts`
+**File:** `e2e/index/index.spec.ts`
 
 **Steps:**
   1. Navigate to '/'.
@@ -49,7 +49,7 @@ Test the index page at https://the-internet.herokuapp.com/, which is the directo
 
 #### 1.3. Home link and footer links
 
-**File:** `e2e/index/header-footer-links.spec.ts`
+**File:** `e2e/index/index.spec.ts`
 
 **Steps:**
   1. Navigate to '/'.
@@ -68,7 +68,7 @@ Test the index page at https://the-internet.herokuapp.com/, which is the directo
 
 #### 2.1. Filter by example name is case-insensitive
 
-**File:** `e2e/index/filter-by-name.spec.ts`
+**File:** `e2e/index/index.spec.ts`
 
 **Steps:**
   1. Navigate to '/'.
@@ -84,7 +84,7 @@ Test the index page at https://the-internet.herokuapp.com/, which is the directo
 
 #### 2.2. Filter matches descriptions and literal substrings, not URLs
 
-**File:** `e2e/index/filter-description-substring.spec.ts`
+**File:** `e2e/index/index.spec.ts`
 
 **Steps:**
   1. Navigate to '/' and type 'scanners' into the filter.
@@ -102,7 +102,7 @@ Test the index page at https://the-internet.herokuapp.com/, which is the directo
 
 #### 2.3. Multi-word filter requires every word
 
-**File:** `e2e/index/filter-multi-word.spec.ts`
+**File:** `e2e/index/index.spec.ts`
 
 **Steps:**
   1. Navigate to '/' and type 'file download'.
@@ -117,7 +117,7 @@ Test the index page at https://the-internet.herokuapp.com/, which is the directo
 
 #### 2.4. No matches shows the empty-state message
 
-**File:** `e2e/index/filter-empty-state.spec.ts`
+**File:** `e2e/index/index.spec.ts`
 
 **Steps:**
   1. Navigate to '/' and type 'zzzz' into the filter.
@@ -131,7 +131,7 @@ Test the index page at https://the-internet.herokuapp.com/, which is the directo
 
 #### 2.5. Clearing the filter restores all examples
 
-**File:** `e2e/index/filter-clear.spec.ts`
+**File:** `e2e/index/index.spec.ts`
 
 **Steps:**
   1. Navigate to '/' and type 'zzzz' so the empty state is shown.
@@ -147,7 +147,7 @@ Test the index page at https://the-internet.herokuapp.com/, which is the directo
 
 #### 2.6. Filter does not submit and resets on reload
 
-**File:** `e2e/index/filter-reload-enter.spec.ts`
+**File:** `e2e/index/index.spec.ts`
 
 **Steps:**
   1. Navigate to '/' and type 'auth' into the filter.
@@ -165,7 +165,7 @@ Test the index page at https://the-internet.herokuapp.com/, which is the directo
 
 #### 3.1. Open an example from the filtered list
 
-**File:** `e2e/index/filtered-navigation.spec.ts`
+**File:** `e2e/index/index.spec.ts`
 
 **Steps:**
   1. Navigate to '/' and type 'A/B' into the filter.

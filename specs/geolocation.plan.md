@@ -12,7 +12,7 @@ Test the Geolocation page at https://the-internet.herokuapp.com/geolocation. Pag
 
 #### 1.1. Initial page state
 
-**File:** `e2e/geolocation/initial-state.spec.ts`
+**File:** `e2e/geolocation/geolocation.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/geolocation in a fresh context with no geolocation permission granted.
@@ -26,7 +26,7 @@ Test the Geolocation page at https://the-internet.herokuapp.com/geolocation. Pag
 
 #### 1.2. Without permission the button leaves the prompt unchanged
 
-**File:** `e2e/geolocation/permission-not-granted.spec.ts`
+**File:** `e2e/geolocation/geolocation.spec.ts`
 
 **Steps:**
   1. Navigate to /geolocation in a fresh context without any geolocation permission.
@@ -40,7 +40,7 @@ Test the Geolocation page at https://the-internet.herokuapp.com/geolocation. Pag
 
 #### 1.3. Permission granted without configured coordinates leaves the prompt unchanged
 
-**File:** `e2e/geolocation/permission-without-coordinates.spec.ts`
+**File:** `e2e/geolocation/geolocation.spec.ts`
 
 **Steps:**
   1. Create a fresh context with permissions ['geolocation'] and no geolocation coordinates configured, then navigate to /geolocation.
@@ -56,7 +56,7 @@ Test the Geolocation page at https://the-internet.herokuapp.com/geolocation. Pag
 
 #### 2.1. Granted permission with custom coordinates displays latitude, longitude and map link
 
-**File:** `e2e/geolocation/custom-coordinates.spec.ts`
+**File:** `e2e/geolocation/geolocation.spec.ts`
 
 **Steps:**
   1. Create a fresh context with permissions ['geolocation'] and geolocation { latitude: 52.52, longitude: 13.405 }, then navigate to /geolocation.
@@ -73,7 +73,7 @@ Test the Geolocation page at https://the-internet.herokuapp.com/geolocation. Pag
 
 #### 2.2. Zero coordinates are rendered and linked correctly
 
-**File:** `e2e/geolocation/zero-coordinates.spec.ts`
+**File:** `e2e/geolocation/geolocation.spec.ts`
 
 **Steps:**
   1. Create a fresh context with permissions ['geolocation'] and geolocation { latitude: 0, longitude: 0 }, then navigate to /geolocation.
@@ -85,7 +85,7 @@ Test the Geolocation page at https://the-internet.herokuapp.com/geolocation. Pag
 
 #### 2.3. Negative, fractional and extreme coordinates follow the configured position
 
-**File:** `e2e/geolocation/coordinate-variations.spec.ts`
+**File:** `e2e/geolocation/geolocation.spec.ts`
 
 **Steps:**
   1. Create a fresh context with permissions ['geolocation'] and geolocation { latitude: 0, longitude: 0 }, navigate to /geolocation and click 'Where am I?'.
@@ -102,7 +102,7 @@ Test the Geolocation page at https://the-internet.herokuapp.com/geolocation. Pag
 
 #### 2.4. Reloading clears the displayed coordinates
 
-**File:** `e2e/geolocation/reload-resets.spec.ts`
+**File:** `e2e/geolocation/geolocation.spec.ts`
 
 **Steps:**
   1. Create a fresh context with permissions ['geolocation'] and geolocation { latitude: 52.52, longitude: 13.405 }, navigate to /geolocation and click 'Where am I?'.
@@ -114,7 +114,7 @@ Test the Geolocation page at https://the-internet.herokuapp.com/geolocation. Pag
 
 #### 2.5. Revoking permission returns the page to the unchanged prompt state
 
-**File:** `e2e/geolocation/permission-revoked.spec.ts`
+**File:** `e2e/geolocation/geolocation.spec.ts`
 
 **Steps:**
   1. Create a fresh context with permissions ['geolocation'] and geolocation { latitude: 52.52, longitude: 13.405 }, navigate to /geolocation, click 'Where am I?' and confirm #lat-value shows '52.52'.

@@ -12,7 +12,7 @@ Test the Exit Intent page at https://the-internet.herokuapp.com/exit_intent. Pag
 
 #### 1.1. Initial page state and hidden modal markup
 
-**File:** `e2e/exit-intent/initial-state.spec.ts`
+**File:** `e2e/exit-intent/exit-intent.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/exit_intent and wait about 1 second without moving the mouse out of the viewport.
@@ -27,7 +27,7 @@ Test the Exit Intent page at https://the-internet.herokuapp.com/exit_intent. Pag
 
 #### 1.2. Leaving through the top of the viewport shows the modal
 
-**File:** `e2e/exit-intent/mouseleave-shows-modal.spec.ts`
+**File:** `e2e/exit-intent/exit-intent.spec.ts`
 
 **Steps:**
   1. Navigate to /exit_intent and confirm #ouibounce-modal is hidden.
@@ -40,7 +40,7 @@ Test the Exit Intent page at https://the-internet.herokuapp.com/exit_intent. Pag
 
 #### 1.3. Sensitivity boundary only triggers for clientY at or above 20
 
-**File:** `e2e/exit-intent/sensitivity-boundary.spec.ts`
+**File:** `e2e/exit-intent/exit-intent.spec.ts`
 
 **Steps:**
   1. Navigate to /exit_intent and dispatch mouseleave with clientY 21 on document.documentElement, then dispatch mouseleave with clientY 100.
@@ -53,7 +53,7 @@ Test the Exit Intent page at https://the-internet.herokuapp.com/exit_intent. Pag
 
 #### 1.4. Clicking inside the modal does not dismiss it
 
-**File:** `e2e/exit-intent/inside-click-keeps-open.spec.ts`
+**File:** `e2e/exit-intent/exit-intent.spec.ts`
 
 **Steps:**
   1. Navigate to /exit_intent and trigger the modal via mouseleave (clientY 0 or mouse move to y=-5).
@@ -66,7 +66,7 @@ Test the Exit Intent page at https://the-internet.herokuapp.com/exit_intent. Pag
 
 #### 1.5. Close control dismisses the modal and disables further triggers in the same page load
 
-**File:** `e2e/exit-intent/close-dismisses.spec.ts`
+**File:** `e2e/exit-intent/exit-intent.spec.ts`
 
 **Steps:**
   1. Navigate to /exit_intent, trigger the modal via mouseleave, then click the text 'Close' in #ouibounce-modal .modal-footer.
@@ -79,7 +79,7 @@ Test the Exit Intent page at https://the-internet.herokuapp.com/exit_intent. Pag
 
 #### 1.6. Clicking the backdrop outside the modal dismisses it
 
-**File:** `e2e/exit-intent/outside-click-dismisses.spec.ts`
+**File:** `e2e/exit-intent/exit-intent.spec.ts`
 
 **Steps:**
   1. Navigate to /exit_intent, trigger the modal, and click on the underlay backdrop outside the 600x400 dialog (e.g. page.mouse.click(10, 300)).
@@ -91,7 +91,7 @@ Test the Exit Intent page at https://the-internet.herokuapp.com/exit_intent. Pag
 
 #### 1.7. Reload resets the modal and it can be triggered again despite the cookie
 
-**File:** `e2e/exit-intent/reload-retriggers.spec.ts`
+**File:** `e2e/exit-intent/exit-intent.spec.ts`
 
 **Steps:**
   1. Navigate to /exit_intent, trigger the modal, click 'Close', then reload the page.
@@ -103,7 +103,7 @@ Test the Exit Intent page at https://the-internet.herokuapp.com/exit_intent. Pag
 
 #### 1.8. Escape key and non-semantic Close control
 
-**File:** `e2e/exit-intent/escape-and-semantics.spec.ts`
+**File:** `e2e/exit-intent/exit-intent.spec.ts`
 
 **Steps:**
   1. Navigate to /exit_intent, trigger the modal, then press Escape.

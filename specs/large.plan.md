@@ -19,7 +19,7 @@ Playwright notes: ids containing dots must be escaped in CSS selectors (`#siblin
 
 #### 1.1. Initial page structure and headings
 
-**File:** `e2e/large/initial-structure.spec.ts`
+**File:** `e2e/large/large.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/large.
@@ -36,7 +36,7 @@ Playwright notes: ids containing dots must be escaped in CSS selectors (`#siblin
 
 #### 1.2. No Siblings is nested 50 div levels deep under its parent
 
-**File:** `e2e/large/no-siblings-depth.spec.ts`
+**File:** `e2e/large/large.spec.ts`
 
 **Steps:**
   1. Navigate to /large.
@@ -53,7 +53,7 @@ Playwright notes: ids containing dots must be escaped in CSS selectors (`#siblin
 
 #### 2.1. Siblings section contains 150 sequential sibling ids across 50 tiers
 
-**File:** `e2e/large/siblings-inventory.spec.ts`
+**File:** `e2e/large/large.spec.ts`
 
 **Steps:**
   1. Navigate to /large.
@@ -68,7 +68,7 @@ Playwright notes: ids containing dots must be escaped in CSS selectors (`#siblin
 
 #### 2.2. Sibling tiers are deeply nested parent chains
 
-**File:** `e2e/large/siblings-nesting.spec.ts`
+**File:** `e2e/large/large.spec.ts`
 
 **Steps:**
   1. Navigate to /large.
@@ -90,7 +90,7 @@ Playwright notes: ids containing dots must be escaped in CSS selectors (`#siblin
 
 #### 2.3. Out-of-range sibling lookups match nothing
 
-**File:** `e2e/large/siblings-boundaries.spec.ts`
+**File:** `e2e/large/large.spec.ts`
 
 **Steps:**
   1. Navigate to /large.
@@ -110,7 +110,7 @@ Playwright notes: ids containing dots must be escaped in CSS selectors (`#siblin
 
 #### 3.1. Table has 50 labelled header cells wrapped deeply
 
-**File:** `e2e/large/table-headers.spec.ts`
+**File:** `e2e/large/large.spec.ts`
 
 **Steps:**
   1. Navigate to /large.
@@ -127,7 +127,7 @@ Playwright notes: ids containing dots must be escaped in CSS selectors (`#siblin
 
 #### 3.2. Table body contains 50 rows and 2500 numbered cells
 
-**File:** `e2e/large/table-body.spec.ts`
+**File:** `e2e/large/large.spec.ts`
 
 **Steps:**
   1. Navigate to /large.
@@ -146,7 +146,7 @@ Playwright notes: ids containing dots must be escaped in CSS selectors (`#siblin
 
 #### 3.3. Table cell lookups work by role and class at the boundaries
 
-**File:** `e2e/large/table-targeting.spec.ts`
+**File:** `e2e/large/large.spec.ts`
 
 **Steps:**
   1. Navigate to /large.
@@ -171,7 +171,7 @@ Playwright notes: ids containing dots must be escaped in CSS selectors (`#siblin
 
 #### 4.1. Reload preserves all deep DOM counts consistently
 
-**File:** `e2e/large/reload-stability.spec.ts`
+**File:** `e2e/large/large.spec.ts`
 
 **Steps:**
   1. Navigate to /large and record counts.

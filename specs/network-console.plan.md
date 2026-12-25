@@ -22,7 +22,7 @@ Playwright notes (live-verified unless marked API guidance): attach `page.on('co
 
 #### 1.1. Initial page state
 
-**File:** `e2e/network-console/initial-state.spec.ts`
+**File:** `e2e/network-console/network-console.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/network_console and keep the main response.
@@ -44,7 +44,7 @@ Playwright notes (live-verified unless marked API guidance): attach `page.on('co
 
 #### 1.2. Fetch JSON sends a request and logs the parsed response
 
-**File:** `e2e/network-console/fetch-json.spec.ts`
+**File:** `e2e/network-console/network-console.spec.ts`
 
 **Steps:**
   1. Navigate to /network_console.
@@ -60,7 +60,7 @@ Playwright notes (live-verified unless marked API guidance): attach `page.on('co
 
 #### 1.3. Repeated fetches append one log entry per click
 
-**File:** `e2e/network-console/fetch-json-repeated.spec.ts`
+**File:** `e2e/network-console/network-console.spec.ts`
 
 **Steps:**
   1. Navigate to /network_console.
@@ -74,7 +74,7 @@ Playwright notes (live-verified unless marked API guidance): attach `page.on('co
 
 #### 1.4. Failing request (HTTP 500) is logged without a page error
 
-**File:** `e2e/network-console/fetch-error-500.spec.ts`
+**File:** `e2e/network-console/network-console.spec.ts`
 
 **Steps:**
   1. Navigate to /network_console and start collecting `page.on('pageerror')` events and console messages.
@@ -90,7 +90,7 @@ Playwright notes (live-verified unless marked API guidance): attach `page.on('co
 
 #### 1.5. Different buttons accumulate event log entries in click order
 
-**File:** `e2e/network-console/event-log-order.spec.ts`
+**File:** `e2e/network-console/network-console.spec.ts`
 
 **Steps:**
   1. Navigate to /network_console.
@@ -109,7 +109,7 @@ Playwright notes (live-verified unless marked API guidance): attach `page.on('co
 
 #### 2.1. Log to the console emits log, warning and error messages
 
-**File:** `e2e/network-console/log-to-console.spec.ts`
+**File:** `e2e/network-console/network-console.spec.ts`
 
 **Steps:**
   1. Navigate to /network_console and attach a `page.on('console')` listener before clicking.
@@ -124,7 +124,7 @@ Playwright notes (live-verified unless marked API guidance): attach `page.on('co
 
 #### 2.2. Throwing a JavaScript error raises pageerror and logs an uncaught error
 
-**File:** `e2e/network-console/throw-error.spec.ts`
+**File:** `e2e/network-console/network-console.spec.ts`
 
 **Steps:**
   1. Navigate to /network_console and start collecting `pageerror` events and console messages before any click.
@@ -141,7 +141,7 @@ Playwright notes (live-verified unless marked API guidance): attach `page.on('co
 
 #### 2.3. CSP violation appends the image and logs the violation
 
-**File:** `e2e/network-console/csp-violation.spec.ts`
+**File:** `e2e/network-console/network-console.spec.ts`
 
 **Steps:**
   1. Navigate to /network_console and start collecting console messages and `pageerror` events.
@@ -156,7 +156,7 @@ Playwright notes (live-verified unless marked API guidance): attach `page.on('co
 
 #### 2.4. Reloading clears the event log and restores the initial page
 
-**File:** `e2e/network-console/reload-clears-log.spec.ts`
+**File:** `e2e/network-console/network-console.spec.ts`
 
 **Steps:**
   1. Navigate to /network_console, wait for `/network_console/data` while clicking `#fetch-json`, then click `#log-console` and await the log item.

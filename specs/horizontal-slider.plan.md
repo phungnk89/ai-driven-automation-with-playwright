@@ -12,7 +12,7 @@ Test the Horizontal Slider page at https://the-internet.herokuapp.com/horizontal
 
 #### 1.1. Initial page state
 
-**File:** `e2e/horizontal-slider/initial-state.spec.ts`
+**File:** `e2e/horizontal-slider/horizontal-slider.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/horizontal_slider.
@@ -28,7 +28,7 @@ Test the Horizontal Slider page at https://the-internet.herokuapp.com/horizontal
 
 #### 1.2. Arrow keys step the slider by 0.5 after clicking it
 
-**File:** `e2e/horizontal-slider/arrow-keys.spec.ts`
+**File:** `e2e/horizontal-slider/horizontal-slider.spec.ts`
 
 **Steps:**
   1. Navigate to /horizontal_slider and click the mouse at the center of the range input's bounding box.
@@ -42,7 +42,7 @@ Test the Horizontal Slider page at https://the-internet.herokuapp.com/horizontal
 
 #### 1.3. Home, End and boundary clamping at 0 and 5
 
-**File:** `e2e/horizontal-slider/boundaries.spec.ts`
+**File:** `e2e/horizontal-slider/horizontal-slider.spec.ts`
 
 **Steps:**
   1. Navigate to /horizontal_slider, click the center of the range input and confirm the value is '2.5'.
@@ -60,7 +60,7 @@ Test the Horizontal Slider page at https://the-internet.herokuapp.com/horizontal
 
 #### 1.4. PageUp, PageDown, ArrowUp and ArrowDown keys
 
-**File:** `e2e/horizontal-slider/other-keys.spec.ts`
+**File:** `e2e/horizontal-slider/horizontal-slider.spec.ts`
 
 **Steps:**
   1. Navigate to /horizontal_slider and click at the left edge of the range input (fraction 0 of its bounding box) so the value stays '0' and the input is focused.
@@ -76,7 +76,7 @@ Test the Horizontal Slider page at https://the-internet.herokuapp.com/horizontal
 
 #### 1.5. Programmatic focus enables keyboard control without changing the initial value
 
-**File:** `e2e/horizontal-slider/focus-keyboard.spec.ts`
+**File:** `e2e/horizontal-slider/horizontal-slider.spec.ts`
 
 **Steps:**
   1. Navigate to /horizontal_slider and focus the range input directly (locator.focus()) without clicking or dragging.
@@ -92,7 +92,7 @@ Test the Horizontal Slider page at https://the-internet.herokuapp.com/horizontal
 
 #### 2.1. Mouse clicks at different positions map to expected values
 
-**File:** `e2e/horizontal-slider/click-positions.spec.ts`
+**File:** `e2e/horizontal-slider/horizontal-slider.spec.ts`
 
 **Steps:**
   1. For each fraction in [0, 0.1, 0.25, 0.5, 0.75, 0.9], start from a fresh navigation to /horizontal_slider, get the range input's bounding box and click at x = box.x + box.width * fraction, y = center of the box.
@@ -107,7 +107,7 @@ Test the Horizontal Slider page at https://the-internet.herokuapp.com/horizontal
 
 #### 2.2. Dragging updates the value during the drag and the readout on release
 
-**File:** `e2e/horizontal-slider/drag.spec.ts`
+**File:** `e2e/horizontal-slider/horizontal-slider.spec.ts`
 
 **Steps:**
   1. Navigate to /horizontal_slider and get the range input's bounding box.
@@ -123,7 +123,7 @@ Test the Horizontal Slider page at https://the-internet.herokuapp.com/horizontal
 
 #### 2.3. Display formatting across the full range has no trailing zeros
 
-**File:** `e2e/horizontal-slider/value-formatting.spec.ts`
+**File:** `e2e/horizontal-slider/horizontal-slider.spec.ts`
 
 **Steps:**
   1. Navigate to /horizontal_slider, focus the range input and press ArrowRight ten times, recording input value and #range after each press.
@@ -134,7 +134,7 @@ Test the Horizontal Slider page at https://the-internet.herokuapp.com/horizontal
 
 #### 2.4. Input and change events fire for keyboard and click interactions
 
-**File:** `e2e/horizontal-slider/events.spec.ts`
+**File:** `e2e/horizontal-slider/horizontal-slider.spec.ts`
 
 **Steps:**
   1. Navigate to /horizontal_slider, attach input and change listeners that record each event with the input's value, focus the range input and press ArrowRight.
@@ -149,7 +149,7 @@ Test the Horizontal Slider page at https://the-internet.herokuapp.com/horizontal
 
 #### 2.5. Reloading resets the slider and readout
 
-**File:** `e2e/horizontal-slider/reload-reset.spec.ts`
+**File:** `e2e/horizontal-slider/horizontal-slider.spec.ts`
 
 **Steps:**
   1. Navigate to /horizontal_slider and click the center of the range input.

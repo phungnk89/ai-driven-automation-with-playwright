@@ -12,7 +12,7 @@ Test the Floating Menu page at https://the-internet.herokuapp.com/floating_menu.
 
 #### 1.1. Initial page layout and menu structure
 
-**File:** `e2e/floating-menu/initial-state.spec.ts`
+**File:** `e2e/floating-menu/floating-menu.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/floating_menu.
@@ -28,7 +28,7 @@ Test the Floating Menu page at https://the-internet.herokuapp.com/floating_menu.
 
 #### 1.2. Menu stays pinned near viewport top while scrolling down
 
-**File:** `e2e/floating-menu/sticky-on-scroll.spec.ts`
+**File:** `e2e/floating-menu/floating-menu.spec.ts`
 
 **Steps:**
   1. Navigate to /floating_menu and record the menu bounding box at scrollY 0.
@@ -45,7 +45,7 @@ Test the Floating Menu page at https://the-internet.herokuapp.com/floating_menu.
 
 #### 1.3. Menu stays visible at maximum scroll and restores at top
 
-**File:** `e2e/floating-menu/scroll-boundaries.spec.ts`
+**File:** `e2e/floating-menu/floating-menu.spec.ts`
 
 **Steps:**
   1. Navigate to /floating_menu and scroll to the very bottom (window.scrollTo(0, document.documentElement.scrollHeight)).
@@ -59,7 +59,7 @@ Test the Floating Menu page at https://the-internet.herokuapp.com/floating_menu.
 
 #### 1.4. Real mouse wheel scrolling keeps the menu floating
 
-**File:** `e2e/floating-menu/mouse-wheel-scroll.spec.ts`
+**File:** `e2e/floating-menu/floating-menu.spec.ts`
 
 **Steps:**
   1. Navigate to /floating_menu and move the mouse over the page content, then call page.mouse.wheel(0, 1200).
@@ -72,7 +72,7 @@ Test the Floating Menu page at https://the-internet.herokuapp.com/floating_menu.
 
 #### 1.5. Menu link clicks update the hash without scrolling the page
 
-**File:** `e2e/floating-menu/link-clicks-hash.spec.ts`
+**File:** `e2e/floating-menu/floating-menu.spec.ts`
 
 **Steps:**
   1. Navigate to /floating_menu, scroll to y=1200, wait for the menu to stick, then click 'News' in #menu.
@@ -86,7 +86,7 @@ Test the Floating Menu page at https://the-internet.herokuapp.com/floating_menu.
 
 #### 1.6. Direct hash URL and keyboard activation
 
-**File:** `e2e/floating-menu/hash-and-keyboard.spec.ts`
+**File:** `e2e/floating-menu/floating-menu.spec.ts`
 
 **Steps:**
   1. Navigate directly to https://the-internet.herokuapp.com/floating_menu#about.
@@ -99,7 +99,7 @@ Test the Floating Menu page at https://the-internet.herokuapp.com/floating_menu.
 
 #### 1.7. Resizing the desktop viewport keeps the menu usable
 
-**File:** `e2e/floating-menu/resize-reposition.spec.ts`
+**File:** `e2e/floating-menu/floating-menu.spec.ts`
 
 **Steps:**
   1. Navigate to /floating_menu at 1280x720, scroll to y=1225 and verify the menu is pinned.
@@ -114,7 +114,7 @@ Test the Floating Menu page at https://the-internet.herokuapp.com/floating_menu.
 
 #### 1.8. Narrow 375x667 viewport wraps the menu without horizontal overflow
 
-**File:** `e2e/floating-menu/narrow-viewport.spec.ts`
+**File:** `e2e/floating-menu/floating-menu.spec.ts`
 
 **Steps:**
   1. Set viewport to 375x667, navigate to /floating_menu and inspect #menu.

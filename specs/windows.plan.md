@@ -14,7 +14,7 @@ Playwright notes (live-verified in headless Chromium unless marked API guidance)
 
 #### 1.1. Initial page state
 
-**File:** `e2e/windows/initial-state.spec.ts`
+**File:** `e2e/windows/windows.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/windows.
@@ -29,7 +29,7 @@ Playwright notes (live-verified in headless Chromium unless marked API guidance)
 
 #### 1.2. Clicking "Click Here" opens a new window
 
-**File:** `e2e/windows/click-opens-new-window.spec.ts`
+**File:** `e2e/windows/windows.spec.ts`
 
 **Steps:**
   1. Navigate to /windows and start waiting for a new page with `context.waitForEvent('page')` (or `page.waitForEvent('popup')`).
@@ -46,7 +46,7 @@ Playwright notes (live-verified in headless Chromium unless marked API guidance)
 
 #### 1.3. Opened window is standalone with no history or links
 
-**File:** `e2e/windows/new-window-standalone.spec.ts`
+**File:** `e2e/windows/windows.spec.ts`
 
 **Steps:**
   1. Navigate to /windows, prepare `context.waitForEvent('page')`, click "Click Here", and await the new page.
@@ -61,7 +61,7 @@ Playwright notes (live-verified in headless Chromium unless marked API guidance)
 
 #### 1.4. Multiple clicks open multiple independent windows
 
-**File:** `e2e/windows/multiple-new-windows.spec.ts`
+**File:** `e2e/windows/windows.spec.ts`
 
 **Steps:**
   1. Navigate to /windows.
@@ -81,7 +81,7 @@ Playwright notes (live-verified in headless Chromium unless marked API guidance)
 
 #### 1.5. Closing the new window leaves the original page usable and able to reopen
 
-**File:** `e2e/windows/close-and-reopen.spec.ts`
+**File:** `e2e/windows/windows.spec.ts`
 
 **Steps:**
   1. Navigate to /windows, click "Click Here" while waiting for the new page, and await the new page.
@@ -97,7 +97,7 @@ Playwright notes (live-verified in headless Chromium unless marked API guidance)
 
 #### 1.6. Direct navigation to /windows/new renders the new window page
 
-**File:** `e2e/windows/direct-new-page.spec.ts`
+**File:** `e2e/windows/windows.spec.ts`
 
 **Steps:**
   1. Navigate directly to https://the-internet.herokuapp.com/windows/new (baseURL + /windows/new).
@@ -112,7 +112,7 @@ Playwright notes (live-verified in headless Chromium unless marked API guidance)
 
 #### 1.7. Keyboard activation of the link opens a new window
 
-**File:** `e2e/windows/keyboard-opens-new-window.spec.ts`
+**File:** `e2e/windows/windows.spec.ts`
 
 **Steps:**
   1. Navigate to /windows and focus the "Click Here" link.

@@ -12,7 +12,7 @@ Test the Responsive Layout page at https://the-internet.herokuapp.com/responsive
 
 #### 1.1. Desktop layout at 1280px
 
-**File:** `e2e/responsive/responsive-desktop-initial.spec.ts`
+**File:** `e2e/responsive/responsive.spec.ts`
 
 **Steps:**
   1. Set viewport to 1280x800, then navigate to https://the-internet.herokuapp.com/responsive.
@@ -31,7 +31,7 @@ Test the Responsive Layout page at https://the-internet.herokuapp.com/responsive
 
 #### 1.2. Mobile layout at 375px
 
-**File:** `e2e/responsive/responsive-mobile-initial.spec.ts`
+**File:** `e2e/responsive/responsive.spec.ts`
 
 **Steps:**
   1. Set viewport to 375x800, then navigate to https://the-internet.herokuapp.com/responsive.
@@ -49,7 +49,7 @@ Test the Responsive Layout page at https://the-internet.herokuapp.com/responsive
 
 #### 1.3. Breakpoint boundary at 640px and 641px
 
-**File:** `e2e/responsive/responsive-breakpoint-boundary.spec.ts`
+**File:** `e2e/responsive/responsive.spec.ts`
 
 **Steps:**
   1. Set viewport to 640x800 and navigate to https://the-internet.herokuapp.com/responsive.
@@ -67,7 +67,7 @@ Test the Responsive Layout page at https://the-internet.herokuapp.com/responsive
 
 #### 1.4. Mobile menu toggle opens and closes the navigation
 
-**File:** `e2e/responsive/responsive-mobile-menu-toggle.spec.ts`
+**File:** `e2e/responsive/responsive.spec.ts`
 
 **Steps:**
   1. Set viewport to 375x800, navigate to https://the-internet.herokuapp.com/responsive, and verify initial state.
@@ -86,7 +86,7 @@ Test the Responsive Layout page at https://the-internet.herokuapp.com/responsive
 
 #### 1.5. Mobile nav link click updates result and closes the menu
 
-**File:** `e2e/responsive/responsive-mobile-nav-click.spec.ts`
+**File:** `e2e/responsive/responsive.spec.ts`
 
 **Steps:**
   1. Set viewport to 375x800, navigate to https://the-internet.herokuapp.com/responsive, and click `#menu-toggle`.
@@ -103,7 +103,7 @@ Test the Responsive Layout page at https://the-internet.herokuapp.com/responsive
 
 #### 1.6. Desktop nav links update result without navigation
 
-**File:** `e2e/responsive/responsive-desktop-nav-click.spec.ts`
+**File:** `e2e/responsive/responsive.spec.ts`
 
 **Steps:**
   1. Set viewport to 1280x800 and navigate to https://the-internet.herokuapp.com/responsive.
@@ -120,7 +120,7 @@ Test the Responsive Layout page at https://the-internet.herokuapp.com/responsive
 
 #### 1.7. Across multiple viewport widths, layout switches only at 640px
 
-**File:** `e2e/responsive/responsive-widths-matrix.spec.ts`
+**File:** `e2e/responsive/responsive.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/responsive at 1280x800.
@@ -138,7 +138,7 @@ Test the Responsive Layout page at https://the-internet.herokuapp.com/responsive
 
 #### 1.8. Reload resets navigation result and menu state
 
-**File:** `e2e/responsive/responsive-reload-reset.spec.ts`
+**File:** `e2e/responsive/responsive.spec.ts`
 
 **Steps:**
   1. Set viewport to 375x800, navigate to https://the-internet.herokuapp.com/responsive, open the menu, and click 'Pricing'.
@@ -155,7 +155,7 @@ Test the Responsive Layout page at https://the-internet.herokuapp.com/responsive
 
 #### 1.9. Resizing with the mobile menu open preserves the open state
 
-**File:** `e2e/responsive/responsive-resize-open-menu.spec.ts`
+**File:** `e2e/responsive/responsive.spec.ts`
 
 **Steps:**
   1. Set viewport to 375x800, navigate to https://the-internet.herokuapp.com/responsive, and click `#menu-toggle`.

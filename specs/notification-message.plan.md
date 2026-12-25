@@ -18,7 +18,7 @@ Playwright notes (live-verified unless marked API guidance): use `await page.got
 
 #### 1.1. Navigating to /notification_message redirects and shows a notification
 
-**File:** `e2e/notification-message/initial-notification.spec.ts`
+**File:** `e2e/notification-message/notification-message.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/notification_message.
@@ -35,7 +35,7 @@ Playwright notes (live-verified unless marked API guidance): use `await page.got
 
 #### 1.2. Message is always one of the two expected notices across loads
 
-**File:** `e2e/notification-message/message-randomness-set.spec.ts`
+**File:** `e2e/notification-message/notification-message.spec.ts`
 
 **Steps:**
   1. Navigate to /notification_message and read the notice text.
@@ -49,7 +49,7 @@ Playwright notes (live-verified unless marked API guidance): use `await page.got
 
 #### 1.3. Direct visit to /notification_message_rendered without a flash shows no notice
 
-**File:** `e2e/notification-message/direct-rendered-no-notice.spec.ts`
+**File:** `e2e/notification-message/notification-message.spec.ts`
 
 **Steps:**
   1. In a fresh browser context, navigate directly to https://the-internet.herokuapp.com/notification_message_rendered.
@@ -65,7 +65,7 @@ Playwright notes (live-verified unless marked API guidance): use `await page.got
 
 #### 2.1. Clicking "Click here" loads a new notification
 
-**File:** `e2e/notification-message/click-here-loads-new-message.spec.ts`
+**File:** `e2e/notification-message/notification-message.spec.ts`
 
 **Steps:**
   1. Navigate to /notification_message and confirm one notice is visible.
@@ -79,7 +79,7 @@ Playwright notes (live-verified unless marked API guidance): use `await page.got
 
 #### 2.2. Repeated "Click here" clicks always leave a single valid notice
 
-**File:** `e2e/notification-message/repeated-click-here.spec.ts`
+**File:** `e2e/notification-message/notification-message.spec.ts`
 
 **Steps:**
   1. Navigate to /notification_message.
@@ -94,7 +94,7 @@ Playwright notes (live-verified unless marked API guidance): use `await page.got
 
 #### 2.3. Plain reload clears the displayed notification
 
-**File:** `e2e/notification-message/reload-clears-notice.spec.ts`
+**File:** `e2e/notification-message/notification-message.spec.ts`
 
 **Steps:**
   1. Navigate to /notification_message.
@@ -112,7 +112,7 @@ Playwright notes (live-verified unless marked API guidance): use `await page.got
 
 #### 3.1. Close link dismisses the notification without leaving the page
 
-**File:** `e2e/notification-message/close-dismisses-notice.spec.ts`
+**File:** `e2e/notification-message/notification-message.spec.ts`
 
 **Steps:**
   1. Navigate to /notification_message.
@@ -126,7 +126,7 @@ Playwright notes (live-verified unless marked API guidance): use `await page.got
 
 #### 3.2. After dismissing, clicking "Click here" shows a new notification
 
-**File:** `e2e/notification-message/dismiss-then-new-message.spec.ts`
+**File:** `e2e/notification-message/notification-message.spec.ts`
 
 **Steps:**
   1. Navigate to /notification_message and dismiss the notice by clicking `#flash a.close`.
@@ -139,7 +139,7 @@ Playwright notes (live-verified unless marked API guidance): use `await page.got
 
 #### 3.3. Dismissal remains cleared across a reload
 
-**File:** `e2e/notification-message/dismiss-then-reload.spec.ts`
+**File:** `e2e/notification-message/notification-message.spec.ts`
 
 **Steps:**
   1. Navigate to /notification_message and click `#flash a.close`, then wait until `#flash` is removed from the DOM.

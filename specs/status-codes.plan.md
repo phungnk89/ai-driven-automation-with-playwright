@@ -33,7 +33,7 @@ Playwright notes: `page.goto('/status_codes/404')` and `page.goto('/status_codes
 
 #### 1.1. Initial page state and status code links
 
-**File:** `e2e/status-codes/initial-state.spec.ts`
+**File:** `e2e/status-codes/status-codes.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/status_codes (baseURL + /status_codes) and keep the main response.
@@ -60,7 +60,7 @@ Playwright notes: `page.goto('/status_codes/404')` and `page.goto('/status_codes
 
 #### 2.1. The 200 link returns HTTP 200 and shows the success message
 
-**File:** `e2e/status-codes/follow-200-link.spec.ts`
+**File:** `e2e/status-codes/status-codes.spec.ts`
 
 **Steps:**
   1. Navigate to /status_codes.
@@ -79,7 +79,7 @@ Playwright notes: `page.goto('/status_codes/404')` and `page.goto('/status_codes
 
 #### 2.2. The 301 link returns HTTP 301 without redirecting
 
-**File:** `e2e/status-codes/follow-301-link.spec.ts`
+**File:** `e2e/status-codes/status-codes.spec.ts`
 
 **Steps:**
   1. Navigate to /status_codes.
@@ -98,7 +98,7 @@ Playwright notes: `page.goto('/status_codes/404')` and `page.goto('/status_codes
 
 #### 2.3. The 404 link returns HTTP 404 and shows the not-found message
 
-**File:** `e2e/status-codes/follow-404-link.spec.ts`
+**File:** `e2e/status-codes/status-codes.spec.ts`
 
 **Steps:**
   1. Navigate to /status_codes.
@@ -117,7 +117,7 @@ Playwright notes: `page.goto('/status_codes/404')` and `page.goto('/status_codes
 
 #### 2.4. The 500 link returns HTTP 500 and shows the server-error message
 
-**File:** `e2e/status-codes/follow-500-link.spec.ts`
+**File:** `e2e/status-codes/status-codes.spec.ts`
 
 **Steps:**
   1. Navigate to /status_codes, registering a console listener before clicking.
@@ -137,7 +137,7 @@ Playwright notes: `page.goto('/status_codes/404')` and `page.goto('/status_codes
 
 #### 2.5. Direct navigation and reload keep the matching HTTP status response
 
-**File:** `e2e/status-codes/direct-navigation-and-reload.spec.ts`
+**File:** `e2e/status-codes/status-codes.spec.ts`
 
 **Steps:**
   1. For each code in [200, 301, 404, 500], navigate directly to `https://the-internet.herokuapp.com/status_codes/<code>` with `page.goto` (no clicking).
@@ -160,7 +160,7 @@ Playwright notes: `page.goto('/status_codes/404')` and `page.goto('/status_codes
 
 #### 3.1. Unlisted numeric codes are echoed in both response status and page text
 
-**File:** `e2e/status-codes/unlisted-numeric-codes.spec.ts`
+**File:** `e2e/status-codes/status-codes.spec.ts`
 
 **Steps:**
   1. Navigate directly to https://the-internet.herokuapp.com/status_codes/418.
@@ -176,7 +176,7 @@ Playwright notes: `page.goto('/status_codes/404')` and `page.goto('/status_codes
 
 #### 3.2. A non-numeric code path returns the platform error page
 
-**File:** `e2e/status-codes/non-numeric-code-path.spec.ts`
+**File:** `e2e/status-codes/status-codes.spec.ts`
 
 **Steps:**
   1. Navigate directly to https://the-internet.herokuapp.com/status_codes/abc and keep the response.

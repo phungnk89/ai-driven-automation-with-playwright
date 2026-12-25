@@ -22,7 +22,7 @@ Focus, edge keys and reset (verified live): pressing Tab while the listbox is op
 
 #### 1.1. Initial state of the custom dropdown
 
-**File:** `e2e/custom-dropdown/initial-state.spec.ts`
+**File:** `e2e/custom-dropdown/custom-dropdown.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/custom_dropdown.
@@ -45,7 +45,7 @@ Focus, edge keys and reset (verified live): pressing Tab while the listbox is op
 
 #### 1.2. Open and close the dropdown with the mouse
 
-**File:** `e2e/custom-dropdown/mouse-open-close.spec.ts`
+**File:** `e2e/custom-dropdown/custom-dropdown.spec.ts`
 
 **Steps:**
   1. Navigate to /custom_dropdown and click the combobox `getByRole('combobox', { name: 'Fruit' })`.
@@ -67,7 +67,7 @@ Focus, edge keys and reset (verified live): pressing Tab while the listbox is op
 
 #### 1.3. Select and change the fruit with the mouse
 
-**File:** `e2e/custom-dropdown/mouse-select.spec.ts`
+**File:** `e2e/custom-dropdown/custom-dropdown.spec.ts`
 
 **Steps:**
   1. Navigate to /custom_dropdown, click the combobox, then click `getByRole('option', { name: 'Banana' })`.
@@ -90,7 +90,7 @@ Focus, edge keys and reset (verified live): pressing Tab while the listbox is op
 
 #### 1.4. Open and close the dropdown with the keyboard
 
-**File:** `e2e/custom-dropdown/keyboard-open-close.spec.ts`
+**File:** `e2e/custom-dropdown/custom-dropdown.spec.ts`
 
 **Steps:**
   1. Navigate to /custom_dropdown, focus `getByRole('combobox', { name: 'Fruit' })`, and press ArrowDown.
@@ -116,7 +116,7 @@ Focus, edge keys and reset (verified live): pressing Tab while the listbox is op
 
 #### 1.5. Arrow navigation skips the disabled option and wraps
 
-**File:** `e2e/custom-dropdown/keyboard-navigation.spec.ts`
+**File:** `e2e/custom-dropdown/custom-dropdown.spec.ts`
 
 **Steps:**
   1. Navigate to /custom_dropdown, focus the combobox, and press ArrowDown to open the listbox.
@@ -135,7 +135,7 @@ Focus, edge keys and reset (verified live): pressing Tab while the listbox is op
 
 #### 1.6. Keyboard selection with Enter and Space, and Escape preserves selection
 
-**File:** `e2e/custom-dropdown/keyboard-select.spec.ts`
+**File:** `e2e/custom-dropdown/custom-dropdown.spec.ts`
 
 **Steps:**
   1. Navigate to /custom_dropdown, focus the combobox, press ArrowDown to open (active Apple), then press Enter.
@@ -166,7 +166,7 @@ Focus, edge keys and reset (verified live): pressing Tab while the listbox is op
 
 #### 1.7. Disabled "Cherry (out of stock)" option cannot be selected
 
-**File:** `e2e/custom-dropdown/disabled-option.spec.ts`
+**File:** `e2e/custom-dropdown/custom-dropdown.spec.ts`
 
 **Steps:**
   1. Navigate to /custom_dropdown, click the combobox, and inspect `getByRole('option', { name: 'Cherry (out of stock)' })`.
@@ -189,7 +189,7 @@ Focus, edge keys and reset (verified live): pressing Tab while the listbox is op
 
 #### 1.8. Focus behavior, unhandled keys and type-ahead
 
-**File:** `e2e/custom-dropdown/focus-unhandled-keys.spec.ts`
+**File:** `e2e/custom-dropdown/custom-dropdown.spec.ts`
 
 **Steps:**
   1. Navigate to /custom_dropdown and press Tab six times from the initial page load, recording the focused element each time.
@@ -214,7 +214,7 @@ Focus, edge keys and reset (verified live): pressing Tab while the listbox is op
 
 #### 1.9. Reload resets the dropdown state
 
-**File:** `e2e/custom-dropdown/reload-reset.spec.ts`
+**File:** `e2e/custom-dropdown/custom-dropdown.spec.ts`
 
 **Steps:**
   1. Navigate to /custom_dropdown, open the combobox, and click `getByRole('option', { name: 'Orange' })`.

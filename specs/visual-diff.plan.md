@@ -12,7 +12,7 @@ Test the Visual Differences page at https://the-internet.herokuapp.com/visual_di
 
 #### 1.1. Baseline page state and controls
 
-**File:** `e2e/visual-diff/initial-baseline.spec.ts`
+**File:** `e2e/visual-diff/visual-diff.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/visual_diff (no query parameters).
@@ -32,7 +32,7 @@ Test the Visual Differences page at https://the-internet.herokuapp.com/visual_di
 
 #### 1.2. Shift variant moves the button horizontally by the requested pixels
 
-**File:** `e2e/visual-diff/shift-variant.spec.ts`
+**File:** `e2e/visual-diff/visual-diff.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/visual_diff and record the button's left offset relative to `#card` (25px) and card width (352px).
@@ -45,7 +45,7 @@ Test the Visual Differences page at https://the-internet.herokuapp.com/visual_di
 
 #### 1.3. Shift boundaries, clamping, and invalid values
 
-**File:** `e2e/visual-diff/shift-boundaries.spec.ts`
+**File:** `e2e/visual-diff/visual-diff.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/visual_diff?shift=1.
@@ -62,7 +62,7 @@ Test the Visual Differences page at https://the-internet.herokuapp.com/visual_di
 
 #### 1.4. Colour variants including green baseline edge case
 
-**File:** `e2e/visual-diff/colour-variants.spec.ts`
+**File:** `e2e/visual-diff/visual-diff.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/visual_diff?color=red.
@@ -80,7 +80,7 @@ Test the Visual Differences page at https://the-internet.herokuapp.com/visual_di
 
 #### 1.5. Larger text variant and invalid font values
 
-**File:** `e2e/visual-diff/font-large.spec.ts`
+**File:** `e2e/visual-diff/visual-diff.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/visual_diff and record baseline title font-size (23px), paragraph font-size (16px) and card width (352px).
@@ -97,7 +97,7 @@ Test the Visual Differences page at https://the-internet.herokuapp.com/visual_di
 
 #### 1.6. Logo hidden variant and invalid values
 
-**File:** `e2e/visual-diff/logo-hidden.spec.ts`
+**File:** `e2e/visual-diff/visual-diff.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/visual_diff.
@@ -111,7 +111,7 @@ Test the Visual Differences page at https://the-internet.herokuapp.com/visual_di
 
 #### 1.7. Typo in heading variant and invalid values
 
-**File:** `e2e/visual-diff/typo-heading.spec.ts`
+**File:** `e2e/visual-diff/visual-diff.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/visual_diff.
@@ -130,7 +130,7 @@ Test the Visual Differences page at https://the-internet.herokuapp.com/visual_di
 
 #### 2.1. Multiple parameters combine and are reported in fixed order
 
-**File:** `e2e/visual-diff/combined-parameters.spec.ts`
+**File:** `e2e/visual-diff/visual-diff.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/visual_diff?shift=10&color=red.
@@ -150,7 +150,7 @@ Test the Visual Differences page at https://the-internet.herokuapp.com/visual_di
 
 #### 2.2. Variant links navigate and re-render the card
 
-**File:** `e2e/visual-diff/variant-link-navigation.spec.ts`
+**File:** `e2e/visual-diff/visual-diff.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/visual_diff.
@@ -170,7 +170,7 @@ Test the Visual Differences page at https://the-internet.herokuapp.com/visual_di
 
 #### 2.3. Same URL renders identically; duplicate parameters use the last value; card controls are inert
 
-**File:** `e2e/visual-diff/determinism-and-inert-controls.spec.ts`
+**File:** `e2e/visual-diff/visual-diff.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/visual_diff?shift=10&color=red and capture `#card` innerHTML and `#active-changes` text.

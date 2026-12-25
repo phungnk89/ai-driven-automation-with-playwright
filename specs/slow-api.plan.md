@@ -40,7 +40,7 @@ Playwright notes: attach request/response/console listeners and filter by URL co
 
 #### 1.1. Initial page state
 
-**File:** `e2e/slow-api/initial-state.spec.ts`
+**File:** `e2e/slow-api/slow-api.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/slow_api (baseURL + /slow_api), registering a request listener for URLs containing `/slow_api/data` before navigation.
@@ -64,7 +64,7 @@ Playwright notes: attach request/response/console listeners and filter by URL co
 
 #### 1.2. Default call succeeds and a second call resets the attempts list
 
-**File:** `e2e/slow-api/default-call-and-repeat.spec.ts`
+**File:** `e2e/slow-api/slow-api.spec.ts`
 
 **Steps:**
   1. Navigate to /slow_api and confirm defaults (`delay` 1000, `fail` 0, `status` 500, `retry` checked, `#status-text` "Not called yet").
@@ -90,7 +90,7 @@ Playwright notes: attach request/response/console listeners and filter by URL co
 
 #### 2.1. Fail once then succeed with retry enabled
 
-**File:** `e2e/slow-api/retry-then-succeed.spec.ts`
+**File:** `e2e/slow-api/slow-api.spec.ts`
 
 **Steps:**
   1. Navigate to /slow_api, fill `#delay` with "500", fill `#fail` with "1", keep `#status` at "500" and `#retry` checked.
@@ -110,7 +110,7 @@ Playwright notes: attach request/response/console listeners and filter by URL co
 
 #### 2.2. Retry disabled gives up after the first attempt
 
-**File:** `e2e/slow-api/retry-disabled-gives-up.spec.ts`
+**File:** `e2e/slow-api/slow-api.spec.ts`
 
 **Steps:**
   1. Navigate to /slow_api, fill `#delay` with "0", fill `#fail` with "2", and uncheck `#retry`.
@@ -128,7 +128,7 @@ Playwright notes: attach request/response/console listeners and filter by URL co
 
 #### 2.3. Retries are capped at three: failing five times gives up after four attempts
 
-**File:** `e2e/slow-api/retry-limit-gives-up.spec.ts`
+**File:** `e2e/slow-api/slow-api.spec.ts`
 
 **Steps:**
   1. Navigate to /slow_api, fill `#delay` with "0", fill `#fail` with "5", keep `#status` "500" and `#retry` checked.
@@ -147,7 +147,7 @@ Playwright notes: attach request/response/console listeners and filter by URL co
 
 #### 2.4. Service Unavailable (503) recovers on the fourth attempt
 
-**File:** `e2e/slow-api/retry-recovers-503.spec.ts`
+**File:** `e2e/slow-api/slow-api.spec.ts`
 
 **Steps:**
   1. Navigate to /slow_api, fill `#delay` with "0", fill `#fail` with "3" and select "503" in `#status`.
@@ -165,7 +165,7 @@ Playwright notes: attach request/response/console listeners and filter by URL co
 
 #### 2.5. Too Many Requests (429) exposes Retry-After and recovers on the third attempt
 
-**File:** `e2e/slow-api/retry-recovers-429.spec.ts`
+**File:** `e2e/slow-api/slow-api.spec.ts`
 
 **Steps:**
   1. Navigate to /slow_api, fill `#delay` with "0", fill `#fail` with "2" and select "429" in `#status`.
@@ -188,7 +188,7 @@ Playwright notes: attach request/response/console listeners and filter by URL co
 
 #### 3.1. Out-of-range delay and fail values block submission
 
-**File:** `e2e/slow-api/out-of-range-validation.spec.ts`
+**File:** `e2e/slow-api/slow-api.spec.ts`
 
 **Steps:**
   1. Navigate to /slow_api, register listeners for `/slow_api/data` requests, fill `#delay` with "6000" and click "Call the API".
@@ -208,7 +208,7 @@ Playwright notes: attach request/response/console listeners and filter by URL co
 
 #### 3.2. Step-mismatched delay is blocked; empty delay is submitted as zero
 
-**File:** `e2e/slow-api/delay-step-and-empty.spec.ts`
+**File:** `e2e/slow-api/slow-api.spec.ts`
 
 **Steps:**
   1. Navigate to /slow_api, start tracking `/slow_api/data` requests, fill `#delay` with "300" and click "Call the API".
@@ -225,7 +225,7 @@ Playwright notes: attach request/response/console listeners and filter by URL co
 
 #### 3.3. Maximum delay is honoured and reload restores defaults
 
-**File:** `e2e/slow-api/max-delay-and-reload.spec.ts`
+**File:** `e2e/slow-api/slow-api.spec.ts`
 
 **Steps:**
   1. Navigate to /slow_api, fill `#delay` with "5000", keep `#fail` "0", and confirm `#delay` validity is true (max boundary value accepted).

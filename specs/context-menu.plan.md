@@ -16,7 +16,7 @@ Playwright notes: always register `page.on('dialog', ...)` (or await `page.waitF
 
 #### 1.1. Initial page state and instruction paragraphs
 
-**File:** `e2e/context-menu/initial-state.spec.ts`
+**File:** `e2e/context-menu/context-menu.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/context_menu.
@@ -33,7 +33,7 @@ Playwright notes: always register `page.on('dialog', ...)` (or await `page.waitF
 
 #### 1.2. Hot-spot box geometry, styling, and markup
 
-**File:** `e2e/context-menu/hot-spot-markup.spec.ts`
+**File:** `e2e/context-menu/context-menu.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/context_menu and inspect div#hot-spot.
@@ -45,7 +45,7 @@ Playwright notes: always register `page.on('dialog', ...)` (or await `page.waitF
 
 #### 1.3. No dialog fires on load or reload and the box is not keyboard-focusable
 
-**File:** `e2e/context-menu/no-dialog-on-load.spec.ts`
+**File:** `e2e/context-menu/context-menu.spec.ts`
 
 **Steps:**
   1. Register a dialog listener, navigate to https://the-internet.herokuapp.com/context_menu, then reload the page and wait for load.
@@ -59,7 +59,7 @@ Playwright notes: always register `page.on('dialog', ...)` (or await `page.waitF
 
 #### 2.1. Right-click inside the box triggers an alert with the expected message
 
-**File:** `e2e/context-menu/right-click-alert.spec.ts`
+**File:** `e2e/context-menu/context-menu.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/context_menu and wait for the page to be ready, with a dialog listener attached.
@@ -71,7 +71,7 @@ Playwright notes: always register `page.on('dialog', ...)` (or await `page.waitF
 
 #### 2.2. Accepting or dismissing the alert leaves the page unchanged and alerts repeat
 
-**File:** `e2e/context-menu/repeated-right-clicks.spec.ts`
+**File:** `e2e/context-menu/context-menu.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/context_menu, set a JavaScript marker `window.__ctxMarker = 'kept'`, and attach a dialog handler that accepts every dialog.
@@ -85,7 +85,7 @@ Playwright notes: always register `page.on('dialog', ...)` (or await `page.waitF
 
 #### 2.3. Right-clicking any point inside the box, including its dashed border, triggers the alert
 
-**File:** `e2e/context-menu/inside-box-points.spec.ts`
+**File:** `e2e/context-menu/context-menu.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/context_menu, attach a dialog handler that records and accepts dialogs, and read the bounding box of div#hot-spot.
@@ -99,7 +99,7 @@ Playwright notes: always register `page.on('dialog', ...)` (or await `page.waitF
 
 #### 2.4. Right-clicking outside the box does not trigger an alert
 
-**File:** `e2e/context-menu/right-click-outside.spec.ts`
+**File:** `e2e/context-menu/context-menu.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/context_menu, attach a dialog listener, and read the bounding box of div#hot-spot.
@@ -110,7 +110,7 @@ Playwright notes: always register `page.on('dialog', ...)` (or await `page.waitF
 
 #### 2.5. Left-click and double-click inside the box do not trigger an alert
 
-**File:** `e2e/context-menu/left-and-double-click.spec.ts`
+**File:** `e2e/context-menu/context-menu.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/context_menu, attach a dialog listener, then left-click the center of div#hot-spot.
@@ -126,7 +126,7 @@ Playwright notes: always register `page.on('dialog', ...)` (or await `page.waitF
 
 #### 3.1. Header navigation works and returning to the page preserves the alert behavior
 
-**File:** `e2e/context-menu/navigation.spec.ts`
+**File:** `e2e/context-menu/context-menu.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/context_menu and click the 'Skip to content' link.

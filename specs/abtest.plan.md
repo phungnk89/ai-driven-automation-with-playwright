@@ -12,7 +12,7 @@ Test the A/B Testing page at https://the-internet.herokuapp.com/abtest. The serv
 
 #### 1.1. Baseline page without JavaScript
 
-**File:** `e2e/abtest/no-javascript-baseline.spec.ts`
+**File:** `e2e/abtest/abtest.spec.ts`
 
 **Steps:**
   1. Create a new browser context with javaScriptEnabled: false and navigate to /abtest.
@@ -24,7 +24,7 @@ Test the A/B Testing page at https://the-internet.herokuapp.com/abtest. The serv
 
 #### 1.2. Loaded page shows one of the two A/B variants
 
-**File:** `e2e/abtest/variant-content.spec.ts`
+**File:** `e2e/abtest/abtest.spec.ts`
 
 **Steps:**
   1. Navigate to /abtest and wait for the H3 to match /A\/B Test (Control|Variation 1)/.
@@ -40,7 +40,7 @@ Test the A/B Testing page at https://the-internet.herokuapp.com/abtest. The serv
 
 #### 1.3. Variant is stable across reloads
 
-**File:** `e2e/abtest/variant-sticky-reload.spec.ts`
+**File:** `e2e/abtest/abtest.spec.ts`
 
 **Steps:**
   1. Navigate to /abtest, wait for a variant heading, and record the heading and the optimizelyBuckets cookie.
@@ -53,7 +53,7 @@ Test the A/B Testing page at https://the-internet.herokuapp.com/abtest. The serv
 
 #### 1.4. Variant persists across navigation away and back
 
-**File:** `e2e/abtest/variant-persists-navigation.spec.ts`
+**File:** `e2e/abtest/abtest.spec.ts`
 
 **Steps:**
   1. Navigate to /abtest, wait for a variant heading and record it.
@@ -71,7 +71,7 @@ Test the A/B Testing page at https://the-internet.herokuapp.com/abtest. The serv
 
 #### 2.1. Trailing slash returns 404
 
-**File:** `e2e/abtest/trailing-slash-404.spec.ts`
+**File:** `e2e/abtest/abtest.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/abtest/ and capture the response.
@@ -82,7 +82,7 @@ Test the A/B Testing page at https://the-internet.herokuapp.com/abtest. The serv
 
 #### 2.2. Query string does not disable the experiment
 
-**File:** `e2e/abtest/query-string.spec.ts`
+**File:** `e2e/abtest/abtest.spec.ts`
 
 **Steps:**
   1. Navigate to /abtest?utm=test and wait for the H3 to match the variant pattern.
@@ -93,7 +93,7 @@ Test the A/B Testing page at https://the-internet.herokuapp.com/abtest. The serv
 
 #### 2.3. Shared header, footer and skip link work
 
-**File:** `e2e/abtest/shared-navigation.spec.ts`
+**File:** `e2e/abtest/abtest.spec.ts`
 
 **Steps:**
   1. Navigate to /abtest.

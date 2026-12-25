@@ -12,7 +12,7 @@ Test the Infinite Scroll page at https://the-internet.herokuapp.com/infinite_scr
 
 #### 1.1. Initial page state and auto-loaded baseline
 
-**File:** `e2e/infinite-scroll/initial-state.spec.ts`
+**File:** `e2e/infinite-scroll/infinite-scroll.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/infinite_scroll (baseURL + /infinite_scroll) at 1280x720.
@@ -31,7 +31,7 @@ Test the Infinite Scroll page at https://the-internet.herokuapp.com/infinite_scr
 
 #### 1.2. Scrolling to the bottom appends one row and loads the next page
 
-**File:** `e2e/infinite-scroll/bottom-scroll-appends-row.spec.ts`
+**File:** `e2e/infinite-scroll/infinite-scroll.spec.ts`
 
 **Steps:**
   1. Navigate to /infinite_scroll and wait for the settled baseline (2 `.jscroll-added` rows, next href '/infinite_scroll/3').
@@ -46,7 +46,7 @@ Test the Infinite Scroll page at https://the-internet.herokuapp.com/infinite_scr
 
 #### 1.3. Repeated bottom scrolls append one sequential row each time
 
-**File:** `e2e/infinite-scroll/repeated-scrolls.spec.ts`
+**File:** `e2e/infinite-scroll/infinite-scroll.spec.ts`
 
 **Steps:**
   1. Navigate to /infinite_scroll and wait for the settled baseline (2 rows, next href '/infinite_scroll/3').
@@ -60,7 +60,7 @@ Test the Infinite Scroll page at https://the-internet.herokuapp.com/infinite_scr
 
 #### 1.4. Mouse wheel scrolling to the bottom triggers a load
 
-**File:** `e2e/infinite-scroll/mouse-wheel-load.spec.ts`
+**File:** `e2e/infinite-scroll/infinite-scroll.spec.ts`
 
 **Steps:**
   1. Navigate to /infinite_scroll and wait for the settled baseline (2 rows).
@@ -73,7 +73,7 @@ Test the Infinite Scroll page at https://the-internet.herokuapp.com/infinite_scr
 
 #### 1.5. Partial scrolling does not load more content
 
-**File:** `e2e/infinite-scroll/partial-scroll-no-load.spec.ts`
+**File:** `e2e/infinite-scroll/infinite-scroll.spec.ts`
 
 **Steps:**
   1. Navigate to /infinite_scroll and wait for the settled baseline (2 rows, next href '/infinite_scroll/3').
@@ -88,7 +88,7 @@ Test the Infinite Scroll page at https://the-internet.herokuapp.com/infinite_scr
 
 #### 1.6. Rapid repeated bottom scrolls coalesce into one load
 
-**File:** `e2e/infinite-scroll/rapid-scroll-coalesce.spec.ts`
+**File:** `e2e/infinite-scroll/infinite-scroll.spec.ts`
 
 **Steps:**
   1. Navigate to /infinite_scroll and wait for the settled baseline (2 rows, next href '/infinite_scroll/3').
@@ -102,7 +102,7 @@ Test the Infinite Scroll page at https://the-internet.herokuapp.com/infinite_scr
 
 #### 1.7. Reload resets loaded rows and scroll position
 
-**File:** `e2e/infinite-scroll/reload-resets.spec.ts`
+**File:** `e2e/infinite-scroll/infinite-scroll.spec.ts`
 
 **Steps:**
   1. Navigate to /infinite_scroll and wait for the settled baseline (2 rows).
@@ -121,7 +121,7 @@ Test the Infinite Scroll page at https://the-internet.herokuapp.com/infinite_scr
 
 #### 2.1. Hidden next-page link is not actionable through roles
 
-**File:** `e2e/infinite-scroll/hidden-next-link.spec.ts`
+**File:** `e2e/infinite-scroll/infinite-scroll.spec.ts`
 
 **Steps:**
   1. Navigate to /infinite_scroll and wait for the settled baseline. Inspect `.jscroll-next-parent`.
@@ -135,7 +135,7 @@ Test the Infinite Scroll page at https://the-internet.herokuapp.com/infinite_scr
 
 #### 2.2. Direct fragment URLs render bare next-page fragments
 
-**File:** `e2e/infinite-scroll/direct-fragment-urls.spec.ts`
+**File:** `e2e/infinite-scroll/infinite-scroll.spec.ts`
 
 **Steps:**
   1. Navigate directly to https://the-internet.herokuapp.com/infinite_scroll/1.

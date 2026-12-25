@@ -14,7 +14,7 @@ Playwright notes: browser contexts perform the Basic handshake automatically whe
 
 #### 1.1. Direct navigation without credentials returns 401 and shows no protected content
 
-**File:** `e2e/basic-auth/unauthenticated-401.spec.ts`
+**File:** `e2e/basic-auth/basic-auth.spec.ts`
 
 **Steps:**
   1. In a fresh browser context with no httpCredentials, navigate to https://the-internet.herokuapp.com/basic_auth and capture the navigation response.
@@ -28,7 +28,7 @@ Playwright notes: browser contexts perform the Basic handshake automatically whe
 
 #### 1.2. Unauthenticated request receives a Basic authentication challenge
 
-**File:** `e2e/basic-auth/challenge-header.spec.ts`
+**File:** `e2e/basic-auth/basic-auth.spec.ts`
 
 **Steps:**
   1. Using a Playwright API request context with no credentials, send a GET request to https://the-internet.herokuapp.com/basic_auth.
@@ -42,7 +42,7 @@ Playwright notes: browser contexts perform the Basic handshake automatically whe
 
 #### 1.3. Wrong, empty, and case-mismatched credentials are rejected
 
-**File:** `e2e/basic-auth/invalid-credentials.spec.ts`
+**File:** `e2e/basic-auth/basic-auth.spec.ts`
 
 **Steps:**
   1. In a fresh browser context with httpCredentials username 'admin' and password 'wrong', navigate to https://the-internet.herokuapp.com/basic_auth and capture the navigation response.
@@ -58,7 +58,7 @@ Playwright notes: browser contexts perform the Basic handshake automatically whe
 
 #### 1.4. Non-Basic and malformed Authorization headers are rejected
 
-**File:** `e2e/basic-auth/authorization-header-variants.spec.ts`
+**File:** `e2e/basic-auth/basic-auth.spec.ts`
 
 **Steps:**
   1. Using a Playwright API request context, send a GET request to https://the-internet.herokuapp.com/basic_auth with header Authorization: Bearer YWRtaW46YWRtaW4=.
@@ -78,7 +78,7 @@ Playwright notes: browser contexts perform the Basic handshake automatically whe
 
 #### 2.1. Valid Basic credentials open the success page
 
-**File:** `e2e/basic-auth/authenticated-success.spec.ts`
+**File:** `e2e/basic-auth/basic-auth.spec.ts`
 
 **Steps:**
   1. In a fresh browser context with httpCredentials username 'admin' and password 'admin', navigate to https://the-internet.herokuapp.com/basic_auth and capture the navigation response.
@@ -90,7 +90,7 @@ Playwright notes: browser contexts perform the Basic handshake automatically whe
 
 #### 2.2. Success page content and links
 
-**File:** `e2e/basic-auth/success-page-content.spec.ts`
+**File:** `e2e/basic-auth/basic-auth.spec.ts`
 
 **Steps:**
   1. In a fresh browser context with valid httpCredentials (admin/admin), navigate to https://the-internet.herokuapp.com/basic_auth.
@@ -106,7 +106,7 @@ Playwright notes: browser contexts perform the Basic handshake automatically whe
 
 #### 2.3. Reload and navigation preserve authenticated access
 
-**File:** `e2e/basic-auth/reload-and-navigation.spec.ts`
+**File:** `e2e/basic-auth/basic-auth.spec.ts`
 
 **Steps:**
   1. In a fresh browser context with valid httpCredentials (admin/admin), navigate to https://the-internet.herokuapp.com/basic_auth and then reload the page, capturing the reload response.
@@ -127,7 +127,7 @@ Playwright notes: browser contexts perform the Basic handshake automatically whe
 
 #### 2.4. Path variants and URL-embedded credentials render the protected page
 
-**File:** `e2e/basic-auth/url-variants.spec.ts`
+**File:** `e2e/basic-auth/basic-auth.spec.ts`
 
 **Steps:**
   1. In a fresh browser context with valid httpCredentials (admin/admin), navigate to https://the-internet.herokuapp.com/basic_auth?foo=bar and capture the navigation response.
@@ -147,7 +147,7 @@ Playwright notes: browser contexts perform the Basic handshake automatically whe
 
 #### 3.1. Supplying or correcting credentials after a failed attempt unlocks the page
 
-**File:** `e2e/basic-auth/credentials-after-failure.spec.ts`
+**File:** `e2e/basic-auth/basic-auth.spec.ts`
 
 **Steps:**
   1. In a fresh browser context with no httpCredentials, navigate to https://the-internet.herokuapp.com/basic_auth and capture the navigation response.
@@ -162,7 +162,7 @@ Playwright notes: browser contexts perform the Basic handshake automatically whe
 
 #### 3.2. Successful credentials are cached per origin and isolated per context
 
-**File:** `e2e/basic-auth/credential-caching-and-isolation.spec.ts`
+**File:** `e2e/basic-auth/basic-auth.spec.ts`
 
 **Steps:**
   1. In a fresh browser context with valid httpCredentials (admin/admin), navigate to https://the-internet.herokuapp.com/basic_auth.

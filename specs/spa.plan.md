@@ -12,7 +12,7 @@ Test the SPA Routing page at https://the-internet.herokuapp.com/spa. The documen
 
 #### 1.1. Initial SPA page state
 
-**File:** `e2e/spa/spa-initial-state.spec.ts`
+**File:** `e2e/spa/spa.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/spa (fresh load).
@@ -30,7 +30,7 @@ Test the SPA Routing page at https://the-internet.herokuapp.com/spa. The documen
 
 #### 1.2. Clicking About swaps the view without a full page reload
 
-**File:** `e2e/spa/spa-click-about-client-side.spec.ts`
+**File:** `e2e/spa/spa.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/spa and set a window marker (`window.__marker = 'alive'`).
@@ -45,7 +45,7 @@ Test the SPA Routing page at https://the-internet.herokuapp.com/spa. The documen
 
 #### 1.3. Navigating Contact then Home updates view and counter
 
-**File:** `e2e/spa/spa-contact-then-home.spec.ts`
+**File:** `e2e/spa/spa.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/spa.
@@ -64,7 +64,7 @@ Test the SPA Routing page at https://the-internet.herokuapp.com/spa. The documen
 
 #### 1.4. Clicking the already-active link is a no-op
 
-**File:** `e2e/spa/spa-active-link-noop.spec.ts`
+**File:** `e2e/spa/spa.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/spa, record `history.length`, and set `window.__marker = 'alive'`.
@@ -80,7 +80,7 @@ Test the SPA Routing page at https://the-internet.herokuapp.com/spa. The documen
 
 #### 1.5. Browser Back and Forward traverse SPA views and increment the counter
 
-**File:** `e2e/spa/spa-back-forward.spec.ts`
+**File:** `e2e/spa/spa.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/spa, then click 'About' and 'Contact'.
@@ -102,7 +102,7 @@ Test the SPA Routing page at https://the-internet.herokuapp.com/spa. The documen
 
 #### 1.6. Direct loading each SPA route renders the matching view
 
-**File:** `e2e/spa/spa-direct-load-routes.spec.ts`
+**File:** `e2e/spa/spa.spec.ts`
 
 **Steps:**
   1. Navigate directly to https://the-internet.herokuapp.com/spa/about.
@@ -123,7 +123,7 @@ Test the SPA Routing page at https://the-internet.herokuapp.com/spa. The documen
 
 #### 1.7. Unknown and trailing-slash SPA paths return 404 without the SPA view
 
-**File:** `e2e/spa/spa-unknown-routes-404.spec.ts`
+**File:** `e2e/spa/spa.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/spa/unknown.
@@ -140,7 +140,7 @@ Test the SPA Routing page at https://the-internet.herokuapp.com/spa. The documen
 
 #### 1.8. Keyboard activation and active-link styling
 
-**File:** `e2e/spa/spa-keyboard-and-active-styling.spec.ts`
+**File:** `e2e/spa/spa.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/spa and inspect link styles and ARIA.
@@ -156,7 +156,7 @@ Test the SPA Routing page at https://the-internet.herokuapp.com/spa. The documen
 
 #### 1.9. Reloading an SPA route keeps the view but resets the counter
 
-**File:** `e2e/spa/spa-reload-resets-counter.spec.ts`
+**File:** `e2e/spa/spa.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/spa and click 'About'.

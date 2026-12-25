@@ -18,7 +18,7 @@ Playwright notes: each test gets a fresh browser context with no cookies, so the
 
 #### 1.1. Initial page state with undecided consent
 
-**File:** `e2e/cookie-consent/initial-state.spec.ts`
+**File:** `e2e/cookie-consent/cookie-consent.spec.ts`
 
 **Steps:**
   1. In a fresh browser context with no cookies, navigate to https://the-internet.herokuapp.com/cookie_consent.
@@ -36,7 +36,7 @@ Playwright notes: each test gets a fresh browser context with no cookies, so the
 
 #### 1.2. Banner exposes dialog semantics, fixed positioning, and hidden settings
 
-**File:** `e2e/cookie-consent/banner-accessibility.spec.ts`
+**File:** `e2e/cookie-consent/cookie-consent.spec.ts`
 
 **Steps:**
   1. In a fresh context, navigate to https://the-internet.herokuapp.com/cookie_consent and inspect attributes and computed styles of #cookie-banner.
@@ -51,7 +51,7 @@ Playwright notes: each test gets a fresh browser context with no cookies, so the
 
 #### 1.3. Customize expands and collapses settings without saving a choice
 
-**File:** `e2e/cookie-consent/customize-toggle.spec.ts`
+**File:** `e2e/cookie-consent/cookie-consent.spec.ts`
 
 **Steps:**
   1. In a fresh context, navigate to https://the-internet.herokuapp.com/cookie_consent and click the 'Customize' button.
@@ -75,7 +75,7 @@ Playwright notes: each test gets a fresh browser context with no cookies, so the
 
 #### 2.1. Accept all saves cookie_consent=all and shows allowed
 
-**File:** `e2e/cookie-consent/accept-all.spec.ts`
+**File:** `e2e/cookie-consent/cookie-consent.spec.ts`
 
 **Steps:**
   1. In a fresh context, navigate to https://the-internet.herokuapp.com/cookie_consent and click 'Accept all' while waiting for the resulting page reload to finish.
@@ -88,7 +88,7 @@ Playwright notes: each test gets a fresh browser context with no cookies, so the
 
 #### 2.2. Only necessary saves cookie_consent=necessary and shows blocked
 
-**File:** `e2e/cookie-consent/only-necessary.spec.ts`
+**File:** `e2e/cookie-consent/cookie-consent.spec.ts`
 
 **Steps:**
   1. In a fresh context, navigate to https://the-internet.herokuapp.com/cookie_consent and click 'Only necessary' while waiting for the reload.
@@ -99,7 +99,7 @@ Playwright notes: each test gets a fresh browser context with no cookies, so the
 
 #### 2.3. Save my choice with Analytics checked saves all
 
-**File:** `e2e/cookie-consent/customize-save-all.spec.ts`
+**File:** `e2e/cookie-consent/cookie-consent.spec.ts`
 
 **Steps:**
   1. In a fresh context, navigate to https://the-internet.herokuapp.com/cookie_consent, click 'Customize', tick the 'Analytics' checkbox, then click 'Save my choice' while waiting for the reload.
@@ -111,7 +111,7 @@ Playwright notes: each test gets a fresh browser context with no cookies, so the
 
 #### 2.4. Save my choice with Analytics unchecked saves necessary
 
-**File:** `e2e/cookie-consent/customize-save-necessary.spec.ts`
+**File:** `e2e/cookie-consent/cookie-consent.spec.ts`
 
 **Steps:**
   1. In a fresh context, navigate to https://the-internet.herokuapp.com/cookie_consent, click 'Customize', leave the 'Analytics' checkbox unchecked, and click 'Save my choice' while waiting for the reload.
@@ -123,7 +123,7 @@ Playwright notes: each test gets a fresh browser context with no cookies, so the
 
 #### 2.5. Saved consent persists across reloads and navigation
 
-**File:** `e2e/cookie-consent/consent-persistence.spec.ts`
+**File:** `e2e/cookie-consent/cookie-consent.spec.ts`
 
 **Steps:**
   1. In a fresh context, navigate to https://the-internet.herokuapp.com/cookie_consent, click 'Accept all', and wait for the reload.
@@ -144,7 +144,7 @@ Playwright notes: each test gets a fresh browser context with no cookies, so the
 
 #### 3.1. Forget my choice and /cookie_consent/reset clear the cookie and restore the banner
 
-**File:** `e2e/cookie-consent/reset-consent.spec.ts`
+**File:** `e2e/cookie-consent/cookie-consent.spec.ts`
 
 **Steps:**
   1. In a fresh context, navigate to https://the-internet.herokuapp.com/cookie_consent, click 'Accept all' and wait for the reload; then click the 'Forget my choice' link and wait for navigation to finish.
@@ -162,7 +162,7 @@ Playwright notes: each test gets a fresh browser context with no cookies, so the
 
 #### 3.2. Invalid and case-mismatched cookie_consent values are treated as undecided
 
-**File:** `e2e/cookie-consent/invalid-cookie-values.spec.ts`
+**File:** `e2e/cookie-consent/cookie-consent.spec.ts`
 
 **Steps:**
   1. In a fresh context, add a cookie { name: 'cookie_consent', value: 'bogus', url: 'https://the-internet.herokuapp.com' } via context.addCookies, then navigate to https://the-internet.herokuapp.com/cookie_consent.

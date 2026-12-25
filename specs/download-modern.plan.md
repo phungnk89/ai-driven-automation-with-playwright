@@ -12,7 +12,7 @@ Test the Modern File Download page at https://the-internet.herokuapp.com/downloa
 
 #### 1.1. Initial page state
 
-**File:** `e2e/download-modern/initial-state.spec.ts`
+**File:** `e2e/download-modern/download-modern.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/download_modern (baseURL + /download_modern).
@@ -31,7 +31,7 @@ Test the Modern File Download page at https://the-internet.herokuapp.com/downloa
 
 #### 1.2. Download a CSV made with a Blob
 
-**File:** `e2e/download-modern/blob-csv-download.spec.ts`
+**File:** `e2e/download-modern/download-modern.spec.ts`
 
 **Steps:**
   1. Navigate to /download_modern and register page.waitForEvent('download') before clicking 'Download a CSV made with a Blob' (#blob-download).
@@ -47,7 +47,7 @@ Test the Modern File Download page at https://the-internet.herokuapp.com/downloa
 
 #### 1.3. Fetch JSON then save it
 
-**File:** `e2e/download-modern/fetch-json-download.spec.ts`
+**File:** `e2e/download-modern/download-modern.spec.ts`
 
 **Steps:**
   1. Navigate to /download_modern and register page.waitForEvent('download') before clicking 'Fetch JSON, then save it' (#fetch-download).
@@ -63,7 +63,7 @@ Test the Modern File Download page at https://the-internet.herokuapp.com/downloa
 
 #### 1.4. Download from a data URL
 
-**File:** `e2e/download-modern/data-url-download.spec.ts`
+**File:** `e2e/download-modern/download-modern.spec.ts`
 
 **Steps:**
   1. Navigate to /download_modern and register page.waitForEvent('download') before clicking the link 'Download from a data URL' (#data-url-download).
@@ -83,7 +83,7 @@ Test the Modern File Download page at https://the-internet.herokuapp.com/downloa
 
 #### 2.1. inline.txt opens in the browser and does not download
 
-**File:** `e2e/download-modern/inline-opens-in-browser.spec.ts`
+**File:** `e2e/download-modern/download-modern.spec.ts`
 
 **Steps:**
   1. Navigate to /download_modern, attach a download listener that records any download event, then click the 'inline.txt' link in #disposition-links.
@@ -96,7 +96,7 @@ Test the Modern File Download page at https://the-internet.herokuapp.com/downloa
 
 #### 2.2. UTF-8 filename from filename* is used for the saved file
 
-**File:** `e2e/download-modern/utf8-filename-download.spec.ts`
+**File:** `e2e/download-modern/download-modern.spec.ts`
 
 **Steps:**
   1. Navigate to /download_modern and register page.waitForEvent('download') before clicking the 'résumé.txt' link (href /download_modern/file/utf8).
@@ -110,7 +110,7 @@ Test the Modern File Download page at https://the-internet.herokuapp.com/downloa
 
 #### 2.3. Filename containing spaces is preserved
 
-**File:** `e2e/download-modern/spaces-filename-download.spec.ts`
+**File:** `e2e/download-modern/download-modern.spec.ts`
 
 **Steps:**
   1. Navigate to /download_modern and register page.waitForEvent('download') before clicking the 'my report 2026.txt' link (href /download_modern/file/spaces).
@@ -124,7 +124,7 @@ Test the Modern File Download page at https://the-internet.herokuapp.com/downloa
 
 #### 2.4. attachment without a filename derives a name from the URL
 
-**File:** `e2e/download-modern/no-name-attachment-download.spec.ts`
+**File:** `e2e/download-modern/download-modern.spec.ts`
 
 **Steps:**
   1. Navigate to /download_modern and register page.waitForEvent('download') before clicking the 'no name' link (href /download_modern/file/no_name).
@@ -138,7 +138,7 @@ Test the Modern File Download page at https://the-internet.herokuapp.com/downloa
 
 #### 2.5. Server responses advertise the documented Content-Disposition headers
 
-**File:** `e2e/download-modern/disposition-response-headers.spec.ts`
+**File:** `e2e/download-modern/download-modern.spec.ts`
 
 **Steps:**
   1. Using the Playwright request fixture, GET https://the-internet.herokuapp.com/download_modern/file/inline.
@@ -156,7 +156,7 @@ Test the Modern File Download page at https://the-internet.herokuapp.com/downloa
 
 #### 3.1. Sequential browser-made downloads each fire and update the status
 
-**File:** `e2e/download-modern/sequential-downloads.spec.ts`
+**File:** `e2e/download-modern/download-modern.spec.ts`
 
 **Steps:**
   1. Navigate to /download_modern and click #blob-download while awaiting the download event.
@@ -172,7 +172,7 @@ Test the Modern File Download page at https://the-internet.herokuapp.com/downloa
 
 #### 3.2. Reload resets the status text and downloads still work
 
-**File:** `e2e/download-modern/reload-resets-status.spec.ts`
+**File:** `e2e/download-modern/download-modern.spec.ts`
 
 **Steps:**
   1. Navigate to /download_modern, download the Blob CSV and verify the status is no longer the initial message.
@@ -187,7 +187,7 @@ Test the Modern File Download page at https://the-internet.herokuapp.com/downloa
 
 #### 3.3. Repeated downloads of the same Blob produce identical files
 
-**File:** `e2e/download-modern/repeat-blob-download.spec.ts`
+**File:** `e2e/download-modern/download-modern.spec.ts`
 
 **Steps:**
   1. Navigate to /download_modern and perform two consecutive Blob CSV downloads (click #blob-download twice, each time awaiting a new download event and saving the file).
@@ -197,7 +197,7 @@ Test the Modern File Download page at https://the-internet.herokuapp.com/downloa
 
 #### 3.4. Unknown file endpoint returns 404 (negative)
 
-**File:** `e2e/download-modern/unknown-endpoint-404.spec.ts`
+**File:** `e2e/download-modern/download-modern.spec.ts`
 
 **Steps:**
   1. Using the request fixture (or page.goto), request https://the-internet.herokuapp.com/download_modern/file/does-not-exist.

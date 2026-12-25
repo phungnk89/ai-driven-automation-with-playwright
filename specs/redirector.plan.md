@@ -12,7 +12,7 @@ Test the Redirect Link page at https://the-internet.herokuapp.com/redirector. Th
 
 #### 1.1. Initial redirect page content and link target
 
-**File:** `e2e/redirector/redirector-initial-state.spec.ts`
+**File:** `e2e/redirector/redirector.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/redirector.
@@ -29,7 +29,7 @@ Test the Redirect Link page at https://the-internet.herokuapp.com/redirector. Th
 
 #### 1.2. Clicking "here" follows HTTP 302 to the Status Codes page
 
-**File:** `e2e/redirector/redirector-click-follows-302.spec.ts`
+**File:** `e2e/redirector/redirector.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/redirector and begin recording navigation responses.
@@ -42,7 +42,7 @@ Test the Redirect Link page at https://the-internet.herokuapp.com/redirector. Th
 
 #### 1.3. Raw redirect response contract (API-only guidance)
 
-**File:** `e2e/redirector/redirector-raw-302-api.spec.ts`
+**File:** `e2e/redirector/redirector.spec.ts`
 
 **Steps:**
   1. API-only guidance: using Playwright's `request` fixture, issue GET https://the-internet.herokuapp.com/redirect with `maxRedirects: 0` (no browser UI involved).
@@ -56,7 +56,7 @@ Test the Redirect Link page at https://the-internet.herokuapp.com/redirector. Th
 
 #### 1.4. Direct browser navigation to /redirect lands on /status_codes
 
-**File:** `e2e/redirector/redirector-direct-visit.spec.ts`
+**File:** `e2e/redirector/redirector.spec.ts`
 
 **Steps:**
   1. Navigate directly to https://the-internet.herokuapp.com/redirect in the browser and record navigation responses.
@@ -69,7 +69,7 @@ Test the Redirect Link page at https://the-internet.herokuapp.com/redirector. Th
 
 #### 1.5. Browser Back and Forward after the redirect
 
-**File:** `e2e/redirector/redirector-back-forward-history.spec.ts`
+**File:** `e2e/redirector/redirector.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/redirector.
@@ -88,7 +88,7 @@ Test the Redirect Link page at https://the-internet.herokuapp.com/redirector. Th
 
 #### 1.6. Destination Status Codes page content and links
 
-**File:** `e2e/redirector/redirector-status-codes-content.spec.ts`
+**File:** `e2e/redirector/redirector.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/status_codes (fresh load).
@@ -103,7 +103,7 @@ Test the Redirect Link page at https://the-internet.herokuapp.com/redirector. Th
 
 #### 1.7. Status-code detail pages return their named HTTP status
 
-**File:** `e2e/redirector/redirector-status-code-pages.spec.ts`
+**File:** `e2e/redirector/redirector.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/status_codes/200.
@@ -124,7 +124,7 @@ Test the Redirect Link page at https://the-internet.herokuapp.com/redirector. Th
 
 #### 1.8. Reloading the destination does not re-trigger the redirect
 
-**File:** `e2e/redirector/redirector-destination-reload.spec.ts`
+**File:** `e2e/redirector/redirector.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/redirector and click `#redirect`.
@@ -136,7 +136,7 @@ Test the Redirect Link page at https://the-internet.herokuapp.com/redirector. Th
 
 #### 1.9. Unknown and trailing-slash redirect paths return 404
 
-**File:** `e2e/redirector/redirector-invalid-paths.spec.ts`
+**File:** `e2e/redirector/redirector.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/redirector/ (trailing slash).

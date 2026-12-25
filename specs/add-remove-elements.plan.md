@@ -12,7 +12,7 @@ Test the Add/Remove Elements page at https://the-internet.herokuapp.com/add_remo
 
 #### 1.1. Initial page state
 
-**File:** `e2e/add-remove-initial-state.spec.ts`
+**File:** `e2e/add-remove-elements/add-remove-elements.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/add_remove_elements/.
@@ -22,7 +22,7 @@ Test the Add/Remove Elements page at https://the-internet.herokuapp.com/add_remo
 
 #### 1.2. Add one element
 
-**File:** `e2e/add-remove-single-element.spec.ts`
+**File:** `e2e/add-remove-elements/add-remove-elements.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/add_remove_elements/.
@@ -33,7 +33,7 @@ Test the Add/Remove Elements page at https://the-internet.herokuapp.com/add_remo
 
 #### 1.3. Add multiple elements
 
-**File:** `e2e/add-remove-multiple-elements.spec.ts`
+**File:** `e2e/add-remove-elements/add-remove-elements.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/add_remove_elements/.
@@ -45,7 +45,7 @@ Test the Add/Remove Elements page at https://the-internet.herokuapp.com/add_remo
 
 #### 1.4. Delete one of several elements
 
-**File:** `e2e/delete-one-element.spec.ts`
+**File:** `e2e/add-remove-elements/add-remove-elements.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/add_remove_elements/.
@@ -58,7 +58,7 @@ Test the Add/Remove Elements page at https://the-internet.herokuapp.com/add_remo
 
 #### 1.5. Delete all added elements
 
-**File:** `e2e/delete-all-elements.spec.ts`
+**File:** `e2e/add-remove-elements/add-remove-elements.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/add_remove_elements/.
@@ -71,7 +71,7 @@ Test the Add/Remove Elements page at https://the-internet.herokuapp.com/add_remo
 
 #### 1.6. Add again after deleting all elements
 
-**File:** `e2e/add-after-delete.spec.ts`
+**File:** `e2e/add-remove-elements/add-remove-elements.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/add_remove_elements/.
@@ -85,7 +85,7 @@ Test the Add/Remove Elements page at https://the-internet.herokuapp.com/add_remo
 
 #### 1.7. Reload clears generated elements
 
-**File:** `e2e/add-remove-reload.spec.ts`
+**File:** `e2e/add-remove-elements/add-remove-elements.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/add_remove_elements/.
@@ -98,7 +98,7 @@ Test the Add/Remove Elements page at https://the-internet.herokuapp.com/add_remo
 
 #### 1.8. Repeated add and delete operations
 
-**File:** `e2e/add-remove-repeated-operations.spec.ts`
+**File:** `e2e/add-remove-elements/add-remove-elements.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/add_remove_elements/.

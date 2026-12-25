@@ -12,7 +12,7 @@ Test the Forgot Password page at https://the-internet.herokuapp.com/forgot_passw
 
 #### 1.1. Initial page state
 
-**File:** `e2e/forgot-password/initial-state.spec.ts`
+**File:** `e2e/forgot-password/forgot-password.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/forgot_password.
@@ -30,7 +30,7 @@ Test the Forgot Password page at https://the-internet.herokuapp.com/forgot_passw
 
 #### 1.2. Valid email redirects to the confirmation page
 
-**File:** `e2e/forgot-password/valid-email.spec.ts`
+**File:** `e2e/forgot-password/forgot-password.spec.ts`
 
 **Steps:**
   1. Navigate to /forgot_password.
@@ -46,7 +46,7 @@ Test the Forgot Password page at https://the-internet.herokuapp.com/forgot_passw
 
 #### 1.3. Empty email is accepted and shows the confirmation page
 
-**File:** `e2e/forgot-password/empty-email.spec.ts`
+**File:** `e2e/forgot-password/forgot-password.spec.ts`
 
 **Steps:**
   1. Navigate to /forgot_password and leave #email empty.
@@ -58,7 +58,7 @@ Test the Forgot Password page at https://the-internet.herokuapp.com/forgot_passw
 
 #### 1.4. Malformed, whitespace and special-character values are all accepted
 
-**File:** `e2e/forgot-password/malformed-email.spec.ts`
+**File:** `e2e/forgot-password/forgot-password.spec.ts`
 
 **Steps:**
   1. Navigate to /forgot_password and fill #email with 'not-an-email'.
@@ -73,7 +73,7 @@ Test the Forgot Password page at https://the-internet.herokuapp.com/forgot_passw
 
 #### 1.5. Pressing Enter in the email field submits the form
 
-**File:** `e2e/forgot-password/keyboard-submit.spec.ts`
+**File:** `e2e/forgot-password/forgot-password.spec.ts`
 
 **Steps:**
   1. Navigate to /forgot_password and fill #email with 'enter@example.com'.
@@ -84,7 +84,7 @@ Test the Forgot Password page at https://the-internet.herokuapp.com/forgot_passw
 
 #### 1.6. Confirmation page is directly addressable and Back restores the form
 
-**File:** `e2e/forgot-password/email-sent-navigation.spec.ts`
+**File:** `e2e/forgot-password/forgot-password.spec.ts`
 
 **Steps:**
   1. Navigate directly to https://the-internet.herokuapp.com/email_sent.
@@ -100,7 +100,7 @@ Test the Forgot Password page at https://the-internet.herokuapp.com/forgot_passw
 
 #### 1.7. Home link navigates to the examples index
 
-**File:** `e2e/forgot-password/navigation-links.spec.ts`
+**File:** `e2e/forgot-password/forgot-password.spec.ts`
 
 **Steps:**
   1. Navigate to /forgot_password.

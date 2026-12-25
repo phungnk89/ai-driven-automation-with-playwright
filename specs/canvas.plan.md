@@ -16,7 +16,7 @@ Playwright notes: `page.keyboard.press()`/`pressSequentially()` or `page.keyboar
 
 #### 1.1. Initial page state and instruction text
 
-**File:** `e2e/canvas/initial-state.spec.ts`
+**File:** `e2e/canvas/canvas.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/canvas.
@@ -31,7 +31,7 @@ Playwright notes: `page.keyboard.press()`/`pressSequentially()` or `page.keyboar
 
 #### 1.2. Canvas dimensions, attributes, and initial drawing
 
-**File:** `e2e/canvas/canvas-dimensions-and-cursor.spec.ts`
+**File:** `e2e/canvas/canvas.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/canvas and inspect canvas#canvas.
@@ -45,7 +45,7 @@ Playwright notes: `page.keyboard.press()`/`pressSequentially()` or `page.keyboar
 
 #### 1.3. Keyboard input is ignored until the canvas is focused by a click
 
-**File:** `e2e/canvas/keyboard-focus.spec.ts`
+**File:** `e2e/canvas/canvas.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/canvas and record the initial canvas.toDataURL() and document.activeElement.
@@ -64,7 +64,7 @@ Playwright notes: `page.keyboard.press()`/`pressSequentially()` or `page.keyboar
 
 #### 2.1. Clicking inside the canvas draws a red dot and logs coordinates
 
-**File:** `e2e/canvas/click-draws-dot.spec.ts`
+**File:** `e2e/canvas/canvas.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/canvas, record canvas.toDataURL(), and click canvas#canvas at its center (default click position).
@@ -77,7 +77,7 @@ Playwright notes: `page.keyboard.press()`/`pressSequentially()` or `page.keyboar
 
 #### 2.2. Clicked coordinates include the 1px border offset at the padding-box corners
 
-**File:** `e2e/canvas/click-coordinate-offset.spec.ts`
+**File:** `e2e/canvas/canvas.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/canvas and click canvas#canvas with Playwright position { x: 0, y: 0 }.
@@ -89,7 +89,7 @@ Playwright notes: `page.keyboard.press()`/`pressSequentially()` or `page.keyboar
 
 #### 2.3. Multiple clicks draw multiple dots and update the log each time
 
-**File:** `e2e/canvas/multiple-clicks.spec.ts`
+**File:** `e2e/canvas/canvas.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/canvas and click the canvas at three different positions: default center, position { x: 50, y: 50 }, and position { x: 400, y: 200 }.
@@ -106,7 +106,7 @@ Playwright notes: `page.keyboard.press()`/`pressSequentially()` or `page.keyboar
 
 #### 3.1. Typing after a click draws text on the canvas without changing the log
 
-**File:** `e2e/canvas/typing-draws-text.spec.ts`
+**File:** `e2e/canvas/canvas.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/canvas, click the canvas at its center, record canvas.toDataURL(), then press 'H' and 'i' with the keyboard.
@@ -119,7 +119,7 @@ Playwright notes: `page.keyboard.press()`/`pressSequentially()` or `page.keyboar
 
 #### 3.2. Enter submits typed text and resets the buffer for the next entry
 
-**File:** `e2e/canvas/enter-submits-text.spec.ts`
+**File:** `e2e/canvas/canvas.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/canvas, click the canvas, record canvas.toDataURL(), press 'H', 'i', then 'Enter'.
@@ -131,7 +131,7 @@ Playwright notes: `page.keyboard.press()`/`pressSequentially()` or `page.keyboar
 
 #### 3.3. Backspace edits the typed buffer and non-character keys are ignored
 
-**File:** `e2e/canvas/backspace-and-ignored-keys.spec.ts`
+**File:** `e2e/canvas/canvas.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/canvas, click the canvas, then press 'a', 'b', 'c', 'Backspace', 'Backspace', 'Enter'.
@@ -148,7 +148,7 @@ Playwright notes: `page.keyboard.press()`/`pressSequentially()` or `page.keyboar
 
 #### 4.1. Reload clears canvas pixels and resets the log to its initial state
 
-**File:** `e2e/canvas/reload-reset.spec.ts`
+**File:** `e2e/canvas/canvas.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/canvas and record the initial canvas.toDataURL(). Then click the canvas, press 'H', 'i', 'Enter'.

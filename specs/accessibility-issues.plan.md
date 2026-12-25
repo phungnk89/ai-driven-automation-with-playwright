@@ -12,7 +12,7 @@ Test https://the-internet.herokuapp.com/accessibility_issues, which serves a del
 
 #### 1.1. Initial broken page and known-issues table
 
-**File:** `e2e/accessibility-issues/broken-page-structure.spec.ts`
+**File:** `e2e/accessibility-issues/accessibility-issues.spec.ts`
 
 **Steps:**
   1. Navigate to /accessibility_issues.
@@ -31,7 +31,7 @@ Test https://the-internet.herokuapp.com/accessibility_issues, which serves a del
 
 #### 1.2. Broken widgets expose the documented accessibility defects
 
-**File:** `e2e/accessibility-issues/broken-widget-defects.spec.ts`
+**File:** `e2e/accessibility-issues/accessibility-issues.spec.ts`
 
 **Steps:**
   1. Navigate to /accessibility_issues and inspect each widget in #widgets.
@@ -53,7 +53,7 @@ Test https://the-internet.herokuapp.com/accessibility_issues, which serves a del
 
 #### 1.3. Broken widgets remain functional but inert controls do nothing
 
-**File:** `e2e/accessibility-issues/broken-widgets-functional.spec.ts`
+**File:** `e2e/accessibility-issues/accessibility-issues.spec.ts`
 
 **Steps:**
   1. Navigate to /accessibility_issues and type 'hello' into #search-input.
@@ -78,7 +78,7 @@ Test https://the-internet.herokuapp.com/accessibility_issues, which serves a del
 
 #### 2.1. Fixed page structure and known-issues table
 
-**File:** `e2e/accessibility-issues/fixed-page-structure.spec.ts`
+**File:** `e2e/accessibility-issues/accessibility-issues.spec.ts`
 
 **Steps:**
   1. Navigate to /accessibility_issues?fixed=true.
@@ -93,7 +93,7 @@ Test https://the-internet.herokuapp.com/accessibility_issues, which serves a del
 
 #### 2.2. Fixed widgets expose accessible names
 
-**File:** `e2e/accessibility-issues/fixed-accessible-names.spec.ts`
+**File:** `e2e/accessibility-issues/accessibility-issues.spec.ts`
 
 **Steps:**
   1. Navigate to /accessibility_issues?fixed=true and inspect the widget attributes.
@@ -118,7 +118,7 @@ Test https://the-internet.herokuapp.com/accessibility_issues, which serves a del
 
 #### 3.1. Toggle links switch between broken and fixed variants
 
-**File:** `e2e/accessibility-issues/toggle-variants.spec.ts`
+**File:** `e2e/accessibility-issues/accessibility-issues.spec.ts`
 
 **Steps:**
   1. Navigate to /accessibility_issues and click the 'Show the fixed page' link.
@@ -132,7 +132,7 @@ Test https://the-internet.herokuapp.com/accessibility_issues, which serves a del
 
 #### 3.2. Only the exact fixed=true parameter enables the fixed variant
 
-**File:** `e2e/accessibility-issues/fixed-param-boundary.spec.ts`
+**File:** `e2e/accessibility-issues/accessibility-issues.spec.ts`
 
 **Steps:**
   1. Navigate to each of /accessibility_issues?fixed=false, ?fixed=1, ?fixed=0, ?fixed=TRUE, ?fixed=yes, ?fixed and ?other=1.
@@ -145,7 +145,7 @@ Test https://the-internet.herokuapp.com/accessibility_issues, which serves a del
 
 #### 3.3. Trailing slash returns 404
 
-**File:** `e2e/accessibility-issues/trailing-slash-404.spec.ts`
+**File:** `e2e/accessibility-issues/accessibility-issues.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/accessibility_issues/ and capture the response.
@@ -155,7 +155,7 @@ Test https://the-internet.herokuapp.com/accessibility_issues, which serves a del
 
 #### 3.4. Reload and history preserve the selected variant
 
-**File:** `e2e/accessibility-issues/history-reload.spec.ts`
+**File:** `e2e/accessibility-issues/accessibility-issues.spec.ts`
 
 **Steps:**
   1. Navigate to /accessibility_issues?fixed=true and reload.

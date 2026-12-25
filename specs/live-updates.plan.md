@@ -22,7 +22,7 @@ Playwright notes: default `expect` timeout (5 s) is shorter than the default 5-u
 
 #### 1.1. Fresh page shows disconnected state and no updates
 
-**File:** `e2e/live-updates/initial-state.spec.ts`
+**File:** `e2e/live-updates/live-updates.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/live_updates.
@@ -41,7 +41,7 @@ Playwright notes: default `expect` timeout (5 s) is shorter than the default 5-u
 
 #### 2.1. Default run streams five updates and finishes
 
-**File:** `e2e/live-updates/default-run.spec.ts`
+**File:** `e2e/live-updates/live-updates.spec.ts`
 
 **Steps:**
   1. Navigate to /live_updates and set up a request listener for URLs containing `/live_updates/events`.
@@ -59,7 +59,7 @@ Playwright notes: default `expect` timeout (5 s) is shorter than the default 5-u
 
 #### 2.2. Valid count and interval query parameters are forwarded and respected
 
-**File:** `e2e/live-updates/valid-query-params.spec.ts`
+**File:** `e2e/live-updates/live-updates.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/live_updates?count=3&interval=200 and set up a request listener for `/live_updates/events`.
@@ -74,7 +74,7 @@ Playwright notes: default `expect` timeout (5 s) is shorter than the default 5-u
 
 #### 2.3. Minimum count boundary delivers exactly one update
 
-**File:** `e2e/live-updates/count-minimum.spec.ts`
+**File:** `e2e/live-updates/live-updates.spec.ts`
 
 **Steps:**
   1. Navigate to /live_updates?count=1&interval=200 and click 'Start updates'.
@@ -87,7 +87,7 @@ Playwright notes: default `expect` timeout (5 s) is shorter than the default 5-u
 
 #### 2.4. Maximum count boundary streams ten updates in order
 
-**File:** `e2e/live-updates/count-maximum.spec.ts`
+**File:** `e2e/live-updates/live-updates.spec.ts`
 
 **Steps:**
   1. Navigate to /live_updates?count=10&interval=200 and click 'Start updates'.
@@ -104,7 +104,7 @@ Playwright notes: default `expect` timeout (5 s) is shorter than the default 5-u
 
 #### 2.5. Slow interval exposes the intermediate connected state
 
-**File:** `e2e/live-updates/slow-interval-connection-state.spec.ts`
+**File:** `e2e/live-updates/live-updates.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/live_updates?count=2&interval=2000 and click 'Start updates'.
@@ -123,7 +123,7 @@ Playwright notes: default `expect` timeout (5 s) is shorter than the default 5-u
 
 #### 3.1. Out-of-range count values are clamped to 1 and 10
 
-**File:** `e2e/live-updates/count-out-of-range.spec.ts`
+**File:** `e2e/live-updates/live-updates.spec.ts`
 
 **Steps:**
   1. Navigate to /live_updates?count=0&interval=200, capture the SSE request and click 'Start updates'.
@@ -136,7 +136,7 @@ Playwright notes: default `expect` timeout (5 s) is shorter than the default 5-u
 
 #### 3.2. Non-numeric count and interval fall back to server defaults
 
-**File:** `e2e/live-updates/invalid-params-fallback.spec.ts`
+**File:** `e2e/live-updates/live-updates.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/live_updates?count=abc&interval=abc and set up a request listener for `/live_updates/events`.
@@ -151,7 +151,7 @@ Playwright notes: default `expect` timeout (5 s) is shorter than the default 5-u
 
 #### 3.3. Partially valid and repeated query parameters use first valid value
 
-**File:** `e2e/live-updates/partial-and-duplicate-params.spec.ts`
+**File:** `e2e/live-updates/live-updates.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/live_updates?count=2&interval=abc, capture the SSE request, click 'Start updates'.
@@ -167,7 +167,7 @@ Playwright notes: default `expect` timeout (5 s) is shorter than the default 5-u
 
 #### 4.1. Starting again after completion clears the list and reruns the stream
 
-**File:** `e2e/live-updates/restart-clears-and-reruns.spec.ts`
+**File:** `e2e/live-updates/live-updates.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/live_updates?count=2&interval=200 and set up a request listener for `/live_updates/events`.

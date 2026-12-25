@@ -12,7 +12,7 @@ Test the Typos page at https://the-internet.herokuapp.com/typos. The page is ser
 
 #### 1.1. Initial page structure and fixed text
 
-**File:** `e2e/typos/initial-page-structure.spec.ts`
+**File:** `e2e/typos/typos.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/typos.
@@ -29,7 +29,7 @@ Test the Typos page at https://the-internet.herokuapp.com/typos. The page is ser
 
 #### 1.2. Second paragraph displays one of two known variants
 
-**File:** `e2e/typos/second-paragraph-variants.spec.ts`
+**File:** `e2e/typos/typos.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/typos.
@@ -42,7 +42,7 @@ Test the Typos page at https://the-internet.herokuapp.com/typos. The page is ser
 
 #### 1.3. Variants differ only at the apostrophe character
 
-**File:** `e2e/typos/variants-diff-only-apostrophe.spec.ts`
+**File:** `e2e/typos/typos.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/typos and capture the trimmed text of the second paragraph.
@@ -58,7 +58,7 @@ Test the Typos page at https://the-internet.herokuapp.com/typos. The page is ser
 
 #### 1.4. Repeated reloads produce both typo and clean variants
 
-**File:** `e2e/typos/reloads-produce-both-variants.spec.ts`
+**File:** `e2e/typos/typos.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/typos and initialize an empty set of observed variants.
@@ -72,7 +72,7 @@ Test the Typos page at https://the-internet.herokuapp.com/typos. The page is ser
 
 #### 1.5. Heading and first paragraph remain stable across reloads
 
-**File:** `e2e/typos/fixed-content-stable.spec.ts`
+**File:** `e2e/typos/typos.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/typos and reload the page five times.
@@ -86,7 +86,7 @@ Test the Typos page at https://the-internet.herokuapp.com/typos. The page is ser
 
 #### 1.6. Page is server-rendered and works with JavaScript disabled
 
-**File:** `e2e/typos/server-rendered-no-js.spec.ts`
+**File:** `e2e/typos/typos.spec.ts`
 
 **Steps:**
   1. Open a fresh browser context with JavaScript disabled and navigate to https://the-internet.herokuapp.com/typos.
@@ -99,7 +99,7 @@ Test the Typos page at https://the-internet.herokuapp.com/typos. The page is ser
 
 #### 1.7. Page navigation and footer links
 
-**File:** `e2e/typos/page-navigation-links.spec.ts`
+**File:** `e2e/typos/typos.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/typos.

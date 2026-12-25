@@ -12,7 +12,7 @@ Test the TinyMCE page at https://the-internet.herokuapp.com/tinymce. The page ha
 
 #### 1.1. Initial editor state and hidden textarea
 
-**File:** `e2e/tinymce/initial-editor-state.spec.ts`
+**File:** `e2e/tinymce/tinymce.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/tinymce and wait for `.tox-tinymce` to be visible.
@@ -34,7 +34,7 @@ Test the TinyMCE page at https://the-internet.herokuapp.com/tinymce. The page ha
 
 #### 1.2. Toolbar buttons and menu structure
 
-**File:** `e2e/tinymce/toolbar-and-menus.spec.ts`
+**File:** `e2e/tinymce/tinymce.spec.ts`
 
 **Steps:**
   1. Navigate to /tinymce and wait for the editor to be visible.
@@ -58,7 +58,7 @@ Test the TinyMCE page at https://the-internet.herokuapp.com/tinymce. The page ha
 
 #### 2.1. Replace content by typing and sync the hidden textarea (API guidance)
 
-**File:** `e2e/tinymce/replace-content.spec.ts`
+**File:** `e2e/tinymce/tinymce.spec.ts`
 
 **Steps:**
   1. Navigate to /tinymce, wait for the editor, click the iframe body, press ControlOrMeta+A and type "Hello TinyMCE world".
@@ -77,7 +77,7 @@ Test the TinyMCE page at https://the-internet.herokuapp.com/tinymce. The page ha
 
 #### 2.2. Bold, italic, and center alignment with undo and redo
 
-**File:** `e2e/tinymce/bold-italic-align-undo-redo.spec.ts`
+**File:** `e2e/tinymce/tinymce.spec.ts`
 
 **Steps:**
   1. Navigate to /tinymce, wait for the editor, replace the content with "Hello TinyMCE world" (body click, ControlOrMeta+A, type) and select all text with ControlOrMeta+A.
@@ -99,7 +99,7 @@ Test the TinyMCE page at https://the-internet.herokuapp.com/tinymce. The page ha
 
 #### 2.3. Keyboard shortcuts toggle bold and control undo and redo
 
-**File:** `e2e/tinymce/keyboard-shortcuts.spec.ts`
+**File:** `e2e/tinymce/tinymce.spec.ts`
 
 **Steps:**
   1. Navigate to /tinymce, wait for the editor, replace the content with "Hello TinyMCE world", select all and click the "Bold" toolbar button.
@@ -115,7 +115,7 @@ Test the TinyMCE page at https://the-internet.herokuapp.com/tinymce. The page ha
 
 #### 2.4. Switch block format to Heading 1 and back to Paragraph
 
-**File:** `e2e/tinymce/heading-block-format.spec.ts`
+**File:** `e2e/tinymce/tinymce.spec.ts`
 
 **Steps:**
   1. Navigate to /tinymce, wait for the editor, click the format dropdown (`.tox-toolbar__primary button.tox-tbtn--select`), hover "Headings" and click "Heading 1".
@@ -131,7 +131,7 @@ Test the TinyMCE page at https://the-internet.herokuapp.com/tinymce. The page ha
 
 #### 2.5. Clear content, insert a horizontal line, and start a new document
 
-**File:** `e2e/tinymce/clear-hr-new-document.spec.ts`
+**File:** `e2e/tinymce/tinymce.spec.ts`
 
 **Steps:**
   1. Navigate to /tinymce, wait for the editor, click into the iframe body, press ControlOrMeta+A and press Backspace.
@@ -148,7 +148,7 @@ Test the TinyMCE page at https://the-internet.herokuapp.com/tinymce. The page ha
 
 #### 2.6. Indent and outdent multiple paragraphs
 
-**File:** `e2e/tinymce/indent-outdent-paragraphs.spec.ts`
+**File:** `e2e/tinymce/tinymce.spec.ts`
 
 **Steps:**
   1. Navigate to /tinymce, wait for the editor, click into the iframe body, select all and type "Line one", press Enter, then type "Line two".
@@ -161,7 +161,7 @@ Test the TinyMCE page at https://the-internet.herokuapp.com/tinymce. The page ha
 
 #### 2.7. Underline and clear formatting via the Format menu
 
-**File:** `e2e/tinymce/underline-clear-formatting.spec.ts`
+**File:** `e2e/tinymce/tinymce.spec.ts`
 
 **Steps:**
   1. Navigate to /tinymce, wait for the editor, replace the content with "Format me" and select all with ControlOrMeta+A.
@@ -177,7 +177,7 @@ Test the TinyMCE page at https://the-internet.herokuapp.com/tinymce. The page ha
 
 #### 3.1. Reload discards edits and resets the editor
 
-**File:** `e2e/tinymce/reload-discards-edits.spec.ts`
+**File:** `e2e/tinymce/tinymce.spec.ts`
 
 **Steps:**
   1. Navigate to /tinymce, wait for the editor, click into the iframe body, select all with ControlOrMeta+A and type "Persist?".

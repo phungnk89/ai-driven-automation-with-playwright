@@ -25,7 +25,7 @@ Playwright notes: headings are `h1`, so use `getByRole('heading', { level: 1, na
 
 #### 1.1. Initial state of /subdirectories
 
-**File:** `e2e/subdirectories/root-initial-state.spec.ts`
+**File:** `e2e/subdirectories/subdirectories.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/subdirectories (baseURL + /subdirectories) and keep the main response.
@@ -46,7 +46,7 @@ Playwright notes: headings are `h1`, so use `getByRole('heading', { level: 1, na
 
 #### 1.2. Root page links to both child directories with exact labels
 
-**File:** `e2e/subdirectories/root-links.spec.ts`
+**File:** `e2e/subdirectories/subdirectories.spec.ts`
 
 **Steps:**
   1. Navigate to /subdirectories.
@@ -67,7 +67,7 @@ Playwright notes: headings are `h1`, so use `getByRole('heading', { level: 1, na
 
 #### 2.1. /subdirectories/one shows its path and links to parent and sibling
 
-**File:** `e2e/subdirectories/child-one-content.spec.ts`
+**File:** `e2e/subdirectories/subdirectories.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/subdirectories/one and keep the main response.
@@ -86,7 +86,7 @@ Playwright notes: headings are `h1`, so use `getByRole('heading', { level: 1, na
 
 #### 2.2. /subdirectories/two shows its path and links to parent and sibling
 
-**File:** `e2e/subdirectories/child-two-content.spec.ts`
+**File:** `e2e/subdirectories/subdirectories.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/subdirectories/two and keep the main response.
@@ -105,7 +105,7 @@ Playwright notes: headings are `h1`, so use `getByRole('heading', { level: 1, na
 
 #### 2.3. Navigating the full section via links
 
-**File:** `e2e/subdirectories/navigation-via-links.spec.ts`
+**File:** `e2e/subdirectories/subdirectories.spec.ts`
 
 **Steps:**
   1. Navigate to /subdirectories.
@@ -132,7 +132,7 @@ Playwright notes: headings are `h1`, so use `getByRole('heading', { level: 1, na
 
 #### 3.1. Trailing slash paths return 404 Not Found
 
-**File:** `e2e/subdirectories/trailing-slash-404.spec.ts`
+**File:** `e2e/subdirectories/subdirectories.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/subdirectories/one/ (trailing slash) and keep the response.
@@ -155,7 +155,7 @@ Playwright notes: headings are `h1`, so use `getByRole('heading', { level: 1, na
 
 #### 3.2. Unknown child and deeper nested paths return 404 Not Found
 
-**File:** `e2e/subdirectories/unknown-paths-404.spec.ts`
+**File:** `e2e/subdirectories/subdirectories.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/subdirectories/three and keep the response.
@@ -173,7 +173,7 @@ Playwright notes: headings are `h1`, so use `getByRole('heading', { level: 1, na
 
 #### 3.3. Header home link and browser history navigation within the section
 
-**File:** `e2e/subdirectories/home-and-history-navigation.spec.ts`
+**File:** `e2e/subdirectories/subdirectories.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/subdirectories/one.

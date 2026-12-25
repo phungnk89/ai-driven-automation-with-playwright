@@ -12,7 +12,7 @@ Comprehensive Playwright test plan for the The Internet chat page at /chat. Cove
 
 #### 1.1. Fresh page and connection status
 
-**File:** `e2e/chat.spec.ts`
+**File:** `e2e/chat/core/core.spec.ts`
 
 **Steps:**
   1. Navigate directly to https://the-internet.herokuapp.com/chat.
@@ -29,7 +29,7 @@ Comprehensive Playwright test plan for the The Internet chat page at /chat. Cove
 
 #### 1.2. Join with a valid name
 
-**File:** `e2e/chat.spec.ts`
+**File:** `e2e/chat/core/core.spec.ts`
 
 **Steps:**
   1. On a fresh lobby page, enter 30-character name "abcdefghijklmnopqrstuvwxyzABCD" in Name.
@@ -41,7 +41,7 @@ Comprehensive Playwright test plan for the The Internet chat page at /chat. Cove
 
 #### 1.3. Prevent joining with an empty name
 
-**File:** `e2e/chat.spec.ts`
+**File:** `e2e/chat/core/core.spec.ts`
 
 **Steps:**
   1. On a fresh lobby page, leave Name empty and click Join.
@@ -52,7 +52,7 @@ Comprehensive Playwright test plan for the The Internet chat page at /chat. Cove
 
 #### 1.4. Prevent joining with whitespace-only name
 
-**File:** `e2e/chat.spec.ts`
+**File:** `e2e/chat/core/core.spec.ts`
 
 **Steps:**
   1. On a fresh lobby page, enter spaces in Name and click Join.
@@ -63,7 +63,7 @@ Comprehensive Playwright test plan for the The Internet chat page at /chat. Cove
 
 #### 1.5. Enforce 30-character name boundary
 
-**File:** `e2e/chat.spec.ts`
+**File:** `e2e/chat/core/core.spec.ts`
 
 **Steps:**
   1. Enter exactly 30 characters in Name and attempt to join.
@@ -75,7 +75,7 @@ Comprehensive Playwright test plan for the The Internet chat page at /chat. Cove
 
 #### 1.6. Send a normal message after joining
 
-**File:** `e2e/chat.spec.ts`
+**File:** `e2e/chat/core/core.spec.ts`
 
 **Steps:**
   1. Join a fresh lobby session with name "Alice".
@@ -89,7 +89,7 @@ Comprehensive Playwright test plan for the The Internet chat page at /chat. Cove
 
 #### 1.7. Send a message by keyboard
 
-**File:** `e2e/chat.spec.ts`
+**File:** `e2e/chat/core/core.spec.ts`
 
 **Steps:**
   1. Join with name "KeyboardUser".
@@ -100,7 +100,7 @@ Comprehensive Playwright test plan for the The Internet chat page at /chat. Cove
 
 #### 1.8. Prevent sending empty or whitespace-only messages
 
-**File:** `e2e/chat.spec.ts`
+**File:** `e2e/chat/core/core.spec.ts`
 
 **Steps:**
   1. Join a fresh lobby session.
@@ -114,7 +114,7 @@ Comprehensive Playwright test plan for the The Internet chat page at /chat. Cove
 
 #### 1.9. Enforce 500-character message boundary
 
-**File:** `e2e/chat.spec.ts`
+**File:** `e2e/chat/core/core.spec.ts`
 
 **Steps:**
   1. Join a fresh lobby session.
@@ -131,7 +131,7 @@ Comprehensive Playwright test plan for the The Internet chat page at /chat. Cove
 
 #### 2.1. Broadcast a message to all users in the same room
 
-**File:** `e2e/chat.spec.ts`
+**File:** `e2e/chat/real-time/real-time.spec.ts`
 
 **Steps:**
   1. Open one browser context on /chat?room=shared-room and join as "Alice".
@@ -147,7 +147,7 @@ Comprehensive Playwright test plan for the The Internet chat page at /chat. Cove
 
 #### 2.2. Keep different rooms isolated
 
-**File:** `e2e/chat.spec.ts`
+**File:** `e2e/chat/real-time/real-time.spec.ts`
 
 **Steps:**
   1. Open Context A on /chat?room=room-alpha and join as "AlphaUser".
@@ -163,7 +163,7 @@ Comprehensive Playwright test plan for the The Internet chat page at /chat. Cove
 
 #### 2.3. Verify supported custom room names
 
-**File:** `e2e/chat.spec.ts`
+**File:** `e2e/chat/real-time/real-time.spec.ts`
 
 **Steps:**
   1. Open /chat?room=room-1_Test and wait for Connected.
@@ -175,7 +175,7 @@ Comprehensive Playwright test plan for the The Internet chat page at /chat. Cove
 
 #### 2.4. Verify invalid custom room characters are handled safely
 
-**File:** `e2e/chat.spec.ts`
+**File:** `e2e/chat/real-time/real-time.spec.ts`
 
 **Steps:**
   1. Navigate to /chat?room=room with an invalid character such as a space or slash, if the URL permits it.
@@ -187,7 +187,7 @@ Comprehensive Playwright test plan for the The Internet chat page at /chat. Cove
 
 #### 2.5. Show join and leave notices
 
-**File:** `e2e/chat.spec.ts`
+**File:** `e2e/chat/real-time/real-time.spec.ts`
 
 **Steps:**
   1. Open two independent contexts in the same isolated room and join as "JoinUser" then "LeaveUser".
@@ -198,7 +198,7 @@ Comprehensive Playwright test plan for the The Internet chat page at /chat. Cove
 
 #### 2.6. Messages are ephemeral and not restored on reload
 
-**File:** `e2e/chat.spec.ts`
+**File:** `e2e/chat/real-time/real-time.spec.ts`
 
 **Steps:**
   1. Join a fresh isolated room as "EphemeralUser" and send "Temporary message".
@@ -210,7 +210,7 @@ Comprehensive Playwright test plan for the The Internet chat page at /chat. Cove
 
 #### 2.7. Prevent HTML and script content from executing
 
-**File:** `e2e/chat.spec.ts`
+**File:** `e2e/chat/real-time/real-time.spec.ts`
 
 **Steps:**
   1. Join a fresh isolated room and send text such as <script>alert('chat')</script> and <b>bold</b>.
@@ -220,7 +220,7 @@ Comprehensive Playwright test plan for the The Internet chat page at /chat. Cove
 
 #### 2.8. Support Unicode and punctuation in names and messages
 
-**File:** `e2e/chat.spec.ts`
+**File:** `e2e/chat/real-time/real-time.spec.ts`
 
 **Steps:**
   1. Join in a fresh isolated room using a 30-character-compatible name containing Unicode or punctuation, such as "Nguyen Phung".

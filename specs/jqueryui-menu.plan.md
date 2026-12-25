@@ -12,7 +12,7 @@ Test the jQuery UI Menu page at https://the-internet.herokuapp.com/jqueryui/menu
 
 #### 1.1. Initial page state and initialized menu structure
 
-**File:** `e2e/jqueryui-menu/initial-state.spec.ts`
+**File:** `e2e/jqueryui-menu/jqueryui-menu.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/jqueryui/menu (baseURL + /jqueryui/menu).
@@ -34,7 +34,7 @@ Test the jQuery UI Menu page at https://the-internet.herokuapp.com/jqueryui/menu
 
 #### 1.2. Hovering Enabled opens the first submenu after the widget delay
 
-**File:** `e2e/jqueryui-menu/hover-enabled-submenu.spec.ts`
+**File:** `e2e/jqueryui-menu/jqueryui-menu.spec.ts`
 
 **Steps:**
   1. Navigate to /jqueryui/menu.
@@ -50,7 +50,7 @@ Test the jQuery UI Menu page at https://the-internet.herokuapp.com/jqueryui/menu
 
 #### 1.3. Hovering Downloads opens the third-level download submenu and highlight moves
 
-**File:** `e2e/jqueryui-menu/hover-downloads-submenu.spec.ts`
+**File:** `e2e/jqueryui-menu/jqueryui-menu.spec.ts`
 
 **Steps:**
   1. Navigate to /jqueryui/menu, hover 'Enabled' and wait for 'Downloads' to become visible.
@@ -66,7 +66,7 @@ Test the jQuery UI Menu page at https://the-internet.herokuapp.com/jqueryui/menu
 
 #### 1.4. Disabled item cannot be activated and its submenu is never revealed
 
-**File:** `e2e/jqueryui-menu/disabled-item.spec.ts`
+**File:** `e2e/jqueryui-menu/jqueryui-menu.spec.ts`
 
 **Steps:**
   1. Navigate to /jqueryui/menu.
@@ -82,7 +82,7 @@ Test the jQuery UI Menu page at https://the-internet.herokuapp.com/jqueryui/menu
 
 #### 1.5. Clicking parent items updates the hash and keeps submenus open
 
-**File:** `e2e/jqueryui-menu/click-parent-items.spec.ts`
+**File:** `e2e/jqueryui-menu/jqueryui-menu.spec.ts`
 
 **Steps:**
   1. Navigate to /jqueryui/menu, hover 'Enabled' and wait for 'Downloads' to become visible.
@@ -102,7 +102,7 @@ Test the jQuery UI Menu page at https://the-internet.herokuapp.com/jqueryui/menu
 
 #### 2.1. Back to JQuery UI navigates to the jQuery UI page
 
-**File:** `e2e/jqueryui-menu/back-to-jquery-ui.spec.ts`
+**File:** `e2e/jqueryui-menu/jqueryui-menu.spec.ts`
 
 **Steps:**
   1. Navigate to /jqueryui/menu, hover 'Enabled' and wait for 'Downloads' and 'Back to JQuery UI' to become visible.
@@ -115,7 +115,7 @@ Test the jQuery UI Menu page at https://the-internet.herokuapp.com/jqueryui/menu
 
 #### 2.2. PDF, CSV and Excel links download files without navigating
 
-**File:** `e2e/jqueryui-menu/download-items.spec.ts`
+**File:** `e2e/jqueryui-menu/jqueryui-menu.spec.ts`
 
 **Steps:**
   1. Navigate to /jqueryui/menu, hover 'Enabled', wait for 'Downloads' visible, hover 'Downloads', wait for 'PDF', 'CSV' and 'Excel' visible.
@@ -137,7 +137,7 @@ Test the jQuery UI Menu page at https://the-internet.herokuapp.com/jqueryui/menu
 
 #### 2.3. Open Downloads submenu overlays and blocks Back to JQuery UI
 
-**File:** `e2e/jqueryui-menu/submenu-overlays-back.spec.ts`
+**File:** `e2e/jqueryui-menu/jqueryui-menu.spec.ts`
 
 **Steps:**
   1. Navigate to /jqueryui/menu at 1280x720, hover 'Enabled', wait for 'Downloads' visible, hover 'Downloads', wait for 'PDF', 'CSV' and 'Excel' visible.
@@ -157,7 +157,7 @@ Test the jQuery UI Menu page at https://the-internet.herokuapp.com/jqueryui/menu
 
 #### 3.1. Keyboard focus and top-level arrow navigation include the disabled item
 
-**File:** `e2e/jqueryui-menu/keyboard-top-level-navigation.spec.ts`
+**File:** `e2e/jqueryui-menu/jqueryui-menu.spec.ts`
 
 **Steps:**
   1. Navigate to /jqueryui/menu and press Tab until the active element is `ul#menu` (observed order: 'Skip to content', home link, GitHub source link, 'JQuery UI Menus' link, then `#menu`).
@@ -177,7 +177,7 @@ Test the jQuery UI Menu page at https://the-internet.herokuapp.com/jqueryui/menu
 
 #### 3.2. Keyboard opens the Enabled submenu visually but cannot enter it
 
-**File:** `e2e/jqueryui-menu/keyboard-submenu-limitation.spec.ts`
+**File:** `e2e/jqueryui-menu/jqueryui-menu.spec.ts`
 
 **Steps:**
   1. Navigate to /jqueryui/menu, attach a `pageerror` listener, focus `#menu` and press ArrowDown.

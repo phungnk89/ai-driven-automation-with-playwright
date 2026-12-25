@@ -22,7 +22,7 @@ Routing / error handling: only /dynamic_loading/1 and /dynamic_loading/2 are val
 
 #### 1.1. Index initial state and links
 
-**File:** `e2e/dynamic-loading/index-initial-state.spec.ts`
+**File:** `e2e/dynamic-loading/dynamic-loading.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/dynamic_loading.
@@ -38,7 +38,7 @@ Routing / error handling: only /dynamic_loading/1 and /dynamic_loading/2 are val
 
 #### 1.2. Index to Example 1 navigation and back
 
-**File:** `e2e/dynamic-loading/index-example1-navigation.spec.ts`
+**File:** `e2e/dynamic-loading/dynamic-loading.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/dynamic_loading.
@@ -55,7 +55,7 @@ Routing / error handling: only /dynamic_loading/1 and /dynamic_loading/2 are val
 
 #### 1.3. Index to Example 2 navigation and back
 
-**File:** `e2e/dynamic-loading/index-example2-navigation.spec.ts`
+**File:** `e2e/dynamic-loading/dynamic-loading.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/dynamic_loading.
@@ -72,7 +72,7 @@ Routing / error handling: only /dynamic_loading/1 and /dynamic_loading/2 are val
 
 #### 1.4. Header home link leads back to the Dynamic Loading index
 
-**File:** `e2e/dynamic-loading/home-link-navigation.spec.ts`
+**File:** `e2e/dynamic-loading/dynamic-loading.spec.ts`
 
 **Steps:**
   1. Navigate directly to https://the-internet.herokuapp.com/dynamic_loading/1.
@@ -88,7 +88,7 @@ Routing / error handling: only /dynamic_loading/1 and /dynamic_loading/2 are val
 
 #### 1.5. Skip to content link is the first Tab stop and jumps to main content
 
-**File:** `e2e/dynamic-loading/skip-to-content.spec.ts`
+**File:** `e2e/dynamic-loading/dynamic-loading.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/dynamic_loading.
@@ -107,7 +107,7 @@ Routing / error handling: only /dynamic_loading/1 and /dynamic_loading/2 are val
 
 #### 2.1. Example 1 initial state
 
-**File:** `e2e/dynamic-loading/example1-initial-state.spec.ts`
+**File:** `e2e/dynamic-loading/dynamic-loading.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/dynamic_loading/1.
@@ -120,7 +120,7 @@ Routing / error handling: only /dynamic_loading/1 and /dynamic_loading/2 are val
 
 #### 2.2. Start shows the loading indicator then reveals the hidden result
 
-**File:** `e2e/dynamic-loading/example1-loading-happy-path.spec.ts`
+**File:** `e2e/dynamic-loading/dynamic-loading.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/dynamic_loading/1.
@@ -138,7 +138,7 @@ Routing / error handling: only /dynamic_loading/1 and /dynamic_loading/2 are val
 
 #### 2.3. Loading indicator remains visible until the delay completes (timing boundary)
 
-**File:** `e2e/dynamic-loading/example1-loading-timing-boundary.spec.ts`
+**File:** `e2e/dynamic-loading/dynamic-loading.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/dynamic_loading/1.
@@ -157,7 +157,7 @@ Routing / error handling: only /dynamic_loading/1 and /dynamic_loading/2 are val
 
 #### 2.4. Reloading while loading cancels the pending load and resets the page
 
-**File:** `e2e/dynamic-loading/example1-reload-during-loading.spec.ts`
+**File:** `e2e/dynamic-loading/dynamic-loading.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/dynamic_loading/1.
@@ -174,7 +174,7 @@ Routing / error handling: only /dynamic_loading/1 and /dynamic_loading/2 are val
 
 #### 2.5. Reloading after completion resets the page and allows a second run
 
-**File:** `e2e/dynamic-loading/example1-reload-after-completion.spec.ts`
+**File:** `e2e/dynamic-loading/dynamic-loading.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/dynamic_loading/1.
@@ -196,7 +196,7 @@ Routing / error handling: only /dynamic_loading/1 and /dynamic_loading/2 are val
 
 #### 2.6. Start can be activated with the keyboard
 
-**File:** `e2e/dynamic-loading/example1-keyboard-start.spec.ts`
+**File:** `e2e/dynamic-loading/dynamic-loading.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/dynamic_loading/1.
@@ -217,7 +217,7 @@ Routing / error handling: only /dynamic_loading/1 and /dynamic_loading/2 are val
 
 #### 3.1. Example 2 initial state
 
-**File:** `e2e/dynamic-loading/example2-initial-state.spec.ts`
+**File:** `e2e/dynamic-loading/dynamic-loading.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/dynamic_loading/2.
@@ -230,7 +230,7 @@ Routing / error handling: only /dynamic_loading/1 and /dynamic_loading/2 are val
 
 #### 3.2. Start shows the loading indicator then renders the result after the fact
 
-**File:** `e2e/dynamic-loading/example2-loading-happy-path.spec.ts`
+**File:** `e2e/dynamic-loading/dynamic-loading.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/dynamic_loading/2.
@@ -247,7 +247,7 @@ Routing / error handling: only /dynamic_loading/1 and /dynamic_loading/2 are val
 
 #### 3.3. Result does not exist before the delay completes (timing boundary)
 
-**File:** `e2e/dynamic-loading/example2-loading-timing-boundary.spec.ts`
+**File:** `e2e/dynamic-loading/dynamic-loading.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/dynamic_loading/2.
@@ -266,7 +266,7 @@ Routing / error handling: only /dynamic_loading/1 and /dynamic_loading/2 are val
 
 #### 3.4. Reloading while loading cancels the pending render and resets the page
 
-**File:** `e2e/dynamic-loading/example2-reload-during-loading.spec.ts`
+**File:** `e2e/dynamic-loading/dynamic-loading.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/dynamic_loading/2.
@@ -283,7 +283,7 @@ Routing / error handling: only /dynamic_loading/1 and /dynamic_loading/2 are val
 
 #### 3.5. Reloading after completion resets the page and allows a second run
 
-**File:** `e2e/dynamic-loading/example2-reload-after-completion.spec.ts`
+**File:** `e2e/dynamic-loading/dynamic-loading.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/dynamic_loading/2.
@@ -305,7 +305,7 @@ Routing / error handling: only /dynamic_loading/1 and /dynamic_loading/2 are val
 
 #### 3.6. Start can be activated with the keyboard
 
-**File:** `e2e/dynamic-loading/example2-keyboard-start.spec.ts`
+**File:** `e2e/dynamic-loading/dynamic-loading.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/dynamic_loading/2.
@@ -326,7 +326,7 @@ Routing / error handling: only /dynamic_loading/1 and /dynamic_loading/2 are val
 
 #### 4.1. Complete both examples sequentially starting from the index
 
-**File:** `e2e/dynamic-loading/both-examples-sequential-flow.spec.ts`
+**File:** `e2e/dynamic-loading/dynamic-loading.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/dynamic_loading.
@@ -350,7 +350,7 @@ Routing / error handling: only /dynamic_loading/1 and /dynamic_loading/2 are val
 
 #### 4.2. Out-of-range example numbers return HTTP 404
 
-**File:** `e2e/dynamic-loading/unknown-example-not-found.spec.ts`
+**File:** `e2e/dynamic-loading/dynamic-loading.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/dynamic_loading/3 and capture the response.
@@ -368,7 +368,7 @@ Routing / error handling: only /dynamic_loading/1 and /dynamic_loading/2 are val
 
 #### 4.3. Non-numeric example path returns HTTP 404
 
-**File:** `e2e/dynamic-loading/invalid-example-path-not-found.spec.ts`
+**File:** `e2e/dynamic-loading/dynamic-loading.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/dynamic_loading/abc and capture the response.
@@ -378,7 +378,7 @@ Routing / error handling: only /dynamic_loading/1 and /dynamic_loading/2 are val
 
 #### 4.4. Trailing-slash URLs return HTTP 404
 
-**File:** `e2e/dynamic-loading/trailing-slash-not-found.spec.ts`
+**File:** `e2e/dynamic-loading/dynamic-loading.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/dynamic_loading/ and capture the response.

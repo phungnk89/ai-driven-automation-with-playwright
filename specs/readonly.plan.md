@@ -12,7 +12,7 @@ Test the Read-only Inputs page at https://the-internet.herokuapp.com/readonly. T
 
 #### 1.1. Initial state of the read-only form
 
-**File:** `e2e/readonly/readonly-initial-state.spec.ts`
+**File:** `e2e/readonly/readonly.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/readonly (fresh page load).
@@ -27,7 +27,7 @@ Test the Read-only Inputs page at https://the-internet.herokuapp.com/readonly. T
 
 #### 1.2. Editable text field accepts typing and fill
 
-**File:** `e2e/readonly/readonly-editable-input.spec.ts`
+**File:** `e2e/readonly/readonly.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/readonly.
@@ -43,7 +43,7 @@ Test the Read-only Inputs page at https://the-internet.herokuapp.com/readonly. T
 
 #### 1.3. Clearing the editable text field and retyping
 
-**File:** `e2e/readonly/readonly-clear-and-retype.spec.ts`
+**File:** `e2e/readonly/readonly.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/readonly.
@@ -59,7 +59,7 @@ Test the Read-only Inputs page at https://the-internet.herokuapp.com/readonly. T
 
 #### 1.4. Checking the checkbox makes the text field read-only
 
-**File:** `e2e/readonly/readonly-checkbox-locks-textfield.spec.ts`
+**File:** `e2e/readonly/readonly.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/readonly.
@@ -75,7 +75,7 @@ Test the Read-only Inputs page at https://the-internet.herokuapp.com/readonly. T
 
 #### 1.5. Unchecking the checkbox restores the editable text field
 
-**File:** `e2e/readonly/readonly-checkbox-restores-textfield.spec.ts`
+**File:** `e2e/readonly/readonly.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/readonly.
@@ -89,7 +89,7 @@ Test the Read-only Inputs page at https://the-internet.herokuapp.com/readonly. T
 
 #### 1.6. Always read-only field rejects edits while remaining focusable
 
-**File:** `e2e/readonly/readonly-always-readonly.spec.ts`
+**File:** `e2e/readonly/readonly.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/readonly.
@@ -104,7 +104,7 @@ Test the Read-only Inputs page at https://the-internet.herokuapp.com/readonly. T
 
 #### 1.7. Disabled field cannot be focused, edited, or tabbed to
 
-**File:** `e2e/readonly/readonly-disabled-input.spec.ts`
+**File:** `e2e/readonly/readonly.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/readonly.
@@ -119,7 +119,7 @@ Test the Read-only Inputs page at https://the-internet.herokuapp.com/readonly. T
 
 #### 1.8. Reload resets checkbox-driven state and values
 
-**File:** `e2e/readonly/readonly-reload-reset.spec.ts`
+**File:** `e2e/readonly/readonly.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/readonly.
@@ -134,7 +134,7 @@ Test the Read-only Inputs page at https://the-internet.herokuapp.com/readonly. T
 
 #### 1.9. Tab order and label associations of the form controls
 
-**File:** `e2e/readonly/readonly-tab-order-labels.spec.ts`
+**File:** `e2e/readonly/readonly.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/readonly and press Tab repeatedly from the top of the page.

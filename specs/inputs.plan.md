@@ -14,7 +14,7 @@ Live Chromium validation and typing behavior (default step is 1 because no `step
 
 #### 1.1. Initial page state and input attributes
 
-**File:** `e2e/inputs/initial-state.spec.ts`
+**File:** `e2e/inputs/inputs.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/inputs (baseURL + /inputs).
@@ -32,7 +32,7 @@ Live Chromium validation and typing behavior (default step is 1 because no `step
 
 #### 1.2. Valid integers and sign normalization are accepted
 
-**File:** `e2e/inputs/valid-integers.spec.ts`
+**File:** `e2e/inputs/inputs.spec.ts`
 
 **Steps:**
   1. Navigate to /inputs and fill the number input with '42'.
@@ -52,7 +52,7 @@ Live Chromium validation and typing behavior (default step is 1 because no `step
 
 #### 1.3. Scientific notation is accepted, including intermediate typing state
 
-**File:** `e2e/inputs/scientific-notation.spec.ts`
+**File:** `e2e/inputs/inputs.spec.ts`
 
 **Steps:**
   1. Navigate to /inputs, fill the input with '1e3', then with '1E3', then with '1e2'.
@@ -73,7 +73,7 @@ Live Chromium validation and typing behavior (default step is 1 because no `step
 
 #### 2.1. Decimal values are retained but fail default step validation
 
-**File:** `e2e/inputs/decimal-step-validation.spec.ts`
+**File:** `e2e/inputs/inputs.spec.ts`
 
 **Steps:**
   1. Navigate to /inputs and fill '3.14'.
@@ -100,7 +100,7 @@ Live Chromium validation and typing behavior (default step is 1 because no `step
 
 #### 2.2. Letters and mixed alphanumeric input are filtered out
 
-**File:** `e2e/inputs/letters-filtered.spec.ts`
+**File:** `e2e/inputs/inputs.spec.ts`
 
 **Steps:**
   1. Navigate to /inputs, focus the empty input and type 'abc'.
@@ -118,7 +118,7 @@ Live Chromium validation and typing behavior (default step is 1 because no `step
 
 #### 2.3. Playwright fill rejects non-numeric text and keeps the previous value
 
-**File:** `e2e/inputs/fill-rejects-nonnumeric.spec.ts`
+**File:** `e2e/inputs/inputs.spec.ts`
 
 **Steps:**
   1. Navigate to /inputs and fill the input with '42'.
@@ -135,7 +135,7 @@ Live Chromium validation and typing behavior (default step is 1 because no `step
 
 #### 2.4. Incomplete numeric entry shows the badInput state
 
-**File:** `e2e/inputs/incomplete-entry-badinput.spec.ts`
+**File:** `e2e/inputs/inputs.spec.ts`
 
 **Steps:**
   1. Navigate to /inputs, focus the empty input and type '-'.
@@ -154,7 +154,7 @@ Live Chromium validation and typing behavior (default step is 1 because no `step
 
 #### 2.5. Overflow, non-finite and precision boundary values
 
-**File:** `e2e/inputs/overflow-precision-boundaries.spec.ts`
+**File:** `e2e/inputs/inputs.spec.ts`
 
 **Steps:**
   1. Navigate to /inputs and fill '1e309', then '-1e309'.
@@ -170,7 +170,7 @@ Live Chromium validation and typing behavior (default step is 1 because no `step
 
 #### 2.6. Arrow key stepping and mouse wheel changes
 
-**File:** `e2e/inputs/arrow-keys-wheel.spec.ts`
+**File:** `e2e/inputs/inputs.spec.ts`
 
 **Steps:**
   1. Navigate to /inputs, focus the empty input and press ArrowUp, ArrowUp, ArrowDown.
@@ -191,7 +191,7 @@ Live Chromium validation and typing behavior (default step is 1 because no `step
 
 #### 3.1. Blur keeps value, Enter does not submit and reload resets the field
 
-**File:** `e2e/inputs/blur-enter-reload.spec.ts`
+**File:** `e2e/inputs/inputs.spec.ts`
 
 **Steps:**
   1. Navigate to /inputs and fill the input with '42'.

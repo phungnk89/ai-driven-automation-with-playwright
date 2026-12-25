@@ -12,7 +12,7 @@ Test the Secure File Downloader page at https://the-internet.herokuapp.com/downl
 
 #### 1.1. Unauthenticated access is rejected with 401 and a Basic challenge
 
-**File:** `e2e/download-secure/unauthenticated-401.spec.ts`
+**File:** `e2e/download-secure/download-secure.spec.ts`
 
 **Steps:**
   1. In a fresh browser context without httpCredentials, navigate to https://the-internet.herokuapp.com/download_secure.
@@ -26,7 +26,7 @@ Test the Secure File Downloader page at https://the-internet.herokuapp.com/downl
 
 #### 1.2. Wrong credentials are rejected
 
-**File:** `e2e/download-secure/wrong-credentials-401.spec.ts`
+**File:** `e2e/download-secure/download-secure.spec.ts`
 
 **Steps:**
   1. Create a browser context with httpCredentials { username: 'admin', password: 'wrong' } and navigate to /download_secure.
@@ -37,7 +37,7 @@ Test the Secure File Downloader page at https://the-internet.herokuapp.com/downl
 
 #### 1.3. Correct credentials admin/admin open the file list
 
-**File:** `e2e/download-secure/valid-credentials-access.spec.ts`
+**File:** `e2e/download-secure/download-secure.spec.ts`
 
 **Steps:**
   1. Create a browser context with httpCredentials { username: 'admin', password: 'admin' } and navigate to /download_secure.
@@ -53,7 +53,7 @@ Test the Secure File Downloader page at https://the-internet.herokuapp.com/downl
 
 #### 2.1. Authorized page lists well-formed unique file links
 
-**File:** `e2e/download-secure/file-links-well-formed.spec.ts`
+**File:** `e2e/download-secure/download-secure.spec.ts`
 
 **Steps:**
   1. With httpCredentials admin/admin, navigate to /download_secure.
@@ -67,7 +67,7 @@ Test the Secure File Downloader page at https://the-internet.herokuapp.com/downl
 
 #### 2.2. Download a plain text file (sample.txt)
 
-**File:** `e2e/download-secure/download-text-file.spec.ts`
+**File:** `e2e/download-secure/download-secure.spec.ts`
 
 **Steps:**
   1. With httpCredentials admin/admin, navigate to /download_secure and register page.waitForEvent('download') before clicking the link 'sample.txt'.
@@ -81,7 +81,7 @@ Test the Secure File Downloader page at https://the-internet.herokuapp.com/downl
 
 #### 2.3. Download a PDF file (sample.pdf)
 
-**File:** `e2e/download-secure/download-pdf-file.spec.ts`
+**File:** `e2e/download-secure/download-secure.spec.ts`
 
 **Steps:**
   1. With httpCredentials admin/admin, navigate to /download_secure and register page.waitForEvent('download') before clicking the link 'sample.pdf'.
@@ -95,7 +95,7 @@ Test the Secure File Downloader page at https://the-internet.herokuapp.com/downl
 
 #### 2.4. Download structured data files (sample.csv and sample.json)
 
-**File:** `e2e/download-secure/download-data-files.spec.ts`
+**File:** `e2e/download-secure/download-secure.spec.ts`
 
 **Steps:**
   1. With httpCredentials admin/admin, navigate to /download_secure and click 'sample.csv' while awaiting the download event.
@@ -108,7 +108,7 @@ Test the Secure File Downloader page at https://the-internet.herokuapp.com/downl
 
 #### 2.5. Download files chosen dynamically from the list
 
-**File:** `e2e/download-secure/download-dynamic-links.spec.ts`
+**File:** `e2e/download-secure/download-secure.spec.ts`
 
 **Steps:**
   1. With httpCredentials admin/admin, navigate to /download_secure and read the first three file links' labels (at exploration time the first is '1102__________.png', a 322035-byte PNG).
@@ -124,7 +124,7 @@ Test the Secure File Downloader page at https://the-internet.herokuapp.com/downl
 
 #### 3.1. Direct file URLs also require authentication
 
-**File:** `e2e/download-secure/direct-file-requires-auth.spec.ts`
+**File:** `e2e/download-secure/download-secure.spec.ts`
 
 **Steps:**
   1. In a fresh browser context without httpCredentials, navigate directly to https://the-internet.herokuapp.com/download_secure/sample.txt.
@@ -136,7 +136,7 @@ Test the Secure File Downloader page at https://the-internet.herokuapp.com/downl
 
 #### 3.2. Nonexistent file returns 404 after authentication
 
-**File:** `e2e/download-secure/missing-file-404.spec.ts`
+**File:** `e2e/download-secure/download-secure.spec.ts`
 
 **Steps:**
   1. Using the request fixture with httpCredentials admin/admin, GET https://the-internet.herokuapp.com/download_secure/does-not-exist.txt.
@@ -148,7 +148,7 @@ Test the Secure File Downloader page at https://the-internet.herokuapp.com/downl
 
 #### 3.3. Reload preserves authentication and downloads keep working
 
-**File:** `e2e/download-secure/reload-preserves-session.spec.ts`
+**File:** `e2e/download-secure/download-secure.spec.ts`
 
 **Steps:**
   1. With httpCredentials admin/admin, navigate to /download_secure and record the number of file links inside #content.

@@ -16,7 +16,7 @@ Playwright notes (live-verified unless marked API guidance): the `Frame` API `pa
 
 #### 1.1. Initial frameset structure and frame inventory
 
-**File:** `e2e/nested-frames/initial-frameset.spec.ts`
+**File:** `e2e/nested-frames/nested-frames.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/nested_frames.
@@ -35,7 +35,7 @@ Playwright notes (live-verified unless marked API guidance): the `Frame` API `pa
 
 #### 1.2. Top-level frames expose the expected child structure
 
-**File:** `e2e/nested-frames/top-level-frames.spec.ts`
+**File:** `e2e/nested-frames/nested-frames.spec.ts`
 
 **Steps:**
   1. Navigate to /nested_frames and resolve `page.frame({ name: 'frame-top' })` and `page.frame({ name: 'frame-bottom' })`.
@@ -49,7 +49,7 @@ Playwright notes (live-verified unless marked API guidance): the `Frame` API `pa
 
 #### 1.3. Read the left and right frames
 
-**File:** `e2e/nested-frames/left-right-frames.spec.ts`
+**File:** `e2e/nested-frames/nested-frames.spec.ts`
 
 **Steps:**
   1. Navigate to /nested_frames and resolve `page.frame({ name: 'frame-left' })`.
@@ -63,7 +63,7 @@ Playwright notes (live-verified unless marked API guidance): the `Frame` API `pa
 
 #### 1.4. Read the middle frame through its content element
 
-**File:** `e2e/nested-frames/middle-frame.spec.ts`
+**File:** `e2e/nested-frames/nested-frames.spec.ts`
 
 **Steps:**
   1. Navigate to /nested_frames and resolve `page.frame({ name: 'frame-middle' })`.
@@ -76,7 +76,7 @@ Playwright notes (live-verified unless marked API guidance): the `Frame` API `pa
 
 #### 1.5. Chained frameLocator reaches each nested frame
 
-**File:** `e2e/nested-frames/chained-frame-locator.spec.ts`
+**File:** `e2e/nested-frames/nested-frames.spec.ts`
 
 **Steps:**
   1. Navigate to /nested_frames.
@@ -90,7 +90,7 @@ Playwright notes (live-verified unless marked API guidance): the `Frame` API `pa
 
 #### 1.6. The bottom frame is a sibling of frame-top, not its child
 
-**File:** `e2e/nested-frames/bottom-frame-sibling.spec.ts`
+**File:** `e2e/nested-frames/nested-frames.spec.ts`
 
 **Steps:**
   1. Navigate to /nested_frames.
@@ -104,7 +104,7 @@ Playwright notes (live-verified unless marked API guidance): the `Frame` API `pa
 
 #### 1.7. Direct navigation to /frame_top renders its three child frames
 
-**File:** `e2e/nested-frames/direct-frame-top.spec.ts`
+**File:** `e2e/nested-frames/nested-frames.spec.ts`
 
 **Steps:**
   1. Navigate directly to https://the-internet.herokuapp.com/frame_top.
@@ -118,7 +118,7 @@ Playwright notes (live-verified unless marked API guidance): the `Frame` API `pa
 
 #### 1.8. Locators on the main page do not cross frame boundaries
 
-**File:** `e2e/nested-frames/main-page-does-not-pierce-frames.spec.ts`
+**File:** `e2e/nested-frames/nested-frames.spec.ts`
 
 **Steps:**
   1. Navigate to /nested_frames.

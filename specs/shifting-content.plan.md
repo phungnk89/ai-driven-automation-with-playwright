@@ -12,7 +12,7 @@ Test the Shifting Content pages at https://the-internet.herokuapp.com/shifting_c
 
 #### 1.1. Index page content and links to the three variants
 
-**File:** `e2e/shifting-content/shifting-content-index.spec.ts`
+**File:** `e2e/shifting-content/shifting-content.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/shifting_content.
@@ -30,7 +30,7 @@ Test the Shifting Content pages at https://the-internet.herokuapp.com/shifting_c
 
 #### 1.2. Index query parameters are ignored and unknown subpaths return 404
 
-**File:** `e2e/shifting-content/shifting-content-ignored-params-404.spec.ts`
+**File:** `e2e/shifting-content/shifting-content.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/shifting_content?mode=menu&time=2&pixel_shift=100.
@@ -44,7 +44,7 @@ Test the Shifting Content pages at https://the-internet.herokuapp.com/shifting_c
 
 #### 1.3. Menu page structure and default alternating shift in a fresh session
 
-**File:** `e2e/shifting-content/shifting-content-menu-default-shift.spec.ts`
+**File:** `e2e/shifting-content/shifting-content.spec.ts`
 
 **Steps:**
   1. Set viewport to 1280x800 and navigate to https://the-internet.herokuapp.com/shifting_content/menu (fresh session).
@@ -62,7 +62,7 @@ Test the Shifting Content pages at https://the-internet.herokuapp.com/shifting_c
 
 #### 1.4. Menu pixel_shift=100 changes the shift distance
 
-**File:** `e2e/shifting-content/shifting-content-menu-pixel-shift.spec.ts`
+**File:** `e2e/shifting-content/shifting-content.spec.ts`
 
 **Steps:**
   1. In a fresh session with viewport 1280x800, navigate to https://the-internet.herokuapp.com/shifting_content/menu?pixel_shift=100.
@@ -76,7 +76,7 @@ Test the Shifting Content pages at https://the-internet.herokuapp.com/shifting_c
 
 #### 1.5. Menu zero, negative, and non-numeric pixel_shift values produce no shift
 
-**File:** `e2e/shifting-content/shifting-content-menu-invalid-shift.spec.ts`
+**File:** `e2e/shifting-content/shifting-content.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/shifting_content/menu?pixel_shift=0.
@@ -93,7 +93,7 @@ Test the Shifting Content pages at https://the-internet.herokuapp.com/shifting_c
 
 #### 1.6. Menu mode=random chooses a shift within the allowed range per load
 
-**File:** `e2e/shifting-content/shifting-content-menu-random-mode.spec.ts`
+**File:** `e2e/shifting-content/shifting-content.spec.ts`
 
 **Steps:**
   1. In a fresh session navigate to https://the-internet.herokuapp.com/shifting_content/menu?mode=random.
@@ -107,7 +107,7 @@ Test the Shifting Content pages at https://the-internet.herokuapp.com/shifting_c
 
 #### 1.7. Image page structure and default alternating shift
 
-**File:** `e2e/shifting-content/shifting-content-image-default-shift.spec.ts`
+**File:** `e2e/shifting-content/shifting-content.spec.ts`
 
 **Steps:**
   1. Set viewport to 1280x800 and navigate to https://the-internet.herokuapp.com/shifting_content/image (fresh session).
@@ -125,7 +125,7 @@ Test the Shifting Content pages at https://the-internet.herokuapp.com/shifting_c
 
 #### 1.8. Image query parameters: pixel_shift, mode, image_type=simple, and invalid values
 
-**File:** `e2e/shifting-content/shifting-content-image-params.spec.ts`
+**File:** `e2e/shifting-content/shifting-content.spec.ts`
 
 **Steps:**
   1. In a fresh session navigate to https://the-internet.herokuapp.com/shifting_content/image?pixel_shift=100, wait for the image, and record x.
@@ -141,7 +141,7 @@ Test the Shifting Content pages at https://the-internet.herokuapp.com/shifting_c
 
 #### 1.9. List page uses br-separated lines with randomized order on each load
 
-**File:** `e2e/shifting-content/shifting-content-list-random-order.spec.ts`
+**File:** `e2e/shifting-content/shifting-content.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/shifting_content/list.

@@ -18,7 +18,7 @@ Playwright notes (live-verified unless marked API guidance): Playwright's `locat
 
 #### 1.1. Initial state of all pointer widgets
 
-**File:** `e2e/pointer-events/initial-state.spec.ts`
+**File:** `e2e/pointer-events/pointer-events.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/pointer_events.
@@ -40,7 +40,7 @@ Playwright notes (live-verified unless marked API guidance): Playwright's `locat
 
 #### 1.2. Dragging First below the list moves it to the end and reports only on drop
 
-**File:** `e2e/pointer-events/drag-first-to-bottom.spec.ts`
+**File:** `e2e/pointer-events/pointer-events.spec.ts`
 
 **Steps:**
   1. Navigate to /pointer_events, scroll `#sortable` into view, and read the bounding boxes of the `First` and `Fourth` items.
@@ -60,7 +60,7 @@ Playwright notes (live-verified unless marked API guidance): Playwright's `locat
 
 #### 1.3. Dragging Fourth to the top places it before First
 
-**File:** `e2e/pointer-events/drag-fourth-to-top.spec.ts`
+**File:** `e2e/pointer-events/pointer-events.spec.ts`
 
 **Steps:**
   1. Navigate to /pointer_events, scroll `#sortable` into view, and read the boxes of `Fourth` and `First`.
@@ -73,7 +73,7 @@ Playwright notes (live-verified unless marked API guidance): Playwright's `locat
 
 #### 1.4. Clicking an item without moving leaves the order unchanged
 
-**File:** `e2e/pointer-events/click-without-moving.spec.ts`
+**File:** `e2e/pointer-events/pointer-events.spec.ts`
 
 **Steps:**
   1. Navigate to /pointer_events and scroll `#sortable` into view.
@@ -89,7 +89,7 @@ Playwright notes (live-verified unless marked API guidance): Playwright's `locat
 
 #### 2.1. Mouse swipes right and left report direction and pointer type
 
-**File:** `e2e/pointer-events/swipe-mouse-directions.spec.ts`
+**File:** `e2e/pointer-events/pointer-events.spec.ts`
 
 **Steps:**
   1. Navigate to /pointer_events, scroll `#swipe-area` into view, and re-read its bounding box.
@@ -101,7 +101,7 @@ Playwright notes (live-verified unless marked API guidance): Playwright's `locat
 
 #### 2.2. Swipe threshold boundary at 49 versus 50 pixels
 
-**File:** `e2e/pointer-events/swipe-threshold.spec.ts`
+**File:** `e2e/pointer-events/pointer-events.spec.ts`
 
 **Steps:**
   1. Navigate to /pointer_events, scroll `#swipe-area` into view, and re-read its box.
@@ -118,7 +118,7 @@ Playwright notes (live-verified unless marked API guidance): Playwright's `locat
 
 #### 2.3. Swipe edge cases: start location, vertical movement and release outside
 
-**File:** `e2e/pointer-events/swipe-edge-cases.spec.ts`
+**File:** `e2e/pointer-events/pointer-events.spec.ts`
 
 **Steps:**
   1. Navigate to /pointer_events and scroll `#swipe-area` into view; read its box.
@@ -138,7 +138,7 @@ Playwright notes (live-verified unless marked API guidance): Playwright's `locat
 
 #### 3.1. Short press and long hold produce distinct results
 
-**File:** `e2e/pointer-events/long-press-timing.spec.ts`
+**File:** `e2e/pointer-events/pointer-events.spec.ts`
 
 **Steps:**
   1. Navigate to /pointer_events, scroll `#long-press` into view, and re-read its bounding box.
@@ -154,7 +154,7 @@ Playwright notes (live-verified unless marked API guidance): Playwright's `locat
 
 #### 3.2. Leaving the button early cancels long press; keyboard does not trigger it
 
-**File:** `e2e/pointer-events/long-press-cancel-and-keyboard.spec.ts`
+**File:** `e2e/pointer-events/pointer-events.spec.ts`
 
 **Steps:**
   1. Navigate to /pointer_events, scroll `#long-press` into view, and read its box.
@@ -174,7 +174,7 @@ Playwright notes (live-verified unless marked API guidance): Playwright's `locat
 
 #### 4.1. Touch gestures via CDP drive swipe and long-press with pointerType touch
 
-**File:** `e2e/pointer-events/touch-gestures-cdp.spec.ts`
+**File:** `e2e/pointer-events/pointer-events.spec.ts`
 
 **Steps:**
   1. Create a context with `hasTouch: true` and `isMobile: true` (e.g. viewport 390x844), navigate to /pointer_events, and scroll `#swipe-area` into view.

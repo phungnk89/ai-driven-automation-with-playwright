@@ -18,7 +18,7 @@ Playwright notes: because ids and labels change on every load, tests must locate
 
 #### 1.1. Initial page structure and static content
 
-**File:** `e2e/challenging-dom/initial-state.spec.ts`
+**File:** `e2e/challenging-dom/challenging-dom.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/challenging_dom.
@@ -34,7 +34,7 @@ Playwright notes: because ids and labels change on every load, tests must locate
 
 #### 1.2. Action buttons use random UUID ids and labels from foo/bar/baz/qux that change on reload
 
-**File:** `e2e/challenging-dom/random-button-identifiers.spec.ts`
+**File:** `e2e/challenging-dom/challenging-dom.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/challenging_dom and inspect the three `.large-2.columns a` elements.
@@ -48,7 +48,7 @@ Playwright notes: because ids and labels change on every load, tests must locate
 
 #### 1.3. Table has seven fixed headers and ten deterministic rows with edit/delete links
 
-**File:** `e2e/challenging-dom/table-structure.spec.ts`
+**File:** `e2e/challenging-dom/challenging-dom.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/challenging_dom and read the table's header cells.
@@ -61,7 +61,7 @@ Playwright notes: because ids and labels change on every load, tests must locate
 
 #### 1.4. Canvas renders a randomly generated Answer value
 
-**File:** `e2e/challenging-dom/canvas-answer.spec.ts`
+**File:** `e2e/challenging-dom/challenging-dom.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/challenging_dom and inspect canvas#canvas and the inline script that draws on it.
@@ -78,7 +78,7 @@ Playwright notes: because ids and labels change on every load, tests must locate
 
 #### 2.1. Clicking the plain action button reloads the page and regenerates ids and labels
 
-**File:** `e2e/challenging-dom/plain-button-reloads.spec.ts`
+**File:** `e2e/challenging-dom/challenging-dom.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/challenging_dom and record the three button ids, labels, and the first table row text.
@@ -92,7 +92,7 @@ Playwright notes: because ids and labels change on every load, tests must locate
 
 #### 2.2. The alert and success action buttons also reload the page
 
-**File:** `e2e/challenging-dom/alert-success-buttons-reload.spec.ts`
+**File:** `e2e/challenging-dom/challenging-dom.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/challenging_dom and click `a.button.alert` (the second action button), waiting for navigation.
@@ -105,7 +105,7 @@ Playwright notes: because ids and labels change on every load, tests must locate
 
 #### 2.3. Clicking an action button while a hash is present reloads the clean URL
 
-**File:** `e2e/challenging-dom/button-click-clears-hash.spec.ts`
+**File:** `e2e/challenging-dom/challenging-dom.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/challenging_dom and click the edit link in the first row.
@@ -122,7 +122,7 @@ Playwright notes: because ids and labels change on every load, tests must locate
 
 #### 3.1. Edit links update the URL hash to #edit without reloading or changing generated values
 
-**File:** `e2e/challenging-dom/edit-link-hash.spec.ts`
+**File:** `e2e/challenging-dom/challenging-dom.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/challenging_dom and record the three button ids, labels, and the canvas inline script text.
@@ -137,7 +137,7 @@ Playwright notes: because ids and labels change on every load, tests must locate
 
 #### 3.2. Delete links update the URL hash to #delete and leave all rows intact
 
-**File:** `e2e/challenging-dom/delete-link-hash.spec.ts`
+**File:** `e2e/challenging-dom/challenging-dom.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/challenging_dom and record the three button ids and the text of all ten body rows.

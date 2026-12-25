@@ -12,7 +12,7 @@ Test the Disappearing Elements page at https://the-internet.herokuapp.com/disapp
 
 #### 1.1. Initial page state
 
-**File:** `e2e/disappearing-elements/initial-state.spec.ts`
+**File:** `e2e/disappearing-elements/disappearing-elements.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/disappearing_elements (baseURL + /disappearing_elements).
@@ -28,7 +28,7 @@ Test the Disappearing Elements page at https://the-internet.herokuapp.com/disapp
 
 #### 1.2. Navigation links have correct hrefs and order
 
-**File:** `e2e/disappearing-elements/link-hrefs-order.spec.ts`
+**File:** `e2e/disappearing-elements/disappearing-elements.spec.ts`
 
 **Steps:**
   1. Navigate to /disappearing_elements and collect the text and href of every link inside the main navigation list.
@@ -42,7 +42,7 @@ Test the Disappearing Elements page at https://the-internet.herokuapp.com/disapp
 
 #### 1.3. Gallery link appears and disappears across reloads
 
-**File:** `e2e/disappearing-elements/gallery-variability.spec.ts`
+**File:** `e2e/disappearing-elements/disappearing-elements.spec.ts`
 
 **Steps:**
   1. Navigate to /disappearing_elements and record whether the 'Gallery' link is present.
@@ -55,7 +55,7 @@ Test the Disappearing Elements page at https://the-internet.herokuapp.com/disapp
 
 #### 1.4. Repeated reloads never drop core links or duplicate items
 
-**File:** `e2e/disappearing-elements/reload-core-links-stable.spec.ts`
+**File:** `e2e/disappearing-elements/disappearing-elements.spec.ts`
 
 **Steps:**
   1. Navigate to /disappearing_elements.
@@ -67,7 +67,7 @@ Test the Disappearing Elements page at https://the-internet.herokuapp.com/disapp
 
 #### 1.5. Gallery link is clickable when present and navigates to its target
 
-**File:** `e2e/disappearing-elements/gallery-navigation.spec.ts`
+**File:** `e2e/disappearing-elements/disappearing-elements.spec.ts`
 
 **Steps:**
   1. Navigate to /disappearing_elements and reload (up to 40 times) until the 'Gallery' link is visible.
@@ -79,7 +79,7 @@ Test the Disappearing Elements page at https://the-internet.herokuapp.com/disapp
 
 #### 1.6. Home link navigates to the examples index
 
-**File:** `e2e/disappearing-elements/home-navigation.spec.ts`
+**File:** `e2e/disappearing-elements/disappearing-elements.spec.ts`
 
 **Steps:**
   1. Navigate to /disappearing_elements.
@@ -92,7 +92,7 @@ Test the Disappearing Elements page at https://the-internet.herokuapp.com/disapp
 
 #### 1.7. Placeholder links About, Contact Us and Portfolio return 404 (negative)
 
-**File:** `e2e/disappearing-elements/placeholder-links-404.spec.ts`
+**File:** `e2e/disappearing-elements/disappearing-elements.spec.ts`
 
 **Steps:**
   1. Navigate to /disappearing_elements.
@@ -105,7 +105,7 @@ Test the Disappearing Elements page at https://the-internet.herokuapp.com/disapp
 
 #### 1.8. No extra or duplicate navigation items are ever rendered
 
-**File:** `e2e/disappearing-elements/no-extra-links.spec.ts`
+**File:** `e2e/disappearing-elements/disappearing-elements.spec.ts`
 
 **Steps:**
   1. Navigate to /disappearing_elements and collect all link texts inside the example's navigation list.

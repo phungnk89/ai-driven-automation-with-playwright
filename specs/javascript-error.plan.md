@@ -12,7 +12,7 @@ Test the JavaScript Error page at https://the-internet.herokuapp.com/javascript_
 
 #### 1.1. Initial page render despite the onload error
 
-**File:** `e2e/javascript-error/initial-state.spec.ts`
+**File:** `e2e/javascript-error/javascript-error.spec.ts`
 
 **Steps:**
   1. Create a fresh page, attach a `pageerror` listener before navigation, and navigate to https://the-internet.herokuapp.com/javascript_error (baseURL + /javascript_error).
@@ -31,7 +31,7 @@ Test the JavaScript Error page at https://the-internet.herokuapp.com/javascript_
 
 #### 1.2. Uncaught TypeError is raised on load with the expected details
 
-**File:** `e2e/javascript-error/pageerror-details.spec.ts`
+**File:** `e2e/javascript-error/javascript-error.spec.ts`
 
 **Steps:**
   1. Create a fresh page and attach both `pageerror` (collecting error objects) and `console` (collecting messages of type 'error') listeners before navigation.
@@ -47,7 +47,7 @@ Test the JavaScript Error page at https://the-internet.herokuapp.com/javascript_
 
 #### 1.3. Page remains functional after the uncaught error
 
-**File:** `e2e/javascript-error/page-remains-functional.spec.ts`
+**File:** `e2e/javascript-error/javascript-error.spec.ts`
 
 **Steps:**
   1. Navigate to /javascript_error with a `pageerror` listener attached and wait briefly for the load handler to run.
@@ -62,7 +62,7 @@ Test the JavaScript Error page at https://the-internet.herokuapp.com/javascript_
 
 #### 1.4. Reload raises the error again and still renders the paragraph
 
-**File:** `e2e/javascript-error/reload-repeats-error.spec.ts`
+**File:** `e2e/javascript-error/javascript-error.spec.ts`
 
 **Steps:**
   1. Attach a `pageerror` listener to a fresh page and navigate to /javascript_error.
@@ -75,7 +75,7 @@ Test the JavaScript Error page at https://the-internet.herokuapp.com/javascript_
 
 #### 1.5. Manually calling loadError() throws the same TypeError
 
-**File:** `e2e/javascript-error/manual-loaderror.spec.ts`
+**File:** `e2e/javascript-error/javascript-error.spec.ts`
 
 **Steps:**
   1. Navigate to /javascript_error with a `pageerror` listener and wait for the initial pageerror (count 1).
@@ -87,7 +87,7 @@ Test the JavaScript Error page at https://the-internet.herokuapp.com/javascript_
 
 #### 1.6. HTTP response and minimal document structure
 
-**File:** `e2e/javascript-error/response-and-structure.spec.ts`
+**File:** `e2e/javascript-error/javascript-error.spec.ts`
 
 **Steps:**
   1. Navigate to /javascript_error, capturing the main response and network responses/requests.
@@ -102,7 +102,7 @@ Test the JavaScript Error page at https://the-internet.herokuapp.com/javascript_
 
 #### 1.7. Navigating from the home page still triggers the error and renders the page
 
-**File:** `e2e/javascript-error/navigation-from-home.spec.ts`
+**File:** `e2e/javascript-error/javascript-error.spec.ts`
 
 **Steps:**
   1. Navigate to https://the-internet.herokuapp.com/ (home page) on a fresh page, before attaching the JavaScript-error tracking (or clear the collected errors after home loads).
