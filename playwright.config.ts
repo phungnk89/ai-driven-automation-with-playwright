@@ -35,6 +35,10 @@ export default defineConfig({
         ['list', { printSteps: true }],
         ['html', { open: 'never' }],
       ],
+  /* Keep visual baselines platform-independent: the visual-baseline specs use
+   * text-free solid geometry that renders identically on Linux CI and macOS. */
+  snapshotPathTemplate: '{testDir}/{testFileDir}/{testFileName}-snapshots/{arg}{-projectName}{ext}',
+
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL that `page.goto('/path')` resolves against. Override via BASE_URL in .env. */
