@@ -1,7 +1,7 @@
 // spec: specs/key-presses.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Special keys, modifiers and arrows', () => {
   test('Non-printing, navigation, arrow and function keys report mapped names', async ({

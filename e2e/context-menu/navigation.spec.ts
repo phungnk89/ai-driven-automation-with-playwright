@@ -1,7 +1,7 @@
 // spec: specs/context-menu.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Navigation and Page Chrome', () => {
   test('Header navigation works and returning to the page preserves the alert behavior', async ({

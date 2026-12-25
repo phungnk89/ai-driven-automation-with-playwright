@@ -1,7 +1,7 @@
 // spec: specs/stale-element.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Timer mode (?interval query parameter)', () => {
   test('Values below 500 ms and malformed intervals keep the timer off', async ({ page }) => {
@@ -16,6 +16,7 @@ test.describe('Timer mode (?interval query parameter)', () => {
       await expect(page.locator('#render-count')).toHaveText('Rebuilt 0 times');
 
       // 2. Wait ~1.2 seconds and re-read the counter.
+      // eslint-disable-next-line playwright/no-wait-for-timeout -- negative timing window: no timer should fire
       await page.waitForTimeout(1200);
 
       // expect: #render-count is still "Rebuilt 0 times" for each tested value (no automatic rebuilds occur).
@@ -27,6 +28,7 @@ test.describe('Timer mode (?interval query parameter)', () => {
 
     // 3. Navigate to /stale_element?interval (parameter without a value) and wait ~1.2 seconds.
     await page.goto('/stale_element?interval');
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- negative timing window: no timer should fire
     await page.waitForTimeout(1200);
 
     // expect: #timer-status is "Timer: off" and #render-count remains "Rebuilt 0 times".

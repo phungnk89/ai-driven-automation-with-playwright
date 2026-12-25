@@ -1,7 +1,7 @@
 // spec: specs/stale-element.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('State reset', () => {
   test('Reload and navigation reset the rebuild counter and timer', async ({ page }) => {
@@ -55,6 +55,7 @@ test.describe('State reset', () => {
     await expect(count).toHaveText('Rebuilt 0 times');
 
     // expect: Wait ~1.5 seconds and confirm #render-count is still "Rebuilt 0 times" (no leftover timer).
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- negative timing window: no timer should fire
     await page.waitForTimeout(1500);
     await expect(count).toHaveText('Rebuilt 0 times');
   });

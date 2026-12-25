@@ -1,7 +1,7 @@
 // spec: specs/dynamic-controls.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Dynamic controls behavior', () => {
   test('Buttons are disabled during the wait and ignore repeated clicks', async ({ page }) => {
@@ -24,6 +24,7 @@ test.describe('Dynamic controls behavior', () => {
     await expect(checkboxExample.locator('#loading')).toHaveCount(1);
 
     // 2. Attempt to activate the disabled button again immediately (for example via a forced click or keyboard Enter) while the wait is in progress.
+    // eslint-disable-next-line playwright/no-force-option -- spec explicitly tests forced interaction with a disabled element
     await checkboxButton.click({ force: true });
 
     // expect: The button remains disabled and the form shows only one #loading element.

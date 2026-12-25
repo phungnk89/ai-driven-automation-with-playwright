@@ -1,7 +1,7 @@
 // spec: specs/key-presses.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Reload', () => {
   test('Reload clears result and input value', async ({ page }) => {

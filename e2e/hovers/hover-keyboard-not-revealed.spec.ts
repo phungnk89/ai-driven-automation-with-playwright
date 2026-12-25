@@ -1,7 +1,7 @@
 // spec: specs/hovers.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Figure hover interactions', () => {
   test('Captions are not revealed by keyboard focus and hidden links are not in the accessibility tree', async ({

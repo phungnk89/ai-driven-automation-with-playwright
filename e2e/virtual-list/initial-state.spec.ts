@@ -1,7 +1,7 @@
 // spec: specs/virtual-list.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Initial render and windowing', () => {
   test('Initial page state and first rendered window', async ({ page }) => {

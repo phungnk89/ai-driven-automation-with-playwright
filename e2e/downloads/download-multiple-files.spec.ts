@@ -1,7 +1,7 @@
 // spec: specs/download.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 const FILES = [
   { name: 'hello.txt', mimeType: 'text/plain', body: 'Hello from the File Downloader test.\n' },

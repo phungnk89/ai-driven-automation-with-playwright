@@ -1,7 +1,7 @@
 // spec: specs/visual-diff.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Combinations, navigation, and determinism', () => {
   test('Multiple parameters combine and are reported in fixed order', async ({ page }) => {

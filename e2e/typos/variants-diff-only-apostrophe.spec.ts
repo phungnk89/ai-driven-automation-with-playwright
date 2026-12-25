@@ -1,7 +1,7 @@
 // spec: specs/typos.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Page content and typo variants', () => {
   test('Variants differ only at the apostrophe character', async ({ page }) => {

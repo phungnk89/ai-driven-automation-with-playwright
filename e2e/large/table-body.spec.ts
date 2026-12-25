@@ -1,7 +1,7 @@
 // spec: specs/large.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Large table headers and rows', () => {
   test('Table body contains 50 rows and 2500 numbered cells', async ({ page }) => {

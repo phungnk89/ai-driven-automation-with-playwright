@@ -1,7 +1,7 @@
 // spec: specs/readonly.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Read-only Inputs', () => {
   test('Disabled field cannot be focused, edited, or tabbed to', async ({ page }) => {
@@ -16,6 +16,7 @@ test.describe('Read-only Inputs', () => {
     await expect(disabled).not.toBeEditable();
 
     // 2. Attempt to click #disabled with { force: true } and then type 'XYZ'.
+    // eslint-disable-next-line playwright/no-force-option -- spec explicitly tests forced interaction with a disabled element
     await disabled.click({ force: true });
     await page.keyboard.type('XYZ');
 

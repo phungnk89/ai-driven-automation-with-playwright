@@ -1,7 +1,7 @@
 // spec: specs/entry-ad.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Entry ad modal behavior', () => {
   test('Fresh page auto-shows the modal after a short delay', async ({ page }) => {

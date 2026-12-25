@@ -1,7 +1,7 @@
 // spec: specs/cookie-consent.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Saving a Consent Choice', () => {
   test('Saved consent persists across reloads and navigation', async ({ page, context }) => {

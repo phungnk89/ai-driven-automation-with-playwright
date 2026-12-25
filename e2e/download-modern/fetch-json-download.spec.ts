@@ -1,7 +1,7 @@
 // spec: specs/download-modern.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 import { readFileSync } from 'node:fs';
 
 test.describe('Made in the browser', () => {

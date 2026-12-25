@@ -1,7 +1,7 @@
 // spec: specs/entry-ad.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Entry ad modal behavior', () => {
   test('Awaited POST /entry_ad toggles the dismissed state and restores the ad on reload', async ({
@@ -23,6 +23,7 @@ test.describe('Entry ad modal behavior', () => {
     expect((await dismissResponse).status()).toBe(200);
     await expect(modal).toBeHidden();
     await page.reload();
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing window: modal must not reappear after reload/click
     await page.waitForTimeout(1000);
 
     // expect: Modal hidden and footer visible with no showAd timer.

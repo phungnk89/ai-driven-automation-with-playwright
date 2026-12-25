@@ -1,7 +1,7 @@
 // spec: specs/tinymce.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Initialization and editor structure', () => {
   test('Toolbar buttons and menu structure', async ({ page }) => {

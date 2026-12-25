@@ -1,7 +1,7 @@
 // spec: specs/notification-message.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Loading new notices', () => {
   test('Plain reload clears the displayed notification', async ({ page }) => {

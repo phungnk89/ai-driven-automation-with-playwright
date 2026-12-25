@@ -1,7 +1,7 @@
 // spec: specs/status-codes.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Following status code links', () => {
   test('The 500 link returns HTTP 500 and shows the server-error message', async ({ page }) => {

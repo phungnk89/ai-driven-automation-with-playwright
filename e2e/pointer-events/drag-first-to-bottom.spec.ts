@@ -1,7 +1,7 @@
 // spec: specs/pointer-events.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Sortable list', () => {
   test('Dragging First below the list moves it to the end and reports only on drop', async ({

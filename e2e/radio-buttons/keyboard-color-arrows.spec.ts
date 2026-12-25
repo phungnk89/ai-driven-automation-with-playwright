@@ -1,7 +1,7 @@
 // spec: specs/radio-buttons.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Combined state, keyboard navigation and reset', () => {
   test('Arrow keys cycle and wrap within the color group while updating the result', async ({

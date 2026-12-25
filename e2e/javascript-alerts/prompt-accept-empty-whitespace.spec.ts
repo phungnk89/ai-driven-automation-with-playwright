@@ -1,7 +1,7 @@
 // spec: specs/javascript-alerts.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Prompt handling', () => {
   test('JS Prompt accepted with empty and whitespace text preserves the raw value', async ({

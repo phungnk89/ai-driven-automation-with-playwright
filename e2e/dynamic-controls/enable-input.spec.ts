@@ -1,7 +1,7 @@
 // spec: specs/dynamic-controls.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Dynamic controls behavior', () => {
   test('Enable input shows loading then enables the text field', async ({ page }) => {

@@ -1,7 +1,7 @@
 // spec: specs/chat.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../../fixtures/baseTest';
 
 test.describe('Real-Time, Rooms, and Persistence', () => {
   test('Verify supported custom room names', async ({ page }) => {

@@ -1,7 +1,7 @@
 // spec: specs/download-modern.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Content-Disposition from the server', () => {
   test('Server responses advertise the documented Content-Disposition headers', async ({

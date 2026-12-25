@@ -1,7 +1,7 @@
 // spec: specs/hovers.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Figure hover interactions', () => {
   test('Pointer inside the figure keeps the caption open and leaving hides it', async ({

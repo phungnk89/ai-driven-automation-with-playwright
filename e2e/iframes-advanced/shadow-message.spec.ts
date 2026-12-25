@@ -1,7 +1,7 @@
 // spec: specs/iframes-advanced.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('postMessage communication', () => {
   test('Shadow DOM frame sends a message to the page', async ({ page }) => {

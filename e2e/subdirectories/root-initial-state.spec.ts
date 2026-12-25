@@ -1,7 +1,7 @@
 // spec: specs/subdirectories.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Root subdirectory page', () => {
   test('Initial state of /subdirectories', async ({ page }) => {

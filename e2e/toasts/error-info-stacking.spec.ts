@@ -1,7 +1,7 @@
 // spec: specs/toasts.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Showing toasts', () => {
   test('Show error and info toasts with roles and vertical stacking', async ({ page }) => {

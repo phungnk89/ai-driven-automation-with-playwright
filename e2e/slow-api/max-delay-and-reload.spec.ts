@@ -1,7 +1,7 @@
 // spec: specs/slow-api.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Validation and boundaries', () => {
   test('Maximum delay is honoured and reload restores defaults', async ({ page }) => {
@@ -47,6 +47,7 @@ test.describe('Validation and boundaries', () => {
     expect(new URL(request.url()).search).toBe('?delay=5000&fail=0&status=500&attempt=1');
 
     // expect: After waiting ~1 second the call is still in flight (#status-text still "Loading (attempt 1)..." and #attempts empty).
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing window: request stays in flight / no follow-up request
     await page.waitForTimeout(1000);
     await expect(statusText).toHaveText('Loading (attempt 1)...');
     await expect(attemptItems).toHaveCount(0);

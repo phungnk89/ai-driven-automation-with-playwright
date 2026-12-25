@@ -1,7 +1,7 @@
 // spec: specs/spa.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('SPA Routing', () => {
   test('Reloading an SPA route keeps the view but resets the counter', async ({ page }) => {

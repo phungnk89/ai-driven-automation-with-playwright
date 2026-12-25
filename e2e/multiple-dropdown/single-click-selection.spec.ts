@@ -1,7 +1,7 @@
 // spec: specs/multiple-dropdown.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Mouse selection', () => {
   test('Plain clicks select a single option and sync selected attributes', async ({ page }) => {

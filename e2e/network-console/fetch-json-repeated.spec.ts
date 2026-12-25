@@ -1,7 +1,7 @@
 // spec: specs/network-console.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Network events and event log', () => {
   test('Repeated fetches append one log entry per click', async ({ page }) => {

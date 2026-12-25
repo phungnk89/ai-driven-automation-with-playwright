@@ -1,7 +1,7 @@
 // spec: specs/readonly.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Read-only Inputs', () => {
   test('Checking the checkbox makes the text field read-only', async ({ page }) => {

@@ -1,7 +1,7 @@
 // spec: specs/websocket.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 import { webSocketUrl } from '../../data/urls';
 
 test.describe('Connection lifecycle', () => {

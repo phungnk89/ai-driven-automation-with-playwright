@@ -1,7 +1,7 @@
 // spec: specs/horizontal-slider.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Slider state and keyboard control', () => {
   test('Arrow keys step the slider by 0.5 after clicking it', async ({ page }) => {

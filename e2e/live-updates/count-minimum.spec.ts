@@ -1,7 +1,7 @@
 // spec: specs/live-updates.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Default and valid-parameter runs', () => {
   test('Minimum count boundary delivers exactly one update', async ({ page }) => {

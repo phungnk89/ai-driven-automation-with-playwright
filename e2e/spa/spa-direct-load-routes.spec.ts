@@ -1,7 +1,7 @@
 // spec: specs/spa.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('SPA Routing', () => {
   test('Direct loading each SPA route renders the matching view', async ({ page }) => {

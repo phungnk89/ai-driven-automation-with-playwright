@@ -1,7 +1,7 @@
 // spec: specs/slow-api.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Retries on failure', () => {
   test('Retry disabled gives up after the first attempt', async ({ page }) => {
@@ -62,6 +62,7 @@ test.describe('Retries on failure', () => {
     await expect(button).toBeEnabled();
 
     // 3. Wait an additional ~1.5 seconds.
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing window: request stays in flight / no follow-up request
     await page.waitForTimeout(1500);
 
     // expect: No retry request is sent (total requests to /slow_api/data remains 1).

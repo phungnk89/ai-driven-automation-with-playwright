@@ -1,7 +1,7 @@
 // spec: specs/floating-menu.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Floating menu behavior', () => {
   test('Initial page layout and menu structure', async ({ page }) => {

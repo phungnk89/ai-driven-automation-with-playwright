@@ -1,7 +1,7 @@
 // spec: specs/notification-message.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Initial notification display', () => {
   test('Direct visit to /notification_message_rendered without a flash shows no notice', async ({

@@ -1,7 +1,7 @@
 // spec: specs/large.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Siblings section', () => {
   test('Sibling tiers are deeply nested parent chains', async ({ page }) => {

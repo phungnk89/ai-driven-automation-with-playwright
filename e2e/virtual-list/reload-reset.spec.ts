@@ -1,7 +1,7 @@
 // spec: specs/virtual-list.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Consistency and reset behavior', () => {
   test('Reload resets scroll position and rendered window', async ({ page }) => {

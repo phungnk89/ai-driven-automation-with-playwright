@@ -1,7 +1,7 @@
 // spec: specs/large-form.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Initial state and form controls', () => {
   test('Range slider preview mirrors the input value and clamps to max', async ({ page }) => {

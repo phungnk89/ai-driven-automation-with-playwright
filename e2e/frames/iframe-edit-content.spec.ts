@@ -1,7 +1,7 @@
 // spec: specs/frames.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('iFrame and TinyMCE editor', () => {
   test('Editing content inside the editor iframe via frameLocator', async ({ page }) => {

@@ -1,7 +1,7 @@
 // spec: specs/large.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Large table headers and rows', () => {
   test('Table cell lookups work by role and class at the boundaries', async ({ page }) => {

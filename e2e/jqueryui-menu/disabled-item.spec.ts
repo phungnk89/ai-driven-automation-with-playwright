@@ -1,7 +1,7 @@
 // spec: specs/jqueryui-menu.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Page structure and mouse-driven submenus', () => {
   test('Disabled item cannot be activated and its submenu is never revealed', async ({ page }) => {
@@ -42,6 +42,7 @@ test.describe('Page structure and mouse-driven submenus', () => {
     await expect(downloadsLink).toBeHidden();
 
     // 3. Force-click the 'Disabled' link (`click({ force: true })`).
+    // eslint-disable-next-line playwright/no-force-option -- spec explicitly tests forced interaction with a disabled element
     await disabledLink.click({ force: true });
 
     // expect: URL becomes https://the-internet.herokuapp.com/jqueryui/menu# (location.hash is '').

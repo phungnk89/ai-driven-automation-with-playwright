@@ -1,7 +1,7 @@
 // spec: specs/dropdown.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Page structure and state', () => {
   test('Option list stays static and unchanged by selection', async ({ page }) => {

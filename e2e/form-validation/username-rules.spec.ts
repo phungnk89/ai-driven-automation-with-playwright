@@ -1,7 +1,7 @@
 // spec: specs/form-validation.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Client-side validation', () => {
   test('Username format rules and maximum length', async ({ page }) => {

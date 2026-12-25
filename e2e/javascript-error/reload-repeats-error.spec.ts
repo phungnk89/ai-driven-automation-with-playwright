@@ -1,7 +1,7 @@
 // spec: specs/javascript-error.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('JavaScript error page behavior', () => {
   test('Reload raises the error again and still renders the paragraph', async ({ page }) => {

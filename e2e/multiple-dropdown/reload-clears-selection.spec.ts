@@ -1,7 +1,7 @@
 // spec: specs/multiple-dropdown.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Edge cases and negative handling', () => {
   test('Reload clears selection and selections never navigate', async ({ page }) => {

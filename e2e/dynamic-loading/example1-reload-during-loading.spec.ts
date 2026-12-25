@@ -1,7 +1,7 @@
 // spec: specs/dynamic-loading.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Example 1: Element on page that is hidden', () => {
   test('Reloading while loading cancels the pending load and resets the page', async ({ page }) => {
@@ -29,6 +29,7 @@ test.describe('Example 1: Element on page that is hidden', () => {
     await expect(finishHeading).toBeHidden();
 
     // 4. Wait 6 seconds (longer than the original 5-second delay).
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing boundary from the spec (5s simulated delay)
     await page.waitForTimeout(6000);
     await expect(startButton).toBeVisible();
     await expect(page.locator('#loading')).toHaveCount(0);

@@ -1,7 +1,7 @@
 // spec: specs/dialog.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Non-modal dialog', () => {
   test('Open non-modal dialog leaves the page usable', async ({ page }) => {

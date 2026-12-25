@@ -1,7 +1,7 @@
 // spec: specs/iframes-advanced.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Frame endpoint and edge cases', () => {
   test('Frame endpoint renders a standalone page', async ({ page }) => {

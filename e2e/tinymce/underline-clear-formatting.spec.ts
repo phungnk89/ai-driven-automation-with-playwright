@@ -1,7 +1,7 @@
 // spec: specs/tinymce.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Editing and formatting', () => {
   test('Underline and clear formatting via the Format menu', async ({ page }) => {

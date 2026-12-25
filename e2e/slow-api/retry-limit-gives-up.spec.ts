@@ -1,7 +1,7 @@
 // spec: specs/slow-api.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Retries on failure', () => {
   test('Retries are capped at three: failing five times gives up after four attempts', async ({
@@ -101,6 +101,7 @@ test.describe('Retries on failure', () => {
     await expect(button).toBeEnabled();
 
     // 4. Wait an additional ~1.5 seconds.
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing window: request stays in flight / no follow-up request
     await page.waitForTimeout(1500);
 
     // expect: No fifth request is made (total remains 4) and the status text is unchanged.

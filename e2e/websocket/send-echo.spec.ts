@@ -1,7 +1,7 @@
 // spec: specs/websocket.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Sending and echoing messages', () => {
   test('Send a message with the Send button and receive its echo', async ({ page }) => {

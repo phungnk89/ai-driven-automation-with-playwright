@@ -1,7 +1,7 @@
 // spec: specs/forgot-password.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Forgot Password form', () => {
   test('Pressing Enter in the email field submits the form', async ({ page }) => {

@@ -1,7 +1,7 @@
 // spec: specs/toasts.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Edge cases and page state', () => {
   test('Keyboard activation and close', async ({ page }) => {

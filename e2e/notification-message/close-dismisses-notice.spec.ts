@@ -1,7 +1,7 @@
 // spec: specs/notification-message.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Dismissing the notification', () => {
   test('Close link dismisses the notification without leaving the page', async ({ page }) => {

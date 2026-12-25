@@ -1,7 +1,7 @@
 // spec: specs/horizontal-slider.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Slider state and keyboard control', () => {
   test('Home, End and boundary clamping at 0 and 5', async ({ page }) => {

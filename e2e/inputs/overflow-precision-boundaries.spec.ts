@@ -1,7 +1,7 @@
 // spec: specs/inputs.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Validation and edge cases', () => {
   test('Overflow, non-finite and precision boundary values', async ({ page }) => {

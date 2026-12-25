@@ -1,7 +1,7 @@
 // spec: specs/two-factor.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('One-time code step', () => {
   test('Wrong code is rejected and the correct code still works', async ({ page }) => {

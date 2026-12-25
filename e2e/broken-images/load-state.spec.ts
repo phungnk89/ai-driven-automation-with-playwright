@@ -1,7 +1,7 @@
 // spec: specs/broken-images.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Broken and Loaded Image Behavior', () => {
   test('Two broken images fail to load while the avatar image loads', async ({ page }) => {

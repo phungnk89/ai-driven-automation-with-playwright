@@ -1,7 +1,7 @@
 // spec: specs/context-menu.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Right-Click Alert Behavior', () => {
   test('Right-clicking any point inside the box, including its dashed border, triggers the alert', async ({

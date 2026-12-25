@@ -1,7 +1,7 @@
 // spec: specs/pointer-events.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Swipe', () => {
   test('Mouse swipes right and left report direction and pointer type', async ({ page }) => {

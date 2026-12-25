@@ -1,7 +1,7 @@
 // spec: specs/dynamic-loading.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Example 2: Element rendered after the fact', () => {
   test('Start can be activated with the keyboard', async ({ page }) => {

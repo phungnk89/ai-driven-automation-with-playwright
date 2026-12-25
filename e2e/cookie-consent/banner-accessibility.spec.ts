@@ -1,7 +1,7 @@
 // spec: specs/cookie-consent.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 const BANNER_TEXT =
   'We use cookies. Necessary cookies make the site work. Analytics cookies help us improve it.';

@@ -1,7 +1,7 @@
 // spec: specs/upload.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('File upload behavior', () => {
   test('File larger than 2 MB is rejected with 413', async ({ page }) => {

@@ -1,7 +1,7 @@
 // spec: specs/drag-and-drop.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Real drag and drop interactions', () => {
   test('Initial page state', async ({ page }) => {

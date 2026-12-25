@@ -1,7 +1,7 @@
 // spec: specs/custom-dropdown.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Custom Dropdown', () => {
   test('Initial state of the custom dropdown', async ({ page }) => {

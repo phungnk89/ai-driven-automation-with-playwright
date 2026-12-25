@@ -1,7 +1,7 @@
 // spec: specs/spa.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('SPA Routing', () => {
   test('Unknown and trailing-slash SPA paths return 404 without the SPA view', async ({ page }) => {

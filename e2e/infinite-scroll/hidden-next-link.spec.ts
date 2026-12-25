@@ -1,7 +1,7 @@
 // spec: specs/infinite-scroll.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Hidden link and direct fragment URLs', () => {
   test('Hidden next-page link is not actionable through roles', async ({ page }) => {

@@ -1,7 +1,7 @@
 // spec: specs/subdirectories.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Boundary and error handling', () => {
   test('Unknown child and deeper nested paths return 404 Not Found', async ({ page }) => {

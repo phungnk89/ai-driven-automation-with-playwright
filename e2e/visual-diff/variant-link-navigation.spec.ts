@@ -1,7 +1,7 @@
 // spec: specs/visual-diff.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Combinations, navigation, and determinism', () => {
   test('Variant links navigate and re-render the card', async ({ page }) => {

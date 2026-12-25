@@ -1,7 +1,7 @@
 // spec: specs/entry-ad.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Entry ad modal behavior', () => {
   test('Restart link reloads the page but leaves the ad suppressed (observed behavior)', async ({
@@ -38,6 +38,7 @@ test.describe('Entry ad modal behavior', () => {
     expect((await dismissResponse).status()).toBe(200);
     await expect(modal).toBeHidden();
     await page.reload();
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing window: modal must not reappear after reload/click
     await page.waitForTimeout(1000);
 
     // expect: Modal is hidden and footer visible after reload.
@@ -47,6 +48,7 @@ test.describe('Entry ad modal behavior', () => {
     // 2. Click the 'click here' link (#restart-ad) while recording network responses.
     recordedResponses.length = 0;
     await page.locator('#restart-ad').click();
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing window: modal must not reappear after reload/click
     await page.waitForTimeout(2000);
 
     // expect: The click sends POST /entry-ad which returns HTTP 404, and a POST /entry_ad which returns HTTP 200.
@@ -66,6 +68,7 @@ test.describe('Entry ad modal behavior', () => {
 
     // 3. Wait about 2 seconds after the click, then reload once more and wait about 1 second.
     await page.reload();
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing window: modal must not reappear after reload/click
     await page.waitForTimeout(1000);
 
     // expect: In the current application the modal does not reappear: #modal remains hidden and #page-footer remains visible.

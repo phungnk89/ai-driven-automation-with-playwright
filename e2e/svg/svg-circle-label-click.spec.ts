@@ -1,7 +1,7 @@
 // spec: specs/svg.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('SVG', () => {
   test('Clicking the circle label area toggles the circle due to pointer-events none', async ({
@@ -20,6 +20,7 @@ test.describe('SVG', () => {
     await expect(page.locator('#result')).toHaveText('Nothing selected');
 
     // 2. Click #circle-label with { force: true } (the click lands on the circle underneath).
+    // eslint-disable-next-line playwright/no-force-option -- spec explicitly tests forced interaction with a disabled element
     await label.click({ force: true });
 
     // expect: #result reads 'Circle is red'.

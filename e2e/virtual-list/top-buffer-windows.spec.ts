@@ -1,7 +1,7 @@
 // spec: specs/virtual-list.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Initial render and windowing', () => {
   test('Small scroll offsets keep the buffer window anchored at item 1', async ({ page }) => {

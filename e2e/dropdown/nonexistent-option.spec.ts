@@ -1,7 +1,7 @@
 // spec: specs/dropdown.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Keyboard and edge cases', () => {
   test('Nonexistent option value or label is rejected (negative)', async ({ page }) => {

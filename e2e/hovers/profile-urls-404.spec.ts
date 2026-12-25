@@ -1,7 +1,7 @@
 // spec: specs/hovers.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Profile links and state reset', () => {
   test('Direct navigation to profile URLs returns 404', async ({ page }) => {

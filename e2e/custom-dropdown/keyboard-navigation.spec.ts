@@ -1,7 +1,7 @@
 // spec: specs/custom-dropdown.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Custom Dropdown', () => {
   test('Arrow navigation skips the disabled option and wraps', async ({ page }) => {

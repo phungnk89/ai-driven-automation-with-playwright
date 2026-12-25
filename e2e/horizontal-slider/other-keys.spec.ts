@@ -1,7 +1,7 @@
 // spec: specs/horizontal-slider.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Slider state and keyboard control', () => {
   test('PageUp, PageDown, ArrowUp and ArrowDown keys', async ({ page }) => {

@@ -1,7 +1,8 @@
 // spec: specs/context-menu.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect, type Dialog } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
+import { type Dialog } from '@playwright/test';
 
 test.describe('Right-Click Alert Behavior', () => {
   test('Right-click inside the box triggers an alert with the expected message', async ({

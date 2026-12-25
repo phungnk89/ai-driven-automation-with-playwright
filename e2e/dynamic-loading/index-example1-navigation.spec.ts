@@ -1,7 +1,7 @@
 // spec: specs/dynamic-loading.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Dynamic Loading index page and navigation', () => {
   test('Index to Example 1 navigation and back', async ({ page }) => {

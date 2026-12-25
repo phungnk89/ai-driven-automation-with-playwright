@@ -1,7 +1,8 @@
 // spec: specs/cookie-consent.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect, request as playwrightRequest } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
+import { request as playwrightRequest } from '@playwright/test';
 import { fullUrl } from '../../data/urls';
 
 test.describe('Reset and Edge Cases', () => {

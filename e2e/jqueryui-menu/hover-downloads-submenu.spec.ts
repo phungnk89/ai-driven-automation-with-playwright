@@ -1,7 +1,7 @@
 // spec: specs/jqueryui-menu.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Page structure and mouse-driven submenus', () => {
   test('Hovering Downloads opens the third-level download submenu and highlight moves', async ({

@@ -1,7 +1,7 @@
 // spec: specs/dynamic-loading.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Example 2: Element rendered after the fact', () => {
   test('Reloading while loading cancels the pending render and resets the page', async ({
@@ -31,6 +31,7 @@ test.describe('Example 2: Element rendered after the fact', () => {
     await expect(page.getByRole('heading', { name: 'Hello World!', level: 4 })).toHaveCount(0);
 
     // 4. Wait 6 seconds (longer than the original 5-second delay).
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing boundary from the spec (5s simulated delay)
     await page.waitForTimeout(6000);
     await expect(startButton).toBeVisible();
     await expect(page.locator('#loading')).toHaveCount(0);

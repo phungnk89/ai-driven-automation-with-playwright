@@ -20,10 +20,20 @@ export default tseslint.config(
     files: ['**/*.spec.ts', '**/*.setup.ts'],
     ...playwright.configs['flat/recommended'],
     rules: {
+      ...playwright.configs['flat/recommended'].rules,
       'playwright/no-wait-for-navigation': 'error',
       'playwright/prefer-web-first-assertions': 'error',
       'playwright/no-networkidle': 'error',
+      'playwright/no-wait-for-timeout': 'error',
+      // Specs intentionally branch on observed page state and use page-object helpers.
+      'playwright/no-conditional-in-test': 'off',
+      'playwright/no-conditional-expect': 'off',
+      'playwright/prefer-locator': 'off',
     },
+  },
+  {
+    files: ['e2e/seed.spec.ts', 'e2e/auth.setup.ts'],
+    rules: { 'playwright/expect-expect': 'off' },
   },
   {
     files: ['scripts/**', '*.js'],

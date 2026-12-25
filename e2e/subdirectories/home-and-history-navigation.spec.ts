@@ -1,7 +1,7 @@
 // spec: specs/subdirectories.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Boundary and error handling', () => {
   test('Header home link and browser history navigation within the section', async ({ page }) => {

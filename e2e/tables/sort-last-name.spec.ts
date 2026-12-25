@@ -1,7 +1,7 @@
 // spec: specs/tables.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Column sorting', () => {
   test('Last Name sorts ascending, descending and toggles on repeated clicks', async ({ page }) => {
@@ -64,9 +64,8 @@ test.describe('Column sorting', () => {
 
     // expect: All other `#table1` headers keep class "header" throughout.
     const otherHeaders = page.locator('#table1 thead th').filter({ hasNotText: 'Last Name' });
-    const otherCount = await otherHeaders.count();
-    expect(otherCount).toBe(5);
-    for (let i = 0; i < otherCount; i++) {
+    await expect(otherHeaders).toHaveCount(5);
+    for (let i = 0; i < 5; i++) {
       await expect(otherHeaders.nth(i)).toHaveClass('header');
     }
   });

@@ -1,7 +1,7 @@
 // spec: specs/svg.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('SVG', () => {
   test('Bar and circle states are independent and result reflects the last action', async ({

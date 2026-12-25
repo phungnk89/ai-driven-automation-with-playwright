@@ -1,7 +1,7 @@
 // spec: specs/cookie-consent.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 const INTRO_TEXT =
   "A cookie banner covers the bottom of the page until you make a choice. The choice is saved in the cookie_consent cookie (all or necessary), and the server leaves the banner out once it's set.";

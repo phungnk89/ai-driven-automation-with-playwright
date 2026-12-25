@@ -1,7 +1,7 @@
 // spec: specs/subdirectories.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Child subdirectory pages', () => {
   test('/subdirectories/one shows its path and links to parent and sibling', async ({ page }) => {

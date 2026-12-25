@@ -1,7 +1,7 @@
 // spec: specs/broken-images.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 import { fullUrl } from '../../data/urls';
 
 const ASDF_URL = fullUrl('/asdf.jpg');

@@ -1,7 +1,7 @@
 // spec: specs/javascript-error.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('JavaScript error page behavior', () => {
   test('Page remains functional after the uncaught error', async ({ page }) => {
@@ -11,11 +11,10 @@ test.describe('JavaScript error page behavior', () => {
     // 1. Navigate to /javascript_error with a `pageerror` listener attached and wait briefly for the load handler to run.
     await page.goto('/javascript_error');
     await expect.poll(() => errors.length).toBe(1);
-    await page.waitForTimeout(100);
+    await expect.poll(() => page.evaluate(() => document.readyState)).toBe('complete');
 
     // expect: One pageerror has been captured and `document.readyState` is 'complete'.
     expect(errors).toHaveLength(1);
-    expect(await page.evaluate(() => document.readyState)).toBe('complete');
 
     // 2. Evaluate expressions in the page (`page.evaluate`).
     // expect: `2 + 2` returns 4 (script execution is still available after the error).

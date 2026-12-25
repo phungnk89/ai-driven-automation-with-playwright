@@ -1,7 +1,7 @@
 // spec: specs/shifting-content.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 import { waitForLoadedImage } from '../../utils/shiftingContent';
 
 const SIMPLE_SRC = '/img/avatars/Original-Facebook-Geek-Profile-Avatar-2.jpg';

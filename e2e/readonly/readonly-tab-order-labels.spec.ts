@@ -1,7 +1,7 @@
 // spec: specs/readonly.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Read-only Inputs', () => {
   test('Tab order and label associations of the form controls', async ({ page }) => {

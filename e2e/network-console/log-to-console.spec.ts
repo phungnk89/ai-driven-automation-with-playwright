@@ -1,7 +1,7 @@
 // spec: specs/network-console.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Console messages, JavaScript errors, CSP and reset', () => {
   test('Log to the console emits log, warning and error messages', async ({ page }) => {

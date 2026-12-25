@@ -1,7 +1,7 @@
 // spec: specs/tables.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Action links and non-sorting interactions', () => {
   test('Clicking table cells or example headings does not sort', async ({ page }) => {

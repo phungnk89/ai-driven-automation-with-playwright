@@ -1,7 +1,7 @@
 // spec: specs/custom-dropdown.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Custom Dropdown', () => {
   test('Focus behavior, unhandled keys and type-ahead', async ({ page }) => {

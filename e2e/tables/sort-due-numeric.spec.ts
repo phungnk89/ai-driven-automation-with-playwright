@@ -1,7 +1,7 @@
 // spec: specs/tables.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Column sorting', () => {
   test('Due sorts numerically with equal values kept in original order', async ({ page }) => {

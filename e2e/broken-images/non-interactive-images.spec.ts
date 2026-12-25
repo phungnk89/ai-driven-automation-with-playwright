@@ -1,7 +1,7 @@
 // spec: specs/broken-images.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Broken and Loaded Image Behavior', () => {
   test('Broken images are non-interactive while page links still work', async ({ page }) => {

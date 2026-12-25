@@ -1,7 +1,7 @@
 // spec: specs/challenging-dom.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 const ANSWER_PATTERN = /strokeText\('Answer: \d+',90,112\)/;
 

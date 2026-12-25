@@ -1,7 +1,7 @@
 // spec: specs/locale.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Baseline page and server translations', () => {
   test.use({ locale: 'en-US', timezoneId: 'UTC' });

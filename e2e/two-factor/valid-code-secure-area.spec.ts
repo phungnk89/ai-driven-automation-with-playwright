@@ -1,7 +1,8 @@
 // spec: specs/two-factor.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
+import { type Page } from '@playwright/test';
 
 async function loginToCodeStep(page: Page) {
   await page.goto('/two_factor');

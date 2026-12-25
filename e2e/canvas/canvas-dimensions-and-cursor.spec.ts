@@ -1,7 +1,7 @@
 // spec: specs/canvas.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Initial State and Keyboard Focus', () => {
   test('Canvas dimensions, attributes, and initial drawing', async ({ page }) => {

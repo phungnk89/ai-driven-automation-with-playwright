@@ -1,7 +1,7 @@
 // spec: specs/entry-ad.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Entry ad modal behavior', () => {
   test('Dismissal persists across page reloads', async ({ page }) => {
@@ -26,6 +26,7 @@ test.describe('Entry ad modal behavior', () => {
 
     // 2. Reload the page and wait about 1 second.
     await page.reload();
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing window: modal must not reappear after reload/click
     await page.waitForTimeout(1000);
 
     // expect: #modal stays hidden and #page-footer is visible.
@@ -41,6 +42,7 @@ test.describe('Entry ad modal behavior', () => {
 
     // 3. Reload the page a second time and wait about 1 second.
     await page.reload();
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing window: modal must not reappear after reload/click
     await page.waitForTimeout(1000);
 
     // expect: The modal still does not appear and the footer remains visible.

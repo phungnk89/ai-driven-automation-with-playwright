@@ -1,7 +1,7 @@
 // spec: specs/exit-intent.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Exit intent modal behavior', () => {
   test('Reload resets the modal and it can be triggered again despite the cookie', async ({

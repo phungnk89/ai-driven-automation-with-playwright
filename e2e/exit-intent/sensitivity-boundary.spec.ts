@@ -1,7 +1,7 @@
 // spec: specs/exit-intent.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Exit intent modal behavior', () => {
   test('Sensitivity boundary only triggers for clientY at or above 20', async ({ page }) => {
@@ -11,6 +11,7 @@ test.describe('Exit intent modal behavior', () => {
     // 1. Navigate to /exit_intent and dispatch mouseleave with clientY 21 on document.documentElement, then dispatch mouseleave with clientY 100.
     await page.goto('/exit_intent');
     await page.locator('html').dispatchEvent('mouseleave', { clientY: 21 });
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing/negative assertion window from the spec
     await page.waitForTimeout(300);
 
     // expect: After clientY 21 the modal remains hidden and #page-footer stays visible.
@@ -18,6 +19,7 @@ test.describe('Exit intent modal behavior', () => {
     await expect(pageFooter).toBeVisible();
 
     await page.locator('html').dispatchEvent('mouseleave', { clientY: 100 });
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing/negative assertion window from the spec
     await page.waitForTimeout(300);
 
     // expect: After clientY 100 the modal remains hidden and no viewedOuibounceModal cookie is set.

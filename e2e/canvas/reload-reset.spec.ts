@@ -1,7 +1,7 @@
 // spec: specs/canvas.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Persistence and Reset', () => {
   test('Reload clears canvas pixels and resets the log to its initial state', async ({ page }) => {

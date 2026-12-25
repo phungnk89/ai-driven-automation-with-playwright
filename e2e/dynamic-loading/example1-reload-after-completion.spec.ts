@@ -1,7 +1,7 @@
 // spec: specs/dynamic-loading.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Example 1: Element on page that is hidden', () => {
   test('Reloading after completion resets the page and allows a second run', async ({ page }) => {

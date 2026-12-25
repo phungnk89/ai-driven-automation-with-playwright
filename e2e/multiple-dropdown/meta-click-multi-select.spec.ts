@@ -1,7 +1,7 @@
 // spec: specs/multiple-dropdown.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Mouse selection', () => {
   test('Meta (Cmd) clicks add to and toggle the multi-selection', async ({ page }) => {

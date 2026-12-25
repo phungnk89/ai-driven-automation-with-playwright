@@ -1,7 +1,7 @@
 // spec: specs/challenging-dom.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 const HEADERS = ['Lorem', 'Ipsum', 'Dolor', 'Sit', 'Amet', 'Diceret', 'Action'];
 const CELL_PREFIXES = ['Iuvaret', 'Apeirian', 'Adipisci', 'Definiebas', 'Consequuntur', 'Phaedrum'];

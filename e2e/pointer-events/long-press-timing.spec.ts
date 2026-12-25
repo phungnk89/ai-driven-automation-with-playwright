@@ -1,7 +1,7 @@
 // spec: specs/pointer-events.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Long press', () => {
   test('Short press and long hold produce distinct results', async ({ page }) => {
@@ -21,6 +21,7 @@ test.describe('Long press', () => {
     // 2. Press at the button center, wait ~200 ms while still held, then release.
     await page.mouse.move(cx, cy);
     await page.mouse.down();
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing contract: long-press threshold test
     await page.waitForTimeout(200);
 
     // expect: While held at ~200 ms, #press-result is still Not pressed yet.
@@ -34,6 +35,7 @@ test.describe('Long press', () => {
     // 3. Press and hold again; wait ~900 ms while still held.
     await page.mouse.move(cx, cy);
     await page.mouse.down();
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing contract: long-press threshold test
     await page.waitForTimeout(900);
 
     // expect: While still held, #press-result becomes Long press.
@@ -47,6 +49,7 @@ test.describe('Long press', () => {
     // 4. Press again, wait ~100 ms, and release.
     await page.mouse.move(cx, cy);
     await page.mouse.down();
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing contract: long-press threshold test
     await page.waitForTimeout(100);
     await page.mouse.up();
 

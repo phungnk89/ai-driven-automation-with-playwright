@@ -1,7 +1,7 @@
 // spec: specs/infinite-scroll.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 import { fullUrl } from '../../data/urls';
 
 test.describe('Hidden link and direct fragment URLs', () => {

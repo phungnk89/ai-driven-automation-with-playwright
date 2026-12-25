@@ -1,7 +1,7 @@
 // spec: specs/large.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Page structure and deep nesting', () => {
   test('No Siblings is nested 50 div levels deep under its parent', async ({ page }) => {

@@ -1,7 +1,7 @@
 // spec: specs/custom-dropdown.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Custom Dropdown', () => {
   test('Disabled "Cherry (out of stock)" option cannot be selected', async ({ page }) => {
@@ -43,6 +43,7 @@ test.describe('Custom Dropdown', () => {
     await expect(apple).toBeEnabled();
 
     // 2. Force-click Cherry with cherry.click({ force: true }) (a plain click() cannot complete because Playwright considers the option disabled and waits for it to become enabled).
+    // eslint-disable-next-line playwright/no-force-option -- spec explicitly tests forced interaction with a disabled element
     await cherry.click({ force: true });
 
     // expect: No selection is made: combobox text stays "Choose a fruit", it has no data-value attribute, and aria-activedescendant remains fruit-apple.

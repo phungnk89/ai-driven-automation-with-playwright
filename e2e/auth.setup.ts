@@ -1,4 +1,4 @@
-import { test as setup } from '@playwright/test';
+import { test as setup } from '../fixtures/baseTest';
 import { LoginPage } from '../pages/LoginPage';
 import { validUser } from '../data/users';
 

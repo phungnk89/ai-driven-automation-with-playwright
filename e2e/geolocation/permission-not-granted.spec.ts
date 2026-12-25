@@ -1,7 +1,7 @@
 // spec: specs/geolocation.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Page state and permission handling', () => {
   test('Without permission the button leaves the prompt unchanged', async ({ page }) => {
@@ -16,6 +16,7 @@ test.describe('Page state and permission handling', () => {
 
     // 2. Click 'Where am I?' and wait briefly (about 1.5 s).
     await button.click();
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing window: unprompted/denied permission must not populate coordinates
     await page.waitForTimeout(1500);
 
     // expect: #demo still shows exactly 'Click the button to get your current latitude and longitude'.
@@ -34,6 +35,7 @@ test.describe('Page state and permission handling', () => {
 
     // 3. Click 'Where am I?' a second time and wait briefly (about 1 s).
     await button.click();
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing window: unprompted/denied permission must not populate coordinates
     await page.waitForTimeout(1000);
 
     // expect: #demo is still unchanged and no coordinate elements appear.

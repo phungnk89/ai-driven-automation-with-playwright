@@ -1,7 +1,7 @@
 // spec: specs/stale-element.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Manual list rebuilds', () => {
   test('Element handles from before a rebuild are detached after the list is rebuilt', async ({

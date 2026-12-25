@@ -1,7 +1,7 @@
 // spec: specs/windows.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Opening and managing new windows', () => {
   test('Opened window is standalone with no history or links', async ({ page, context }) => {

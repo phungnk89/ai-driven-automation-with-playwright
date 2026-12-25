@@ -1,7 +1,7 @@
 // spec: specs/slow-api.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Page state and successful calls', () => {
   test('Default call succeeds and a second call resets the attempts list', async ({ page }) => {

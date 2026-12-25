@@ -1,7 +1,7 @@
 // spec: specs/upload.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('File upload behavior', () => {
   test('Initial page layout, form and dropzone', async ({ page }) => {

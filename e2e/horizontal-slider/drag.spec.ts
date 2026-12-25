@@ -1,7 +1,7 @@
 // spec: specs/horizontal-slider.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Mouse interaction, events and value display', () => {
   test('Dragging updates the value during the drag and the readout on release', async ({

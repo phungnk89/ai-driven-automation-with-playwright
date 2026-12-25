@@ -1,7 +1,7 @@
 // spec: specs/download-modern.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('State, repeated downloads and errors', () => {
   test('Sequential browser-made downloads each fire and update the status', async ({ page }) => {

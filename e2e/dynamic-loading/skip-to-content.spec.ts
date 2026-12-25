@@ -1,7 +1,7 @@
 // spec: specs/dynamic-loading.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Dynamic Loading index page and navigation', () => {
   test('Skip to content link is the first Tab stop and jumps to main content', async ({ page }) => {

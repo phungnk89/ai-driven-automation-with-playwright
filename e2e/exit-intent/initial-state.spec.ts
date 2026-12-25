@@ -1,12 +1,13 @@
 // spec: specs/exit-intent.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Exit intent modal behavior', () => {
   test('Initial page state and hidden modal markup', async ({ page }) => {
     // 1. Navigate to https://the-internet.herokuapp.com/exit_intent and wait about 1 second without moving the mouse out of the viewport.
     await page.goto('/exit_intent');
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing/negative assertion window from the spec
     await page.waitForTimeout(1000);
 
     // expect: Page title is 'The Internet' and heading 'Exit Intent' is visible.

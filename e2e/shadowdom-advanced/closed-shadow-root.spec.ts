@@ -1,7 +1,7 @@
 // spec: specs/shadowdom-advanced.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Closed shadow root', () => {
   test('Closed shadow root is inaccessible', async ({ page }) => {

@@ -1,7 +1,7 @@
 // spec: specs/javascript-error.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('JavaScript error page behavior', () => {
   test('Manually calling loadError() throws the same TypeError', async ({ page }) => {
@@ -31,6 +31,7 @@ test.describe('JavaScript error page behavior', () => {
     expect(manualError).toBe("TypeError: Cannot read properties of undefined (reading 'xyz')");
 
     // expect: Only the original load-time pageerror was reported to the listener (the caught call inside evaluate does not add an uncaught pageerror; count stays 1).
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing window: no additional pageerror/console error
     await page.waitForTimeout(100);
     expect(errors).toHaveLength(1);
 

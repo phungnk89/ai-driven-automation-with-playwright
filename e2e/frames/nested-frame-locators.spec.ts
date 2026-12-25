@@ -1,7 +1,7 @@
 // spec: specs/frames.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Nested frames', () => {
   test('Reaching nested frames with frame locators', async ({ page }) => {

@@ -1,7 +1,7 @@
 // spec: specs/basic-auth.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 const CONGRATULATIONS = 'Congratulations! You must have the proper credentials.';
 

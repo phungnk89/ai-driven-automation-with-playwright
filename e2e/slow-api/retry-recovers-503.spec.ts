@@ -1,7 +1,7 @@
 // spec: specs/slow-api.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Retries on failure', () => {
   test('Service Unavailable (503) recovers on the fourth attempt', async ({ page }) => {

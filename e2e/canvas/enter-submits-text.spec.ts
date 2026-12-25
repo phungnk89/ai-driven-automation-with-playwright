@@ -1,7 +1,7 @@
 // spec: specs/canvas.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Keyboard Text Entry on the Canvas', () => {
   test('Enter submits typed text and resets the buffer for the next entry', async ({ page }) => {

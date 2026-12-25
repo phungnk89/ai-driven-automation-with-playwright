@@ -1,7 +1,7 @@
 // spec: specs/two-factor.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Session and route protection', () => {
   test('Direct access to protected routes without a session', async ({ page }) => {

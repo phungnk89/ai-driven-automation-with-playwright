@@ -1,7 +1,7 @@
 // spec: specs/stale-element.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Timer mode (?interval query parameter)', () => {
   test('The inline example link navigates to the timed page', async ({ page }) => {

@@ -1,7 +1,7 @@
 // spec: specs/challenging-dom.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Table Action Links', () => {
   test('Delete links update the URL hash to #delete and leave all rows intact', async ({

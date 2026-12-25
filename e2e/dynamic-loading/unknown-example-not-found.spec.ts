@@ -1,7 +1,7 @@
 // spec: specs/dynamic-loading.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Cross-example flow and routing errors', () => {
   test('Out-of-range example numbers return HTTP 404', async ({ page }) => {

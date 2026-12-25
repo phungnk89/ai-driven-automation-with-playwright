@@ -1,7 +1,7 @@
 // spec: specs/shifting-content.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 import { MENU_HREFS, MENU_TEXTS, expectMenuLinks } from '../../utils/shiftingContent';
 
 test.describe('Shifting Content', () => {

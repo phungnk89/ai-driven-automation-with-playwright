@@ -1,7 +1,7 @@
 // spec: specs/index.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Filtered navigation', () => {
   test('Open an example from the filtered list', async ({ page }) => {

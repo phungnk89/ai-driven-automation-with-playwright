@@ -1,7 +1,7 @@
 // spec: specs/nested-frames.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Frameset structure and frame content', () => {
   test('Direct navigation to /frame_top renders its three child frames', async ({ page }) => {

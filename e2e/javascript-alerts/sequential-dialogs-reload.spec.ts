@@ -1,7 +1,7 @@
 // spec: specs/javascript-alerts.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Sequential dialogs, overwriting and default handling', () => {
   test('Sequential dialogs overwrite the result and reload clears it', async ({ page }) => {

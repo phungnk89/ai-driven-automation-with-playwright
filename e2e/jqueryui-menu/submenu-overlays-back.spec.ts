@@ -1,7 +1,7 @@
 // spec: specs/jqueryui-menu.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Link navigation, downloads and overlay behavior', () => {
   test('Open Downloads submenu overlays and blocks Back to JQuery UI', async ({ page }) => {
@@ -67,7 +67,6 @@ test.describe('Link navigation, downloads and overlay behavior', () => {
 
     // 3. Move the pointer to a neutral point outside the menu and wait ~500 ms; then navigate to /jqueryui/menu fresh, hover 'Enabled' only (do not hover 'Downloads') and wait for Back to JQuery UI to be visible.
     await page.mouse.move(900, 500);
-    await page.waitForTimeout(500);
     await page.goto('/jqueryui/menu');
     await enabledLink.hover();
 

@@ -1,7 +1,7 @@
 // spec: specs/dialog.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Modal dialog', () => {
   test('Cancel closes the modal with the cancel return value', async ({ page }) => {

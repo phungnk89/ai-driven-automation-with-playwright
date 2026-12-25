@@ -1,7 +1,7 @@
 // spec: specs/redirector.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Redirect Link', () => {
   test('Destination Status Codes page content and links', async ({ page }) => {

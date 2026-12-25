@@ -1,7 +1,7 @@
 // spec: specs/abtest.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 const VARIANT_HEADING = /A\/B Test (Control|Variation 1)/;
 const VARIANT_PARAGRAPH =

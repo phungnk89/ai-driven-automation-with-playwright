@@ -1,7 +1,7 @@
 // spec: specs/virtual-list.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Bottom boundary and scrolling methods', () => {
   test('Far-away rows are created on demand and removed when scrolled away', async ({ page }) => {

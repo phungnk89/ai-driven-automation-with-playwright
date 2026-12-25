@@ -1,7 +1,7 @@
 // spec: specs/shifting-content.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Shifting Content', () => {
   test('Menu pixel_shift=100 changes the shift distance', async ({ page }) => {

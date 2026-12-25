@@ -1,7 +1,7 @@
 // spec: specs/pointer-events.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Long press', () => {
   test('Leaving the button early cancels long press; keyboard does not trigger it', async ({
@@ -23,8 +23,10 @@ test.describe('Long press', () => {
     // 2. Press at the button center, wait ~250 ms, then move the mouse ~120px below the button (leaving it) and wait ~900 ms.
     await page.mouse.move(cx, cy);
     await page.mouse.down();
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing contract: long-press threshold test
     await page.waitForTimeout(250);
     await page.mouse.move(cx, cy + 120, { steps: 5 });
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing contract: long-press threshold test
     await page.waitForTimeout(900);
 
     // expect: #press-result remains Not pressed yet (timer cancelled by pointerleave).
@@ -38,6 +40,7 @@ test.describe('Long press', () => {
     // 3. Press and release the button with a short ~100 ms click.
     await page.mouse.move(cx, cy);
     await page.mouse.down();
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing contract: long-press threshold test
     await page.waitForTimeout(100);
     await page.mouse.up();
 
@@ -54,6 +57,7 @@ test.describe('Long press', () => {
     await expect(result).toHaveText('Not pressed yet');
 
     await page.keyboard.down('Space');
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing contract: long-press threshold test
     await page.waitForTimeout(1000);
 
     // expect: #press-result remains Not pressed yet while Space is held and after release (keyboard activation is not wired to the pointer handlers).

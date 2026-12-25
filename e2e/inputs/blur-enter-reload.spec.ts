@@ -1,7 +1,7 @@
 // spec: specs/inputs.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 import { fullUrl } from '../../data/urls';
 
 test.describe('Blur, Enter and reload behavior', () => {
@@ -34,6 +34,7 @@ test.describe('Blur, Enter and reload behavior', () => {
     // 3. Focus the input, press Enter and wait briefly.
     await input.focus();
     await page.keyboard.press('Enter');
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- negative assertion: Enter must not submit or navigate
     await page.waitForTimeout(300);
 
     // expect: Value is still '42', page URL is still https://the-internet.herokuapp.com/inputs and no navigation/submission occurs.

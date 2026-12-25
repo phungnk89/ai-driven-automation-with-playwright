@@ -1,7 +1,7 @@
 // spec: specs/pointer-events.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.use({
   hasTouch: true,
@@ -80,6 +80,7 @@ test.describe('Touch support', () => {
       type: 'touchStart',
       touchPoints: [{ x: buttonX, y: buttonY }],
     });
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing contract: long-press threshold test
     await page.waitForTimeout(950);
 
     // expect: While held, #press-result is Long press.
@@ -98,6 +99,7 @@ test.describe('Touch support', () => {
       type: 'touchStart',
       touchPoints: [{ x: buttonX, y: buttonY }],
     });
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing contract: long-press threshold test
     await page.waitForTimeout(150);
     await client.send('Input.dispatchTouchEvent', {
       type: 'touchEnd',

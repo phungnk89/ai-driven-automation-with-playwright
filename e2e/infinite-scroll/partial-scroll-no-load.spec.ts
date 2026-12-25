@@ -1,7 +1,7 @@
 // spec: specs/infinite-scroll.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 import { trackRequests } from '../../utils/requestTracker';
 
 test.describe('Scroll-triggered loading', () => {
@@ -21,6 +21,7 @@ test.describe('Scroll-triggered loading', () => {
     // 2. Attach a request listener for '/infinite_scroll/' and scroll partway down, e.g. `window.scrollTo(0, 100)`, then wait ~1 second.
     const tracker = trackRequests(page, '/infinite_scroll/');
     await page.evaluate(() => window.scrollTo(0, 100));
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing window: scroll coalescing / no load on partial scroll
     await page.waitForTimeout(1000);
 
     // expect: window.scrollY is 100.

@@ -1,7 +1,7 @@
 // spec: specs/digest-auth.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Unauthenticated Access and Challenge Handling', () => {
   test('Unauthenticated request receives a Digest authentication challenge', async ({

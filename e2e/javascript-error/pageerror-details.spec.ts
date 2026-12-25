@@ -1,7 +1,7 @@
 // spec: specs/javascript-error.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('JavaScript error page behavior', () => {
   test('Uncaught TypeError is raised on load with the expected details', async ({ page }) => {
@@ -34,6 +34,7 @@ test.describe('JavaScript error page behavior', () => {
     expect(errors[0].stack).toContain('onload');
 
     // expect: The console-error collection is empty (in live Chromium the failure is delivered via pageerror, not console).
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing window: no additional pageerror/console error
     await page.waitForTimeout(200);
     expect(consoleErrors).toEqual([]);
 

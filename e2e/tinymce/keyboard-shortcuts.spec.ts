@@ -1,7 +1,7 @@
 // spec: specs/tinymce.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Editing and formatting', () => {
   test('Keyboard shortcuts toggle bold and control undo and redo', async ({ page }) => {
@@ -30,7 +30,6 @@ test.describe('Editing and formatting', () => {
     // expect: Bold is toggled off: iframe body innerHTML is `<p>Hello TinyMCE world</p>`.
     await expect(body).toHaveJSProperty('innerHTML', '<p>Hello TinyMCE world</p>');
     await expect(bold).toHaveAttribute('aria-pressed', 'false');
-    await page.waitForTimeout(150);
 
     // 3. With the text still selected, press ControlOrMeta+U.
     await page.keyboard.press('ControlOrMeta+U');
@@ -45,6 +44,7 @@ test.describe('Editing and formatting', () => {
       .poll(async () => underlinedHtml.includes(await body.evaluate((el) => el.innerHTML)))
       .toBe(true);
     // Allow TinyMCE's undo manager to commit the underline level before undoing.
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- TinyMCE undo manager commit wait
     await page.waitForTimeout(200);
 
     // 4. Press ControlOrMeta+Z (undo).
@@ -52,6 +52,7 @@ test.describe('Editing and formatting', () => {
 
     // expect: Iframe body innerHTML returns to `<p>Hello TinyMCE world</p>`.
     await expect(body).toHaveJSProperty('innerHTML', '<p>Hello TinyMCE world</p>');
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- TinyMCE undo manager commit wait
     await page.waitForTimeout(200);
 
     // 5. Press ControlOrMeta+Y (redo).

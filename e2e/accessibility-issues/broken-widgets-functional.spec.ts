@@ -1,7 +1,7 @@
 // spec: specs/accessibility-issues.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Broken variant (default)', () => {
   test('Broken widgets remain functional but inert controls do nothing', async ({ page }) => {

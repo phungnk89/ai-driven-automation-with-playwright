@@ -1,7 +1,7 @@
 // spec: specs/index.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Page structure and shared navigation', () => {
   test('Home link and footer links', async ({ page }) => {

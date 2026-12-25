@@ -1,7 +1,7 @@
 // spec: specs/dynamic-content.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Dynamic content behavior', () => {
   test('Plain reload refreshes images and text', async ({ page }) => {

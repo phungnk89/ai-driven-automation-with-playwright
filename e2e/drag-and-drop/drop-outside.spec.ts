@@ -1,7 +1,7 @@
 // spec: specs/drag-and-drop.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Real drag and drop interactions', () => {
   test('Dropping outside the tiles does not swap and resets the visual state', async ({ page }) => {

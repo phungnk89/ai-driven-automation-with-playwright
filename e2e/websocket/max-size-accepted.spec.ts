@@ -1,7 +1,7 @@
 // spec: specs/websocket.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Message limits and server-initiated closes', () => {
   test('Message at the maximum accepted size (992 bytes) is echoed', async ({ page }) => {

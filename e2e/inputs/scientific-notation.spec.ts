@@ -1,7 +1,7 @@
 // spec: specs/inputs.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Initial state and accepted numeric formats', () => {
   test('Scientific notation is accepted, including intermediate typing state', async ({ page }) => {

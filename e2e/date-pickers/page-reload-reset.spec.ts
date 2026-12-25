@@ -1,7 +1,7 @@
 // spec: specs/date-pickers.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Page behavior and navigation', () => {
   test('Reloading the page resets all picker state', async ({ page }) => {

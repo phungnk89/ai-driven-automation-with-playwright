@@ -1,7 +1,7 @@
 // spec: specs/radio-buttons.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Initial state and pointer selection', () => {
   test('Sport selection requires the radio input; adjacent text is not a label', async ({

@@ -1,7 +1,7 @@
 // spec: specs/download.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('File Downloader', () => {
   test('All file links are well-formed and unique', async ({ page }) => {

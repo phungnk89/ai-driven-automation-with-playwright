@@ -1,7 +1,7 @@
 // spec: specs/jqueryui-menu.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Link navigation, downloads and overlay behavior', () => {
   test('Back to JQuery UI navigates to the jQuery UI page', async ({ page }) => {

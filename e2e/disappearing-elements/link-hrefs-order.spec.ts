@@ -1,7 +1,7 @@
 // spec: specs/disappearing-elements.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Disappearing Elements', () => {
   test('Navigation links have correct hrefs and order', async ({ page }) => {

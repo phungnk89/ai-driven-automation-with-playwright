@@ -1,7 +1,7 @@
 // spec: specs/network-console.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Console messages, JavaScript errors, CSP and reset', () => {
   test('Throwing a JavaScript error raises pageerror and logs an uncaught error', async ({
@@ -55,6 +55,7 @@ test.describe('Console messages, JavaScript errors, CSP and reset', () => {
     await expect(items.nth(1)).toHaveText('Fetched JSON: {"fruit":"apple","count":3}');
 
     // expect: No additional `pageerror` is emitted.
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing window: no additional pageerror
     await page.waitForTimeout(250);
     expect(pageErrors).toHaveLength(1);
   });

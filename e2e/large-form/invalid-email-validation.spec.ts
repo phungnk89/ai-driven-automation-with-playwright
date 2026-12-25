@@ -1,7 +1,7 @@
 // spec: specs/large-form.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 import { fullUrl } from '../../data/urls';
 
 test.describe('Validation and boundaries', () => {
@@ -42,7 +42,6 @@ test.describe('Validation and boundaries', () => {
 
     // 2. Click 'Submit' and wait briefly.
     await submit.click();
-    await page.waitForTimeout(300);
 
     // expect: URL stays https://the-internet.herokuapp.com/large_form.
     await expect(page).toHaveURL('/large_form');

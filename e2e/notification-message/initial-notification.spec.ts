@@ -1,7 +1,8 @@
 // spec: specs/notification-message.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
+import { type Page } from '@playwright/test';
 
 const NOTICE_PATTERN = /^(Action successful|Action unsuccesful, please try again)$/;
 

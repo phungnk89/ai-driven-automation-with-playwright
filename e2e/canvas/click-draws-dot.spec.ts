@@ -1,7 +1,7 @@
 // spec: specs/canvas.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Click Drawing Behavior', () => {
   test('Clicking inside the canvas draws a red dot and logs coordinates', async ({ page }) => {

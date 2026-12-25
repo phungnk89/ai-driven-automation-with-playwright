@@ -1,7 +1,7 @@
 // spec: specs/iframes-advanced.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('postMessage communication', () => {
   test('Message listener handles unknown and malformed messages', async ({ page }) => {
@@ -14,6 +14,7 @@ test.describe('postMessage communication', () => {
 
     // 2. Post a message without a from field, such as { text: 'hi' }.
     await page.evaluate(() => window.postMessage({ text: 'hi' }, '*'));
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing window: malformed messages must be ignored
     await page.waitForTimeout(200);
 
     // expect: #message-log keeps its previous value and is not changed to an 'undefined' message.
@@ -35,6 +36,7 @@ test.describe('postMessage communication', () => {
       window.postMessage('plain string', '*');
       window.postMessage(null, '*');
     });
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing window: malformed messages must be ignored
     await page.waitForTimeout(200);
 
     // expect: #message-log keeps the value 'Message from the test frame: undefined'.

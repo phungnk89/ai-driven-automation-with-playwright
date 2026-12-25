@@ -1,7 +1,7 @@
 // spec: specs/accessibility-issues.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Fixed variant (?fixed=true)', () => {
   test('Fixed widgets expose accessible names', async ({ page }) => {

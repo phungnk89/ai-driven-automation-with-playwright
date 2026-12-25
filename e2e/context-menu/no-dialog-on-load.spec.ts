@@ -1,7 +1,7 @@
 // spec: specs/context-menu.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Page Structure and Initial State', () => {
   test('No dialog fires on load or reload and the box is not keyboard-focusable', async ({
@@ -18,6 +18,7 @@ test.describe('Page Structure and Initial State', () => {
     await page.reload();
 
     // Give any unexpected dialog a chance to surface before asserting none occurred.
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- negative assertion: no dialog should fire
     await page.waitForTimeout(300);
 
     // expect: No dialog event is emitted during the initial load or during the reload.

@@ -1,7 +1,7 @@
 // spec: specs/challenging-dom.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Action Button Behavior', () => {
   test('Clicking an action button while a hash is present reloads the clean URL', async ({

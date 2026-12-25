@@ -1,7 +1,7 @@
 // spec: specs/shadowdom-advanced.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Nested open shadow roots', () => {
   test('Clicking the nested inner shadow button updates the result', async ({ page }) => {

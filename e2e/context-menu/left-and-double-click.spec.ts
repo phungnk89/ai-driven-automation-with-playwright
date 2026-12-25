@@ -1,7 +1,7 @@
 // spec: specs/context-menu.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Right-Click Alert Behavior', () => {
   test('Left-click and double-click inside the box do not trigger an alert', async ({ page }) => {
@@ -17,6 +17,7 @@ test.describe('Right-Click Alert Behavior', () => {
     await expect(hotSpot).toBeVisible();
 
     await hotSpot.click();
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- negative assertion: no dialog should fire
     await page.waitForTimeout(200);
 
     // expect: No dialog event is emitted.
@@ -27,6 +28,7 @@ test.describe('Right-Click Alert Behavior', () => {
 
     // 2. Double-click the center of div#hot-spot.
     await hotSpot.dblclick();
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- negative assertion: no dialog should fire
     await page.waitForTimeout(200);
 
     // expect: No dialog event is emitted and the page URL is unchanged.

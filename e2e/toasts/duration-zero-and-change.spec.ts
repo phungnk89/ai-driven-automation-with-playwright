@@ -1,7 +1,7 @@
 // spec: specs/toasts.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Dismissal and duration control', () => {
   test('Duration zero keeps toasts open and later duration changes apply only to new toasts', async ({
@@ -17,6 +17,7 @@ test.describe('Dismissal and duration control', () => {
     await page.locator('#success-toast').click();
     const toast1 = page.locator('#toast-1');
     await expect(toast1).toBeVisible();
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing contract: toast must stay visible past the auto-dismiss threshold
     await page.waitForTimeout(3500);
 
     // expect: `#toast-1` remains visible after the wait (no auto-dismiss for duration 0).

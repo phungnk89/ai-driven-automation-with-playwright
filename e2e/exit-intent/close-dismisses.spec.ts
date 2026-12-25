@@ -1,7 +1,7 @@
 // spec: specs/exit-intent.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Exit intent modal behavior', () => {
   test('Close control dismisses the modal and disables further triggers in the same page load', async ({
@@ -41,12 +41,14 @@ test.describe('Exit intent modal behavior', () => {
     await expect(pageFooter).toBeVisible();
 
     // expect: No POST or XHR request is sent when closing; page URL remains /exit_intent.
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing/negative assertion window from the spec
     await page.waitForTimeout(300);
     expect(backendRequests).toHaveLength(0);
     await expect(page).toHaveURL('/exit_intent');
 
     // 2. Trigger another mouseleave on document.documentElement with clientY 0 and wait about 200 ms.
     await page.locator('html').dispatchEvent('mouseleave', { clientY: 0 });
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing/negative assertion window from the spec
     await page.waitForTimeout(200);
 
     // expect: #ouibounce-modal remains hidden and #page-footer stays visible (ouibounce removed its listeners after firing).

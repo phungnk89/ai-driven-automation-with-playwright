@@ -1,7 +1,7 @@
 // spec: specs/toasts.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Edge cases and page state', () => {
   test('Non-positive or blank duration input keeps toasts open', async ({ page }) => {
@@ -28,6 +28,7 @@ test.describe('Edge cases and page state', () => {
     await expect(page.locator('#toast-count')).toHaveText('Toasts shown: 1');
 
     // 3. Wait 3500ms.
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing contract: toast must stay visible past the auto-dismiss threshold
     await page.waitForTimeout(3500);
 
     // expect: `#toast-1` is still visible (negative duration is treated as no auto-dismiss).
@@ -48,6 +49,7 @@ test.describe('Edge cases and page state', () => {
     await expect(page.locator('#toast-count')).toHaveText('Toasts shown: 2');
 
     // 5. Wait 3500ms.
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing contract: toast must stay visible past the auto-dismiss threshold
     await page.waitForTimeout(3500);
 
     // expect: Both `#toast-1` and `#toast-2` are still visible.

@@ -1,7 +1,7 @@
 // spec: specs/context-menu.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Right-Click Alert Behavior', () => {
   test('Right-clicking outside the box does not trigger an alert', async ({ page }) => {
@@ -28,6 +28,7 @@ test.describe('Right-Click Alert Behavior', () => {
     await page.mouse.click(box!.x + 50, box!.y + box!.height + 2, {
       button: 'right',
     });
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- negative assertion: no dialog should fire
     await page.waitForTimeout(300);
 
     // expect: No dialog event is emitted for any of these clicks.

@@ -1,7 +1,7 @@
 // spec: specs/geolocation.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Displaying coordinates', () => {
   test.use({
@@ -40,6 +40,7 @@ test.describe('Displaying coordinates', () => {
 
     // 3. Click 'Where am I?' and wait briefly (about 1.2 s).
     await page.getByRole('button', { name: 'Where am I?' }).click();
+    // eslint-disable-next-line playwright/no-wait-for-timeout -- timing window: unprompted/denied permission must not populate coordinates
     await page.waitForTimeout(1200);
 
     // expect: #demo still shows exactly 'Click the button to get your current latitude and longitude'.

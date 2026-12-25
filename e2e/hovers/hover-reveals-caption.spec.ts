@@ -1,7 +1,7 @@
 // spec: specs/hovers.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Figure hover interactions', () => {
   test('Hovering a figure reveals its caption and profile link', async ({ page }) => {

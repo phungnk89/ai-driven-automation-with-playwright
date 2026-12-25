@@ -1,7 +1,7 @@
 // spec: specs/upload.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('File upload behavior', () => {
   test('Submitting with no file returns a 500 error page and recovery link', async ({ page }) => {

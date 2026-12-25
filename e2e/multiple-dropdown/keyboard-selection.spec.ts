@@ -1,7 +1,7 @@
 // spec: specs/multiple-dropdown.plan.md
 // seed: e2e/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/baseTest';
 
 test.describe('Programmatic and keyboard selection', () => {
   test('Keyboard navigation selects and extends options', async ({ page }) => {
